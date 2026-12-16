@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automated Short-Video Editing Pipeline</title>
+<meta name="description" content="Portfolio case study of an end-to-end automated short-video editing pipeline: media ingestion, AI compliance screening, rule-based assembly, QA review, and delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mut:light-dark(#5b6168,#9aa6a8);--teal:light-dark(#0b5d63,#5fc3c9);--rule:light-dark(#d9dde0,#24302f);--soft:light-dark(#eef4f4,#132022);--red:light-dark(#a3261c,#f08a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.12;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}
+section,header{padding:48px max(16px,calc((100% - 1240px)/2))}
+section{border-top:1px solid var(--rule)}
+p{max-width:68ch}.mut{color:var(--mut)}.small{font-size:13px}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px;align-items:start}
+.figs{border-left:1px solid var(--rule);padding-left:24px}
+.fig{padding:12px 0;border-bottom:1px solid var(--rule)}
+.fig b{display:block;font:600 30px/1.1 Inter,sans-serif;color:var(--teal)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.flow button{flex:1 1 135px;min-height:68px;padding:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 14px/1.3 inherit;text-align:left;cursor:pointer;border-radius:4px}
+.flow button span{display:block;font-weight:400;color:var(--mut);font-size:12.5px;margin-top:2px}
+.flow button[aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.flow button[aria-pressed=true] span{color:var(--bg)}
+.flow button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.panel{background:var(--soft);padding:20px 24px;border-radius:4px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.panel ul{margin:.4em 0 0;padding-left:1.2em}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.bar{display:grid;grid-template-columns:11.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center;margin:12px 0;font-size:14px}
+.bar i{display:block;height:14px;background:var(--teal);border-radius:2px}
+.bar i.old{background:var(--rule)}
+label{display:block;font-weight:600;margin-top:16px}
+input[type=range]{width:100%;height:44px;accent-color:var(--teal)}
+.out{font:600 44px/1 Inter,sans-serif;color:var(--teal);margin:16px 0 4px}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.gate{border-top:3px solid var(--teal);padding-top:10px}
+.gate.red{border-color:var(--red)}
+.demos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px}
+.demo{margin:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--soft)}
+.demo img{display:block;width:100%;height:auto;cursor:zoom-in;border-bottom:1px solid var(--rule)}
+.demo figcaption{padding:14px 16px;font-size:14px}
+.demo figcaption b{display:block;margin-bottom:4px;color:var(--ink)}
+.lightbox{position:fixed;inset:0;background:rgba(10,16,18,.88);display:none;align-items:center;justify-content:center;padding:24px;z-index:99;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:96vw;max-height:92vh;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600}
+@media(max-width:760px){.hero,.panel,.grid2,.demos{grid-template-columns:minmax(0,1fr)}.figs{border-left:0;padding-left:0}.bar{grid-template-columns:9.5em minmax(0,1fr) 6.5em;font-size:13px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}}
+
+.contact-bar{background:var(--soft);border-bottom:1px solid var(--rule);padding:10px max(16px,calc((100% - 1240px)/2));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;font-size:13px}
+.contact-bar a{color:var(--teal);text-decoration:none;font-weight:600}
+.contact-bar a:hover{text-decoration:underline}
+.contact-links{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.site-footer{border-top:1px solid var(--rule);background:var(--soft);padding:24px max(16px,calc((100% - 1240px)/2));font-size:13.5px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px}
+.site-footer a{color:var(--teal);text-decoration:none;font-weight:600}
+
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="contact-bar" aria-label="Contact Information">
+  <div><a href="index.html" style="margin-right:14px">← Portfolio Home</a><strong>Juniper Zhu</strong> · Bangkok, Thailand · E-commerce Ops &amp; AI Business Automation</div>
+  <div class="contact-links">
+    <a href="mailto:juniperzhu50@gmail.com">juniperzhu50@gmail.com</a>
+    <span>TH: <a href="tel:+66951781483">(+66) 095-178-1483</a></span>
+    <span>CN: <a href="tel:+8618251207263">(+86) 182-5120-7263</a></span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <p class="mut small">Case Study · Short-Video Content Automation · 2026</p>
+    <h1>Turning Thousands of Raw Clips into Daily Publish-Ready Short Videos</h1>
+    <p>An end-to-end automated editing pipeline built for a consumer brand's multi-account short-video matrix: automated media ingestion and shot segmentation, AI visual compliance screening, and rule-based assembly and rendering—leaving human reviewers to focus solely on final creative judgment. Team members upload raw footage, pull finished videos, and log publishing metrics through a multilingual web workspace.</p>
+    <p class="mut small">No brand, account, or client details are included on this page. Metrics reflect a single-day production snapshot from the system's launch week.</p>
+  </div>
+  <div class="figs" id="figs"></div>
+</header>
+
+<section>
+  <h2>Workspace Showcase (Sanitized Demo)</h2>
+  <p class="mut">Real production workspace screens (click any image to expand). Brand names, internal SKU codes, operator names, account handles, and product labels inside thumbnails have been anonymized into DEMO placeholders.</p>
+  <div class="demos">
+    <figure class="demo">
+      <img src="demo-workspace-accounts.png" alt="Multi-account scheduling and publishing workspace (Sanitized Demo)" loading="lazy">
+      <figcaption><b>1. Multi-Account Scheduling &amp; Backfill Workspace</b><span class="mut">Per-account template, audio, and batch generation controls with Chinese/Thai UI toggle and TikTok URL / Spark Ads auth code backfill.</span></figcaption>
+    </figure>
+    <figure class="demo">
+      <img src="demo-video-library.png" alt="Finished video library and CapCut project delivery (Sanitized Demo)" loading="lazy">
+      <figcaption><b>2. Finished Video Library &amp; CapCut Delivery</b><span class="mut">Filter rendered videos by status (Ready / Published), inspect product, auth, and voiceover badges, export CapCut projects in one click, and manage staff visibility.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>The Pipeline: Eight Modules, One Job Each</h2>
+  <p class="mut">Click any stage to see what it does and how it prevents errors.</p>
+  <div class="flow" id="flow" role="group" aria-label="Pipeline stages"></div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+</section>
+
+<section class="grid2">
+  <div>
+    <h2>Performance: Measure First, Then Optimize</h2>
+    <p>Each assembly run evaluates hundreds of shot combinations. Profiling revealed the exact same dataset was being re-read hundreds of times within a single run. Caching by input fingerprint delivered byte-for-byte identical outputs.</p>
+    <div id="bars"></div>
+    <p class="mut small">Light gray: before. Teal: after.</p>
+  </div>
+  <div>
+    <h2>Capacity Estimator</h2>
+    <p>Throughput isn't bottlenecked by code speed—it's governed by a business rule: each raw clip can only be used once per account per day. Drag the sliders to see how daily footage supply and account count set the output ceiling.</p>
+    <label for="clips">Fresh raw clips per day: <span id="clipsV"></span></label>
+    <input type="range" id="clips" min="20" max="400" step="10" value="70">
+    <label for="accts">Active editing accounts: <span id="acctsV"></span></label>
+    <input type="range" id="accts" min="1" max="12" value="4">
+    <div class="out" id="cap"></div>
+    <p class="mut small" id="capNote"></p>
+  </div>
+</section>
+
+<section>
+  <h2>Four Red-Line Compliance Gates</h2>
+  <p class="mut">Compliance is a hard constraint. Whenever any gate is uncertain, the shot is excluded rather than passed.</p>
+  <div class="gates" id="gates"></div>
+</section>
+
+<section>
+  <h2>Engineering Practices</h2>
+  <table class="stack">
+    <thead><tr><th>Problem</th><th>Approach</th><th>Outcome</th></tr></thead>
+    <tbody id="eng"></tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Key Takeaways</h2>
+  <ul id="lessons"></ul>
+  <p class="mut small">Tech Stack: Python, SQLite, FFmpeg, Cloud Vision LLM, Local OCR, Vanilla JS Web Workspace, Reverse-Proxy Tunneling for Remote Access.</p>
+</section>
+
+<script>
+{
+const CASE={
+  figs:[
+    ["21","Finished videos delivered on Day 1 (4 accounts)"],
+    ["1,225","Automated tests passing before every release"],
+    ["9×","Faster assembly (6–9 min → 40–60 s)"],
+    ["$0.006","AI compliance screening cost per shot"]
+  ],
+  steps:[
+    {n:"Media Ingestion",s:"Upload, dedupe & cut",d:"Team members drag raw footage into the web workspace. Files are deduplicated by content hash with skipped uploads logged, then automatically split into shots with keyframes extracted.",g:["Content-hash deduplication blocks duplicate uploads","Dependent jobs pause automatically if storage disconnects","Every stage supports checkpoint resume"]},
+    {n:"Shot Tagging",s:"Vehicle & stage ID",d:"A vision model tags each shot by workflow stage (dirty, foam, rinse, after-wash), vehicle type, and whether the product appears on screen.",g:["Labels are stored in SQLite and support manual overrides","Manually excluded shots are never auto-restored"]},
+    {n:"Compliance Screening",s:"Text, faces & rivals",d:"Local OCR runs a first pass, followed by cloud vision review on 3 frames per shot to catch legible competitor branding, unauthorized faces, or burned-in foreign text.",g:["Forced IPv4 with strict timeouts prevents stalled runs","Hard daily spend cap halts scanning once reached","Only scans newly uploaded shots from the current batch"]},
+    {n:"Script & Copy",s:"Hooks & captions",d:"Each video format rotates through 8–10 opening hooks. Captions are generated strictly from what actually appears in the selected shots—never invented.",g:["Copy bank organized by video format","Prevents consecutive videos from reusing the same hook"]},
+    {n:"Auto Assembly",s:"Rule-driven cuts",d:"Multi-vehicle fast-cut editing: 0.8–1.5 s per shot, strict chronological stage order, 2–4 vehicles blended per stage, and product hero shots placed at the opening, middle, and close.",g:["Pacing cap: max 28 shots per 30 seconds","Each raw clip used at most once per account per day","Reseeds automatically if constraints fail—never outputs a bad cut"]},
+    {n:"Rendering",s:"Queue & throttling",d:"All heavy jobs share a single scheduler: max 2 concurrent jobs machine-wide, with 1 slot reserved for employee-triggered tasks.",g:["Runs at lowest OS priority so the workspace stays responsive","Full test suites and vision jobs run mutually exclusively"]},
+    {n:"Review & QA",s:"Frame check & audit",d:"An automated rule auditor verifies pacing, compliance gates, and stage order before human frame-by-frame review. When in doubt, drop the shot.",g:["Spot-check mode unlocks only below a 20% rejection rate","Delivered master files are never overwritten"]},
+    {n:"Delivery & Loop",s:"Workspace & metrics",d:"Approved videos route straight to their assigned accounts. Staff publish manually and log live URLs so performance data feeds back into the next content cycle.",g:["Multilingual staff interface","Human-in-the-loop publishing—no blind auto-posting"]}
+  ],
+  bars:[
+    ["Assemble 4 videos",480,50,"s"],
+    ["Detect exhausted pool",283,32,"s"],
+    ["Slowest single query",3.58,0.026,"s"],
+    ["Full test suite",597,234,"s"]
+  ],
+  perClip:0.36,
+  gates:[
+    ["Chinese & Foreign Text","Burned-in captions, store signage, and stickers: local OCR + cloud vision review"],
+    ["Human Faces","Any shot showing unauthorized individuals' faces is automatically excluded"],
+    ["Competitor Brands","Legible rival bottles, labels, or handheld products are excluded; blurry distant shelves are allowed"],
+    ["License Plates & Location Clues","License plates or storefront details that reveal footage origin are excluded",1]
+  ],
+  eng:[
+    ["Tests \"polluted\" in production","All fixes are built in an isolated copy; files swap in one by one only after the full test suite exits 0, with pre-swap hash checks and a post-swap full re-run.","10 fix batches shipped in one day with zero rollbacks"],
+    ["Background job deadlocks","Added mutual exclusion and a reserved slot to the queue; retry loops skip automatically after 3 stalled attempts.","Test wait time cut from ~2 hours to instant"],
+    ["Flaky cloud vision scans","Diagnosed broken local IPv6 routing; enforced IPv4 with explicit connection timeouts.","Dropped from multi-minute hangs to 40 s per batch"],
+    ["Can local models replace cloud?","300-shot double-blind benchmark: local model had 1.3% false negatives, but ~80% false positives.","Verdict: local for first-pass triage, cloud for final call"],
+    ["Runaway API spend risk","Enforced daily spend caps, chunked execution, and pre-batch cost estimation.","Actual daily spend $5.60 vs. $11 cap"]
+  ],
+  lessons:[
+    "Bottlenecks usually live in business rules, not code. A 9× speedup produced zero extra videos—shooting more raw footage does.",
+    "\"Drop when in doubt\" is far cheaper than \"pass whenever possible\": one compliance violation costs far more than producing one fewer video.",
+    "Every automated file swap still needs human sign-off on the results, even when test pass rates are high.",
+    "Names must mean what they say: a \"dry-run\" mode that silently calls paid APIs is a trap that belongs in automated tests."
+  ]
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("figs").innerHTML=CASE.figs.map(([v,l])=>`<div class="fig"><b>${esc(v)}</b>${esc(l)}</div>`).join("");
+const flow=$("flow");
+flow.innerHTML=CASE.steps.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(s.n)}<span>${esc(s.s)}</span></button>`).join("");
+function pick(i){
+  [...flow.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+  const s=CASE.steps[i];
+  $("panel").innerHTML=`<div><h3 style="margin-top:0">${i+1}. ${esc(s.n)}</h3><p style="margin:0">${esc(s.d)}</p></div><div><b>How errors are prevented</b><ul>${s.g.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></div>`;
+}
+flow.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.i)});
+pick(4);
+$("bars").innerHTML=CASE.bars.map(([n,a,b,u])=>{const m=Math.max(a,b);return `<div class="bar"><span>${esc(n)}</span><span><i class="old" style="width:${a/m*100}%"></i><i style="width:${Math.max(b/m*100,1)}%;margin-top:4px"></i></span><span class="mut">${a} → ${b} ${esc(u)}</span></div>`}).join("");
+function cap(){
+  const c=+$("clips").value,a=+$("accts").value;
+  $("clipsV").textContent=c;$("acctsV").textContent=a;
+  const n=Math.round(c*CASE.perClip*a/4*1.0);
+  $("cap").textContent=`~${n} videos / day`;
+  $("capNote").textContent=n>=100?"Meets the 100 videos/day target.":`About ${100-n} videos short of the 100/day target. Projected from Day-1 production data, not a guaranteed SLA.`;
+}
+["clips","accts"].forEach(id=>$(id).addEventListener("input",cap));cap();
+$("gates").innerHTML=CASE.gates.map(([t,d,r])=>`<div class="gate${r?" red":""}"><b>${esc(t)}</b><p class="mut" style="margin:.3em 0 0">${esc(d)}</p></div>`).join("");
+$("eng").innerHTML=CASE.eng.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+$("lessons").innerHTML=CASE.lessons.map(l=>`<li>${esc(l)}</li>`).join("");
+const lb=document.createElement("div");lb.className="lightbox";lb.setAttribute("role","dialog");lb.setAttribute("aria-label","Expanded preview");lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+const lbImg=lb.querySelector("img");
+document.querySelectorAll(".demo img").forEach(img=>img.addEventListener("click",()=>{lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add("open")}));
+lb.addEventListener("click",()=>lb.classList.remove("open"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("open")});
+}
+</script>
+<footer class="site-footer">
+  <div><strong>Juniper Zhu</strong> · Bangkok, Thailand · Open to Full-Time Roles in Thailand (Non-B &amp; Work Permit) &amp; Long-Term Remote</div>
+  <div>Email: <a href="mailto:juniperzhu50@gmail.com">juniperzhu50@gmail.com</a> · Mobile: (+66) 095-178-1483 / (+86) 182-5120-7263</div>
+</footer>
+</body>
+</html>

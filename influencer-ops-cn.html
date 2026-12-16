@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>达人营销全链路 SOP 自动化工作台（交互式 Demo）</title>
+<meta name="description" content="东南亚电商达人营销 SOP 自动化工作台作品集案例（中文版）：一键建联查重、TK/LINE 表单建档、视频交付跟踪、数据回收、视频/版权/gencode 采购及财务打款闭环。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mut:light-dark(#5b6168,#9aa6a8);--teal:light-dark(#0b5d63,#5fc3c9);--rule:light-dark(#d9dde0,#24302f);--soft:light-dark(#eef4f4,#132022);--red:light-dark(#a3261c,#f08a80);--amber:light-dark(#9a5b13,#f0b86e);--green:light-dark(#146c43,#5ad19a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text","Noto Sans SC",serif;font-weight:400;line-height:1.15;margin:0 0 .45em}
+h1{font-size:clamp(30px,4.8vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px;font-family:inherit;font-weight:600}
+section,header{padding:48px max(16px,calc((100% - 1240px)/2))}
+section{border-top:1px solid var(--rule)}
+p{max-width:70ch}.mut{color:var(--mut)}.small{font-size:13px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--teal);color:var(--teal);background:var(--soft);vertical-align:middle;margin-left:8px}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px;align-items:start}
+.figs{border-left:1px solid var(--rule);padding-left:24px}
+.fig{padding:12px 0;border-bottom:1px solid var(--rule)}
+.fig b{display:block;font:600 28px/1.15 Inter,sans-serif;color:var(--teal)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.flow button{flex:1 1 160px;min-height:68px;padding:10px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 14px/1.35 inherit;text-align:left;cursor:pointer;border-radius:4px}
+.flow button span{display:block;font-weight:400;color:var(--mut);font-size:12.5px;margin-top:2px}
+.flow button[aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.flow button[aria-pressed=true] span{color:var(--bg)}
+.flow button:focus-visible,input:focus-visible,select:focus-visible,.tabbtn:focus-visible,.btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.panel{background:var(--soft);padding:20px 24px;border-radius:6px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+.panel ul{margin:.4em 0 0;padding-left:1.2em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 16px}
+.tabbtn{padding:9px 16px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 14px/1.2 inherit;border-radius:4px;cursor:pointer}
+.tabbtn[aria-selected=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.tabpane{display:none;background:var(--soft);border:1px solid var(--rule);border-radius:6px;padding:22px}
+.tabpane.active{display:block}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.chip{padding:5px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;font:600 13px/1.2 inherit;cursor:pointer}
+.chip.on{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--bg);border:1px solid var(--rule);border-radius:5px;padding:12px 14px}
+.kpi b{display:block;font:600 22px/1.2 Inter,sans-serif;color:var(--teal)}
+.kpi span{font-size:12.5px;color:var(--mut)}
+.tblwrap{overflow-x:auto;background:var(--bg);border:1px solid var(--rule);border-radius:5px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:10px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:12px;font-weight:600;margin:0 4px 4px 0;border:1px solid var(--rule);background:var(--soft)}
+.tag.ok{border-color:var(--green);color:var(--green)}
+.tag.warn{border-color:var(--amber);color:var(--amber)}
+.tag.err{border-color:var(--red);color:var(--red)}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{display:block;font-weight:600;font-size:13.5px;margin-bottom:4px}
+input[type=text],input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);font:14px/1.3 inherit}
+.btn{padding:10px 18px;border:0;border-radius:4px;background:var(--teal);color:var(--bg);font:600 14px/1.2 inherit;cursor:pointer}
+.btn.sec{background:var(--bg);color:var(--ink);border:1px solid var(--rule)}
+.alert{margin-top:14px;padding:12px 14px;border-radius:4px;font-size:14px;display:none}
+.alert.show{display:block}
+.alert.err{background:color-mix(in srgb,var(--red) 12%,var(--bg));border:1px solid var(--red);color:var(--red)}
+.alert.ok{background:color-mix(in srgb,var(--green) 12%,var(--bg));border:1px solid var(--green);color:var(--green)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+input[type=range]{width:100%;height:38px;accent-color:var(--teal)}
+.out{font:600 36px/1.1 Inter,sans-serif;color:var(--teal);margin:12px 0 4px}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.gate{border-top:3px solid var(--teal);padding-top:10px}
+@media(max-width:760px){.hero,.panel,.grid2{grid-template-columns:minmax(0,1fr)}.figs{border-left:0;padding-left:0}}
+
+.contact-bar{background:var(--soft);border-bottom:1px solid var(--rule);padding:10px max(16px,calc((100% - 1240px)/2));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;font-size:13px}
+.contact-bar a{color:var(--teal);text-decoration:none;font-weight:600}
+.contact-bar a:hover{text-decoration:underline}
+.contact-links{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.site-footer{border-top:1px solid var(--rule);background:var(--soft);padding:24px max(16px,calc((100% - 1240px)/2));font-size:13.5px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px}
+.site-footer a{color:var(--teal);text-decoration:none;font-weight:600}
+
+</style>
+</head>
+<body>
+<nav class="contact-bar" aria-label="联系信息">
+  <div><a href="index.html" style="margin-right:14px">← 返回作品集主页</a><strong>朱依萍 Juniper Zhu</strong> · 泰国曼谷 · 跨境电商与 AI 业务自动化</div>
+  <div class="contact-links">
+    <a href="mailto:juniperzhu50@gmail.com">juniperzhu50@gmail.com</a>
+    <span>TH: <a href="tel:+66951781483">(+66) 095-178-1483</a></span>
+    <span>CN: <a href="tel:+8618251207263">(+86) 182-5120-7263</a></span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <p class="mut small">作品集案例 · 达人营销 SOP 自动化 · 2026 <span class="badge">交互式 DEMO</span></p>
+    <h1>从零散表格到闭环工作台：东南亚达人营销全链路自动化系统</h1>
+    <p>面向中泰跨国电商运营团队搭建的达人营销一体化工作台：打通 TikTok Shop 后台建联、LINE 沟通与表单回填、达人自动查重、寄样与视频交付建档、数据回收、商业采购（视频买断 / 版权 / Spark Ads <code>gencode</code> 授权码）以及财务打款对账全链路，彻底替代人工翻聊天记录与手工拼表。</p>
+    <p class="mut small">说明：本页不含任何真实品牌、达人隐私或客户信息；下方交互工作台中的达人与金额记录为脱敏模拟 Demo 数据，用于直观演示真实系统的业务逻辑（真实历史指标可随时回填替换）。</p>
+  </div>
+  <div class="figs" id="figs"></div>
+</header>
+
+<section>
+  <h2>业务闭环：六大核心模块</h2>
+  <p class="mut">点击任意环节，查看业务流转方式与防出错机制。</p>
+  <div class="flow" id="flow" role="group" aria-label="达人营销流程模块"></div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+</section>
+
+<section>
+  <h2>交互式工作台 Demo（可直接体验）</h2>
+  <p class="mut">模拟真实团队在 Lark Base + 表单工作台中的日常操作：查重防撞单、全链路台账筛选、<code>gencode</code> 与财务打款追踪，以及漏斗预算测算。</p>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tabbtn" role="tab" aria-selected="true" data-tab="t1">1. 全链路达人台账（含版权/gencode/打款）</button>
+    <button type="button" class="tabbtn" role="tab" aria-selected="false" data-tab="t2">2. 一键建联查重 &amp; LINE 表单入库演示</button>
+    <button type="button" class="tabbtn" role="tab" aria-selected="false" data-tab="t3">3. 达人触达漏斗与预算测算器</button>
+  </div>
+
+  <!-- Tab 1: Full Lifecycle Table -->
+  <div class="tabpane active" id="t1">
+    <div class="kpis" id="kpis"></div>
+    <div class="filters" id="filters"></div>
+    <div class="tblwrap">
+      <table>
+        <thead>
+          <tr>
+            <th>达人账号 &amp; 建联渠道</th>
+            <th>达人画像 &amp; 报价</th>
+            <th>推进阶段</th>
+            <th>视频建档与数据回收</th>
+            <th>采购权益（视频/版权/gencode）</th>
+            <th>财务打款记录</th>
+            <th>快捷演示</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="mut small" style="margin:10px 0 0">提示：点击右侧「推进阶段」按钮可模拟团队实时更新达人状态，顶部统计卡片会同步联动刷新。</p>
+  </div>
+
+  <!-- Tab 2: Dedupe + Intake Form Simulator -->
+  <div class="tabpane" id="t2">
+    <p style="margin-top:0"><strong>真实业务场景：</strong>运营先在 TikTok 后台一键触达达人，引导至 LINE 沟通报价后，填写统一收集表单自动回写工作台。系统按 <code>TikTok Handle</code> 自动查重，防止多名运营重复建联同一位达人。</p>
+    <div class="formgrid">
+      <div>
+        <label for="fHandle">TikTok 账号 ID（查重主键）</label>
+        <input type="text" id="fHandle" placeholder="例如 @demo_beauty_01 或输入新账号" value="@demo_home_01">
+      </div>
+      <div>
+        <label for="fLine">LINE ID / 沟通渠道</label>
+        <input type="text" id="fLine" placeholder="例如 line_demo_99" value="line_demo_new">
+      </div>
+      <div>
+        <label for="fTier">粉丝量级</label>
+        <select id="fTier">
+          <option value="KOC (5K–20K)">KOC (5K–20K)</option>
+          <option value="腰部达人 (20K–100K)" selected>腰部达人 (20K–100K)</option>
+          <option value="头部达人 (100K+)">头部达人 (100K+)</option>
+        </select>
+      </div>
+      <div>
+        <label for="fFee">合作报价（THB，纯佣填 0）</label>
+        <input type="number" id="fFee" min="0" step="500" value="3500">
+      </div>
+      <div>
+        <label for="fRights">拟采购权益</label>
+        <select id="fRights">
+          <option value="纯佣寄样">纯佣寄样（无固定费）</option>
+          <option value="视频 + gencode (30天)" selected>视频 + gencode (30天)</option>
+          <option value="视频 + 版权买断 + gencode">视频 + 版权买断 + gencode</option>
+        </select>
+      </div>
+      <div>
+        <label for="fOwner">跟进运营</label>
+        <select id="fOwner">
+          <option value="Operator A">Operator A</option>
+          <option value="Operator B">Operator B</option>
+          <option value="Operator C">Operator C</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn" id="btnSubmit">模拟表单提交并查重入库</button>
+      <button type="button" class="btn sec" id="btnTryDup">测试撞单拦截（填入已存在账号）</button>
+      <button type="button" class="btn sec" id="btnTryNew">填入新达人示例</button>
+    </div>
+    <div class="alert" id="formAlert" role="status"></div>
+  </div>
+
+  <!-- Tab 3: Funnel & Budget Calculator -->
+  <div class="tabpane" id="t3">
+    <div class="grid2">
+      <div>
+        <p style="margin-top:0">拖动参数，按东南亚达人运营常见漏斗比例估算每周可交付成片量、可投流 <code>gencode</code> 素材数及预计现金预算（用于排期规划，非承诺值）。</p>
+        <label for="sOut">每周建联达人数：<span id="vOut"></span> 位</label>
+        <input type="range" id="sOut" min="50" max="1000" step="50" value="300">
+        <label for="sRep">建联回复并建档率：<span id="vRep"></span>%</label>
+        <input type="range" id="sRep" min="5" max="40" step="1" value="15">
+        <label for="sDel">寄样/合作实际出片率：<span id="vDel"></span>%</label>
+        <input type="range" id="sDel" min="15" max="80" step="5" value="45">
+        <label for="sAvg">单条付费合作均价（含视频/版权/gencode）：<span id="vAvg"></span> THB</label>
+        <input type="range" id="sAvg" min="0" max="10000" step="500" value="2500">
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:20px">
+        <h3 style="margin-top:0">每周预估产出与预算（测算模型）</h3>
+        <div class="out" id="cVideos"></div>
+        <p class="mut small" id="cDetail" style="margin-top:0"></p>
+        <div class="kpis" style="margin-top:16px;margin-bottom:0">
+          <div class="kpi"><b id="cSigned">0</b><span>建档合作达人</span></div>
+          <div class="kpi"><b id="cGencode">0</b><span>可投流 gencode 预估</span></div>
+          <div class="kpi"><b id="cBudget">฿0</b><span>预计周结算预算</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>核心痛点与系统化解法</h2>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>团队原有痛点</th><th>工作台自动化解法</th><th>业务价值</th></tr></thead>
+      <tbody id="eng"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>项目复盘与沉淀</h2>
+  <ul id="lessons"></ul>
+  <p class="mut small">技术与工具栈：Lark Base 多维表格与自动化规则、TikTok Shop 达人后台、LINE 外部沟通、收集表单、账号主键自动查重、中泰双语 SOP 与团队日报视图。</p>
+</section>
+
+<script>
+{
+const DATA={
+  figs:[
+    ["6 大模块","建联 → 建档 → 交付 → 回收 → 权益采购 → 财务打款"],
+    ["自动查重","TikTok Handle 主键校验，杜绝跨人重复触达"],
+    ["权益可追溯","视频买断、版权归属与 Spark Ads gencode 绑定"],
+    ["中泰协同","统一 Lark Base 工作台 + 表单 + 团队日报体系"]
+  ],
+  steps:[
+    {n:"1. 一键建联",s:"批量触达与防撞单",d:"按类目与粉丝画像筛选达人后，通过 TikTok 后台发起一键邀约；在入库与派单前自动按账号 ID 查重，已有跟进人的达人直接拦截提示。",g:["账号主键自动查重，避免多人重复私信同一达人","清晰标记负责人与首次触达时间","拉黑/失联达人永久标记，防止二次踩坑"]},
+    {n:"2. 达人建档",s:"TK + LINE 表单回填",d:"达人经 TikTok 后台或 LINE 回复意向后，运营只需填写统一表单，即可一次性沉淀达人全量资料：联系方式、收样地址、类目、粉丝画像与阶梯报价。",g:["必填项校验（报价、联系方式、账号链接缺一不可）","报价历史留痕，换人接手无需翻查个人 LINE 聊天记录","自动分配合作编号并同步至团队视图"]},
+    {n:"3. 视频跟踪建档",s:"寄样、催稿与归档",d:"围绕寄样签收、脚本确认、初稿审核与正式发布全流程追踪，成片上线后自动归档视频原链、发布日期与对应 SKU，形成可检索达人内容库。",g:["逾期未出片自动标红提醒运营跟进","视频文件/链接与达人档案一对一绑定","退回修改意见留档，减少沟通误差"]},
+    {n:"4. 数据回收",s:"曝光、转化与日报",d:"定期回收已发布视频的播放量、互动率、商品点击、出单量与 GMV，汇总至团队日报与看板，识别高转化达人进入复投池。",g:["统一数据口径，区分自然流量与投流贡献","自动识别高潜爆款视频，触发广告投流衔接","支持按运营/品牌/周期一键生成团队日报"]},
+    {n:"5. 商业权益采购",s:"视频 / 版权 / gencode",d:"结构化记录每条达人视频的购买情况：是否购买视频原片、是否含商业版权买断、是否获取 TikTok Spark Ads 授权码（gencode）及有效期。",g:["gencode 授权到期前提前预警续期","明确区分「仅挂车」「投流授权」「全版权买断」避免侵权","高转化达人素材直接流转至广告投放团队"]},
+    {n:"6. 财务打款闭环",s:"对账、审批与结算",d:"将达人报价、权益采购费与视频交付验收结果绑定：只有验收通过且权益凭证齐全才触发打款申请，完整留存打款时间、金额与凭证状态。",g:["验收与打款联动，防止未出片先误付或重复付款","单条合作总成本自动汇总，核算真实 ROI","月度结算明细一键导出供财务对账"]}
+  ],
+  eng:[
+    ["多人重复触达同一达人，显得品牌不专业且浪费人力","工作台以 TikTok Handle 为唯一主键，入库与提交表单实时自动查重并提示原负责人","彻底消除团队内部撞单"],
+    ["达人报价和信息散落在运营个人 LINE 聊天记录里，离职即丢失","统一「TK 后台触达 + LINE 沟通 → 表单回填」流程，所有资料与收费标准集中落库","达人资产沉淀为公司资产，新人接手零断层"],
+    ["寄样后失联、视频延期难以追踪","建立「寄样 → 签收 → 出片 → 建档」状态机与团队日报追踪视图","寄样履约率与逾期节点一目了然"],
+    ["广告投放找不到优质视频的 gencode，或版权范围不清引发风险","单独拆出「购买情况」模块，记录视频原片、版权范围、gencode 授权码与到期日","达人内容无缝衔接广告投放（Spark Ads）"],
+    ["财务打款核对耗时、易错付或漏付","打款记录与视频交付验收、采购费用强关联，清晰追踪待审核/已打款状态","费用清晰可审计，直接反哺单品盈利模型"]
+  ],
+  lessons:[
+    "达人营销的真正壁垒不是发了多少条私信，而是把「触达—报价—交付—授权—结算」做成可复用的数据资产。",
+    "把「购买情况（视频/版权/gencode）」和「财务打款」纳入同一个工作台后，内容运营、广告投放与财务三方协作摩擦大幅降低。",
+    "表单入口必须极简，让一线运营在 LINE 谈完就能 30 秒回填，流程才能真正落地而不是变成形式主义。"
+  ]
+};
+
+let rows=[
+  {id:"CR-001",handle:"@demo_home_01",channel:"TK后台 + LINE",line:"line_home01",tier:"腰部 (48K)",fee:3500,owner:"Operator A",stage:"已买断gencode",video:"已发布 · 2026-12-08",metrics:"播放 86.4K · 模拟GMV ฿28,400",rights:["视频原片","gencode (30天)"],gencode:"DEMO-AUTH-8841",pay:"已打款 ฿3,500"},
+  {id:"CR-002",handle:"@demo_clean_02",channel:"TK后台 + LINE",line:"line_clean02",tier:"KOC (14K)",fee:0,owner:"Operator B",stage:"已交付待回数",video:"已发布 · 2026-12-11",metrics:"数据回收中（48h观察）",rights:["纯佣寄样"],gencode:"待申请",pay:"纯佣无需打款"},
+  {id:"CR-003",handle:"@demo_car_03",channel:"TK后台 + LINE",line:"line_car03",tier:"头部 (165K)",fee:8500,owner:"Operator A",stage:"已完成打款",video:"已归档 · 2026-12-04",metrics:"播放 214K · 模拟GMV ฿74,900",rights:["视频原片","版权买断","gencode (60天)"],gencode:"DEMO-AUTH-9920",pay:"已打款 ฿8,500"},
+  {id:"CR-004",handle:"@demo_daily_04",channel:"TK后台 + LINE",line:"line_daily04",tier:"腰部 (32K)",fee:2500,owner:"Operator C",stage:"已寄样待出片",video:"已签收 · 预计12-16交片",metrics:"待发布",rights:["视频 + gencode (30天)"],gencode:"待出片后获取",pay:"待验收打款"},
+  {id:"CR-005",handle:"@demo_review_05",channel:"TK后台",line:"line_rev05",tier:"KOC (9K)",fee:1200,owner:"Operator B",stage:"建联建档中",video:"未寄样",metrics:"—",rights:["拟购视频原片"],gencode:"—",pay:"未触发"}
+];
+
+const STAGES=["全部","建联建档中","已寄样待出片","已交付待回数","已买断gencode","已完成打款"];
+const NEXT_STAGE={"建联建档中":"已寄样待出片","已寄样待出片":"已交付待回数","已交付待回数":"已买断gencode","已买断gencode":"已完成打款","已完成打款":"已完成打款"};
+let activeFilter="全部";
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+$("figs").innerHTML=DATA.figs.map(([v,l])=>`<div class="fig"><b>${esc(v)}</b>${esc(l)}</div>`).join("");
+const flow=$("flow");
+flow.innerHTML=DATA.steps.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(s.n)}<span>${esc(s.s)}</span></button>`).join("");
+function pick(i){
+  [...flow.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+  const s=DATA.steps[i];
+  $("panel").innerHTML=`<div><h3 style="margin-top:0">${esc(s.n)}</h3><p style="margin:0">${esc(s.d)}</p></div><div><b>防错与标准化机制</b><ul>${s.g.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></div>`;
+}
+flow.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.i)});
+pick(0);
+
+document.querySelectorAll(".tabbtn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".tabbtn").forEach(b=>b.setAttribute("aria-selected",b===btn));
+    document.querySelectorAll(".tabpane").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.tab));
+  });
+});
+
+function renderTable(){
+  const total=rows.length;
+  const gencodeCnt=rows.filter(r=>r.gencode.startsWith("DEMO-AUTH")).length;
+  const paidSum=rows.filter(r=>r.pay.startsWith("已打款")).reduce((a,r)=>a+r.fee,0);
+  const pendingPay=rows.filter(r=>r.pay.includes("待")).length;
+  $("kpis").innerHTML=`
+    <div class="kpi"><b>${total}</b><span>Demo 在库达人</span></div>
+    <div class="kpi"><b>${gencodeCnt}</b><span>已获 gencode 可投流</span></div>
+    <div class="kpi"><b>฿${paidSum.toLocaleString()}</b><span>模拟已打款金额</span></div>
+    <div class="kpi"><b>${pendingPay}</b><span>待验收/待打款笔数</span></div>`;
+
+  $("filters").innerHTML=STAGES.map(st=>`<button type="button" class="chip${st===activeFilter?" on":""}" data-st="${esc(st)}">${esc(st)}</button>`).join("");
+  const shown=activeFilter==="全部"?rows:rows.filter(r=>r.stage===activeFilter);
+  $("tbody").innerHTML=shown.map(r=>{
+    const stCls=r.stage==="已完成打款"||r.stage==="已买断gencode"?"ok":(r.stage==="已寄样待出片"?"warn":"");
+    const payCls=r.pay.startsWith("已打款")?"ok":(r.pay.includes("待")?"warn":"");
+    return `<tr>
+      <td><b>${esc(r.handle)}</b><div class="mut small">${esc(r.channel)} · ${esc(r.line)}<br>跟进：${esc(r.owner)}</div></td>
+      <td>${esc(r.tier)}<div class="mut small">报价：${r.fee?("฿"+r.fee.toLocaleString()):"纯佣 (฿0)"}</div></td>
+      <td><span class="tag ${stCls}">${esc(r.stage)}</span></td>
+      <td>${esc(r.video)}<div class="mut small">${esc(r.metrics)}</div></td>
+      <td>${r.rights.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}<div class="mut small">授权码：<code>${esc(r.gencode)}</code></div></td>
+      <td><span class="tag ${payCls}">${esc(r.pay)}</span></td>
+      <td>${r.stage!=="已完成打款"?`<button type="button" class="btn sec" style="padding:5px 9px;font-size:12px" data-adv="${esc(r.id)}">推进下一阶段</button>`:'<span class="mut small">已闭环</span>'}</td>
+    </tr>`;
+  }).join("");
+}
+
+$("filters").addEventListener("click",e=>{
+  const c=e.target.closest(".chip");
+  if(c){activeFilter=c.dataset.st;renderTable();}
+});
+$("tbody").addEventListener("click",e=>{
+  const b=e.target.closest("[data-adv]");
+  if(!b)return;
+  const r=rows.find(x=>x.id===b.dataset.adv);
+  if(!r)return;
+  r.stage=NEXT_STAGE[r.stage];
+  if(r.stage==="已寄样待出片"){r.video="已寄样 · 跟进签收";r.pay=r.fee?"待验收打款":"纯佣无需打款";}
+  if(r.stage==="已交付待回数"){r.video="已发布 · 2026-12-14";r.metrics="数据回收中（演示更新）";}
+  if(r.stage==="已买断gencode"){r.gencode="DEMO-AUTH-"+Math.floor(1000+Math.random()*9000);if(!r.rights.some(x=>x.includes("gencode")))r.rights.push("gencode (30天)");}
+  if(r.stage==="已完成打款"){r.pay=r.fee?`已打款 ฿${r.fee.toLocaleString()}`:"纯佣无需打款";}
+  renderTable();
+});
+renderTable();
+
+$("btnTryDup").addEventListener("click",()=>{$("fHandle").value="@demo_home_01";$("fLine").value="line_home01";});
+$("btnTryNew").addEventListener("click",()=>{$("fHandle").value="@demo_creator_"+Math.floor(10+Math.random()*89);$("fLine").value="line_new_"+Math.floor(10+Math.random()*89);});
+$("btnSubmit").addEventListener("click",()=>{
+  let h=$("fHandle").value.trim();
+  if(!h){return;}
+  if(!h.startsWith("@"))h="@"+h;
+  const al=$("formAlert");
+  const dup=rows.find(r=>r.handle.toLowerCase()===h.toLowerCase());
+  if(dup){
+    al.className="alert show err";
+    al.innerHTML=`<strong>自动查重拦截：</strong>账号 <code>${esc(h)}</code> 已在库中（跟进人：${esc(dup.owner)}，当前阶段：${esc(dup.stage)}），系统已阻止重复建联与重复建档。`;
+    return;
+  }
+  const fee=Math.max(0,+$("fFee").value||0);
+  const rights=$("fRights").value;
+  rows.unshift({
+    id:"CR-"+String(rows.length+1).padStart(3,"0"),
+    handle:h,
+    channel:"TK后台 + LINE",
+    line:$("fLine").value.trim()||"line_demo",
+    tier:$("fTier").value,
+    fee:fee,
+    owner:$("fOwner").value,
+    stage:"建联建档中",
+    video:"表单已建档 · 待寄样",
+    metrics:"—",
+    rights:[rights],
+    gencode:"待出片后获取",
+    pay:fee?"待验收打款":"纯佣无需打款"
+  });
+  al.className="alert show ok";
+  al.innerHTML=`<strong>建档成功：</strong>账号 <code>${esc(h)}</code> 已通过查重并实时写入「全链路达人台账」（可切换回 Tab 1 查看并点击推进阶段）。`;
+  activeFilter="全部";
+  renderTable();
+});
+
+function calc(){
+  const out=+$("sOut").value,rep=+$("sRep").value,del=+$("sDel").value,avg=+$("sAvg").value;
+  $("vOut").textContent=out;$("vRep").textContent=rep;$("vDel").textContent=del;$("vAvg").textContent=avg.toLocaleString();
+  const signed=Math.round(out*rep/100);
+  const vids=Math.max(0,Math.round(signed*del/100));
+  const gc=Math.round(vids*0.45);
+  const budget=vids*avg;
+  $("cVideos").textContent=`约 ${vids} 条成片 / 周`;
+  $("cDetail").textContent=`基于每周触达 ${out} 位 → 建档 ${signed} 位 → 出片 ${vids} 条推算（按约 45% 优质视频申请 gencode 投流测算）。`;
+  $("cSigned").textContent=signed;
+  $("cGencode").textContent=gc;
+  $("cBudget").textContent="฿"+budget.toLocaleString();
+}
+["sOut","sRep","sDel","sAvg"].forEach(id=>$(id).addEventListener("input",calc));
+calc();
+
+$("eng").innerHTML=DATA.eng.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+$("lessons").innerHTML=DATA.lessons.map(l=>`<li>${esc(l)}</li>`).join("");
+}
+</script>
+<footer class="site-footer">
+  <div><strong>朱依萍 Juniper Zhu</strong>｜泰国曼谷｜开放泰国本地全职（需支持 Non-B &amp; WP）及长期远程机会</div>
+  <div>邮箱：<a href="mailto:juniperzhu50@gmail.com">juniperzhu50@gmail.com</a> ｜ 电话：(+66) 095-178-1483 / (+86) 182-5120-7263</div>
+</footer>
+</body>
+</html>

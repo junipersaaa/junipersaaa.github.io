@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>短视频自动剪辑流水线（中文版）</title>
+<meta name="description" content="短视频自动剪辑系统作品集案例页（中文版）：素材入库、红线筛查、自动排片、复核与交付的完整流水线。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mut:light-dark(#5b6168,#9aa6a8);--teal:light-dark(#0b5d63,#5fc3c9);--rule:light-dark(#d9dde0,#24302f);--soft:light-dark(#eef4f4,#132022);--red:light-dark(#a3261c,#f08a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Libre Caslon Text","Noto Sans SC",serif;font-weight:400;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}
+section,header{padding:48px max(16px,calc((100% - 1240px)/2))}
+section{border-top:1px solid var(--rule)}
+p{max-width:68ch}.mut{color:var(--mut)}.small{font-size:13px}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px;align-items:start}
+.figs{border-left:1px solid var(--rule);padding-left:24px}
+.fig{padding:12px 0;border-bottom:1px solid var(--rule)}
+.fig b{display:block;font:600 30px/1.1 Inter,sans-serif;color:var(--teal)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.flow button{flex:1 1 120px;min-height:64px;padding:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 14px/1.3 inherit;text-align:left;cursor:pointer;border-radius:4px}
+.flow button span{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.flow button[aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.flow button[aria-pressed=true] span{color:var(--bg)}
+.flow button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.panel{background:var(--soft);padding:20px 24px;border-radius:4px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.panel ul{margin:0;padding-left:1.2em}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 6em;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.bar i{display:block;height:14px;background:var(--teal);border-radius:2px}
+.bar i.old{background:var(--rule)}
+label{display:block;font-weight:600;margin-top:16px}
+input[type=range]{width:100%;height:44px;accent-color:var(--teal)}
+.out{font:600 44px/1 Inter,sans-serif;color:var(--teal);margin:16px 0 4px}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.gate{border-top:3px solid var(--teal);padding-top:10px}
+.gate.red{border-color:var(--red)}
+.demos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px}
+.demo{margin:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--soft)}
+.demo img{display:block;width:100%;height:auto;cursor:zoom-in;border-bottom:1px solid var(--rule)}
+.demo figcaption{padding:14px 16px;font-size:14px}
+.demo figcaption b{display:block;margin-bottom:4px;color:var(--ink)}
+.lightbox{position:fixed;inset:0;background:rgba(10,16,18,.88);display:none;align-items:center;justify-content:center;padding:24px;z-index:99;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:96vw;max-height:92vh;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600}
+@media(max-width:760px){.hero,.panel,.grid2,.demos{grid-template-columns:minmax(0,1fr)}.figs{border-left:0;padding-left:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
+
+.contact-bar{background:var(--soft);border-bottom:1px solid var(--rule);padding:10px max(16px,calc((100% - 1240px)/2));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;font-size:13px}
+.contact-bar a{color:var(--teal);text-decoration:none;font-weight:600}
+.contact-bar a:hover{text-decoration:underline}
+.contact-links{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.site-footer{border-top:1px solid var(--rule);background:var(--soft);padding:24px max(16px,calc((100% - 1240px)/2));font-size:13.5px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px}
+.site-footer a{color:var(--teal);text-decoration:none;font-weight:600}
+
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="contact-bar" aria-label="联系信息">
+  <div><a href="index.html" style="margin-right:14px">← 返回作品集主页</a><strong>朱依萍 Juniper Zhu</strong> · 泰国曼谷 · 跨境电商与 AI 业务自动化</div>
+  <div class="contact-links">
+    <a href="mailto:juniperzhu50@gmail.com">juniperzhu50@gmail.com</a>
+    <span>TH: <a href="tel:+66951781483">(+66) 095-178-1483</a></span>
+    <span>CN: <a href="tel:+8618251207263">(+86) 182-5120-7263</a></span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <p class="mut small">案例 · 短视频内容自动化 · 2026</p>
+    <h1>把几千条原始素材，变成每天可直接发布的短视频</h1>
+    <p>为一家消费品公司的多账号短视频矩阵搭建的端到端剪辑系统：素材自动入库与分镜，AI 视觉红线筛查，按规则自动排片与渲染，人工只做最后的风格判断。员工通过一个多语言网页工作台上传、取片、回填发布数据。</p>
+    <p class="mut small">本页不含任何品牌、账号或客户信息。数字来自系统上线首周的一天运行记录。</p>
+  </div>
+  <div class="figs" id="figs"></div>
+</header>
+
+<section>
+  <h2>界面展示：多语言网页工作台（脱敏 Demo）</h2>
+  <p class="mut">系统实际界面示例（点击图片可放大）。品牌名、内部编号、员工姓名、账号 ID 与画面中的产品标识均已脱敏替换为 DEMO 示例。</p>
+  <div class="demos">
+    <figure class="demo">
+      <img src="demo-workspace-accounts.png" alt="多账号管理与一键排片出片工作台（脱敏 Demo）" loading="lazy">
+      <figcaption><b>1. 多账号排片与数据回填工作台</b><span class="mut">按账号角色独立配置模板、音轨与批量出片数量，支持中/泰双语切换及发布后回填链接与授权码。</span></figcaption>
+    </figure>
+    <figure class="demo">
+      <img src="demo-video-library.png" alt="成片库与 CapCut 工程交付中心（脱敏 Demo）" loading="lazy">
+      <figcaption><b>2. 成片库与 CapCut 工程交付</b><span class="mut">按待发/已发布状态统一管理成片，标注产品、授权与配音状态，支持一键导出 CapCut 工程与员工可见权限控制。</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>流水线：八个模块，各管一段</h2>
+  <p class="mut">点一个环节，看它做什么、怎么保证不出错。</p>
+  <div class="flow" id="flow" role="group" aria-label="流水线环节"></div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+</section>
+
+<section class="grid2">
+  <div>
+    <h2>性能：先测量，再改</h2>
+    <p>排片器每次要试几百种镜头组合。剖析发现同一份数据在一次运行里被重复读取数百次。改成按输入指纹缓存后，排出的方案与改前逐字节一致。</p>
+    <div id="bars"></div>
+    <p class="mut small">浅色为改前，深色为改后。</p>
+  </div>
+  <div>
+    <h2>产能估算</h2>
+    <p>真正限制产量的不是程序速度，而是规则：同一账号同一天，一条原片只能用一次。拖动看看素材量和账号数怎样决定每天的出片上限。</p>
+    <label for="clips">每天可用的新原片：<span id="clipsV"></span> 条</label>
+    <input type="range" id="clips" min="20" max="400" step="10" value="70">
+    <label for="accts">剪辑账号数：<span id="acctsV"></span> 个</label>
+    <input type="range" id="accts" min="1" max="12" value="4">
+    <div class="out" id="cap"></div>
+    <p class="mut small" id="capNote"></p>
+  </div>
+</section>
+
+<section>
+  <h2>四道红线闸门</h2>
+  <p class="mut">内容合规是硬约束。任何一道闸门拿不准，镜头就被排除，而不是放行。</p>
+  <div class="gates" id="gates"></div>
+</section>
+
+<section>
+  <h2>工程做法</h2>
+  <table class="stack">
+    <thead><tr><th>问题</th><th>做法</th><th>结果</th></tr></thead>
+    <tbody id="eng"></tbody>
+  </table>
+</section>
+
+<section>
+  <h2>学到的</h2>
+  <ul id="lessons"></ul>
+  <p class="mut small">技术栈：Python、SQLite、FFmpeg、云端视觉大模型、本地 OCR、原生 JS 网页工作台、内网穿透远程访问。</p>
+</section>
+
+<script>
+{
+const CASE={
+  figs:[["21","首日交付成片（4 个账号）"],["1,225","自动化测试，每次上线全部通过"],["9×","排片提速（6–9 分钟 → 40–60 秒）"],["$0.006","每个镜头的 AI 红线筛查成本"]],
+  steps:[
+    {n:"素材入库",s:"上传、去重、分镜",d:"员工从网页拖入原片。按内容哈希去重，被跳过的文件留下记录。自动切分镜头并抽关键帧。",g:["哈希去重，重复上传不入库","硬盘断开时暂停依赖任务","每步可断点续跑"]},
+    {n:"镜头分拣",s:"识别车型与步骤",d:"视觉模型给每个镜头打标签：哪一步（脏、上泡、冲水、洗后）、什么车、是否有产品出镜。",g:["标签写入数据库，可人工改判","人工排除的镜头不会被自动恢复"]},
+    {n:"红线筛查",s:"文字、人脸、他牌",d:"本地 OCR 先过一遍，再把每个镜头的 3 帧送云端视觉模型复核：看不看得清别家品牌、有没有人脸或外文字幕。",g:["IPv4 直连与超时，网络坏了不空转","按天设费用上限，到顶即停","只扫本次上传的镜头"]},
+    {n:"脚本创意",s:"钩子与字幕",d:"每类片型有 8–10 条开头钩子轮换，字幕按镜头实际内容写，不写画面里没有的事。",g:["文案库按片型分组","避免连续两条用同一钩子"]},
+    {n:"自动排片",s:"规则驱动的混剪",d:"多车快剪：每镜头 0.8–1.5 秒，步骤不倒序，同一步混 2–4 台车；产品镜头在开头、中段、结尾各出现一次。",g:["节奏上限：每 30 秒不超过 28 个镜头","同号同日一条原片只用一次","排不出就换种子，不出错片"]},
+    {n:"渲染",s:"排队与限流",d:"所有重任务走同一个排队器：全机同时最多 2 个，其中 1 个预留给员工发起的任务。",g:["最低优先级运行，不卡工作台","全量测试与识别任务互斥"]},
+    {n:"复核",s:"逐帧与审计",d:"规则审计程序检查节奏、红线、步骤顺序；再由人逐帧看。拿不准就排除。",g:["退回率降到 20% 以下才改抽查","已交付成片永不改原文件"]},
+    {n:"交付与回流",s:"工作台与数据",d:"批准的片直接挂到对应账号，员工自由发布后回填链接，数据回流用于下一轮选题。",g:["员工端多语言","发布由人操作，不自动发"]}
+  ],
+  bars:[["排 4 条片",480,50,"秒"],["判定素材用完",283,32,"秒"],["最慢一条查询",3.58,0.026,"秒"],["全量测试",597,234,"秒"]],
+  perClip:0.36,
+  gates:[["中文与外文字幕","画面烧录字幕、招牌、贴纸：本地 OCR + 云端复核"],["人脸","非授权人员露脸一律排除"],["他牌","能读出的别家瓶子、标签、手持产品排除；看不清的远景货架允许"],["车牌与地域特征","能暴露素材来源地的车牌、门店信息排除",1]],
+  eng:[
+    ["测试在正式环境被“污染”","所有修复先在隔离副本里做；副本跑完全量测试且退出码为 0，才逐个文件换入，换前核对哈希、换后再跑一次全量","一天上线 10 批修复，无一回滚"],
+    ["后台任务互相死锁","排队器加互斥与预留位；循环重试的任务三次无进展即跳过","测试等待从近 2 小时降到即时"],
+    ["云端扫描网络半通","发现本机 IPv6 出口失效，改为强制 IPv4 并加连接超时","从挂起数分钟到单批 40 秒"],
+    ["本地模型能否替代云端","300 个镜头双盲对照：本地漏判 1.3%，但误判约 80%","结论：本地只做初筛，云端定判"],
+    ["扫描花费失控风险","按天累计封顶、分段执行、每段前预估","单日实际花费 5.6 美元，上限 11 美元"]
+  ],
+  lessons:[
+    "瓶颈常在规则而不在代码。提速 9 倍没有多出一条片；多拍原片才会。",
+    "“拿不准就排除”比“尽量放行”便宜得多：一条违规片的代价远高于少出一条。",
+    "每个自动换入都要人看过结果再执行，哪怕测试通过的概率很高。",
+    "名字要名副其实：一个叫“试运行”的模式其实会真的调用付费接口，这种坑要写进测试。"
+  ]
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("figs").innerHTML=CASE.figs.map(([v,l])=>`<div class="fig"><b>${esc(v)}</b>${esc(l)}</div>`).join("");
+const flow=$("flow");
+flow.innerHTML=CASE.steps.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(s.n)}<span>${esc(s.s)}</span></button>`).join("");
+function pick(i){
+  [...flow.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+  const s=CASE.steps[i];
+  $("panel").innerHTML=`<div><h3 style="margin-top:0">${i+1}. ${esc(s.n)}</h3><p style="margin:0">${esc(s.d)}</p></div><div><b>怎么保证不出错</b><ul>${s.g.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></div>`;
+}
+flow.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.i)});
+pick(4);
+$("bars").innerHTML=CASE.bars.map(([n,a,b,u])=>{const m=Math.max(a,b);return `<div class="bar"><span>${esc(n)}</span><span><i class="old" style="width:${a/m*100}%"></i><i style="width:${Math.max(b/m*100,1)}%;margin-top:4px"></i></span><span class="mut">${a} → ${b} ${esc(u)}</span></div>`}).join("");
+function cap(){
+  const c=+$("clips").value,a=+$("accts").value;
+  $("clipsV").textContent=c;$("acctsV").textContent=a;
+  const n=Math.round(c*CASE.perClip*a/4*1.0);
+  $("cap").textContent=`约 ${n} 条 / 天`;
+  $("capNote").textContent=n>=100?"已达到每天 100 条的目标。":`离每天 100 条还差约 ${100-n} 条。按首日实测推算，不是承诺值。`;
+}
+["clips","accts"].forEach(id=>$(id).addEventListener("input",cap));cap();
+$("gates").innerHTML=CASE.gates.map(([t,d,r])=>`<div class="gate${r?" red":""}"><b>${esc(t)}</b><p class="mut" style="margin:.3em 0 0">${esc(d)}</p></div>`).join("");
+$("eng").innerHTML=CASE.eng.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+$("lessons").innerHTML=CASE.lessons.map(l=>`<li>${esc(l)}</li>`).join("");
+const lb=document.createElement("div");lb.className="lightbox";lb.setAttribute("role","dialog");lb.setAttribute("aria-label","放大预览");lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+const lbImg=lb.querySelector("img");
+document.querySelectorAll(".demo img").forEach(img=>img.addEventListener("click",()=>{lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add("open")}));
+lb.addEventListener("click",()=>lb.classList.remove("open"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("open")});
+}
+</script>
+<footer class="site-footer">
+  <div><strong>朱依萍 Juniper Zhu</strong>｜泰国曼谷｜开放泰国本地全职（需支持 Non-B &amp; WP）及长期远程机会</div>
+  <div>邮箱：<a href="mailto:juniperzhu50@gmail.com">juniperzhu50@gmail.com</a> ｜ 电话：(+66) 095-178-1483 / (+86) 182-5120-7263</div>
+</footer>
+</body>
+</html>

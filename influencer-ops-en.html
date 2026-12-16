@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Influencer Marketing SOP Automation Workspace (Interactive Demo)</title>
+<meta name="description" content="Portfolio case study of an end-to-end SEA influencer marketing automation workspace: one-click outreach with auto-deduplication, TikTok/LINE intake forms, video delivery tracking, performance recovery, video/copyright/Spark Ads gencode rights, and finance payouts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mut:light-dark(#5b6168,#9aa6a8);--teal:light-dark(#0b5d63,#5fc3c9);--rule:light-dark(#d9dde0,#24302f);--soft:light-dark(#eef4f4,#132022);--red:light-dark(#a3261c,#f08a80);--amber:light-dark(#9a5b13,#f0b86e);--green:light-dark(#146c43,#5ad19a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 .45em}
+h1{font-size:clamp(30px,4.8vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px;font-family:inherit;font-weight:600}
+section,header{padding:48px max(16px,calc((100% - 1240px)/2))}
+section{border-top:1px solid var(--rule)}
+p{max-width:70ch}.mut{color:var(--mut)}.small{font-size:13px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--teal);color:var(--teal);background:var(--soft);vertical-align:middle;margin-left:8px}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px;align-items:start}
+.figs{border-left:1px solid var(--rule);padding-left:24px}
+.fig{padding:12px 0;border-bottom:1px solid var(--rule)}
+.fig b{display:block;font:600 28px/1.15 Inter,sans-serif;color:var(--teal)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.flow button{flex:1 1 165px;min-height:68px;padding:10px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 14px/1.35 inherit;text-align:left;cursor:pointer;border-radius:4px}
+.flow button span{display:block;font-weight:400;color:var(--mut);font-size:12.5px;margin-top:2px}
+.flow button[aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.flow button[aria-pressed=true] span{color:var(--bg)}
+.flow button:focus-visible,input:focus-visible,select:focus-visible,.tabbtn:focus-visible,.btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.panel{background:var(--soft);padding:20px 24px;border-radius:6px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+.panel ul{margin:.4em 0 0;padding-left:1.2em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 16px}
+.tabbtn{padding:9px 16px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 14px/1.2 inherit;border-radius:4px;cursor:pointer}
+.tabbtn[aria-selected=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.tabpane{display:none;background:var(--soft);border:1px solid var(--rule);border-radius:6px;padding:22px}
+.tabpane.active{display:block}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.chip{padding:5px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;font:600 13px/1.2 inherit;cursor:pointer}
+.chip.on{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--bg);border:1px solid var(--rule);border-radius:5px;padding:12px 14px}
+.kpi b{display:block;font:600 22px/1.2 Inter,sans-serif;color:var(--teal)}
+.kpi span{font-size:12.5px;color:var(--mut)}
+.tblwrap{overflow-x:auto;background:var(--bg);border:1px solid var(--rule);border-radius:5px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:10px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:12px;font-weight:600;margin:0 4px 4px 0;border:1px solid var(--rule);background:var(--soft)}
+.tag.ok{border-color:var(--green);color:var(--green)}
+.tag.warn{border-color:var(--amber);color:var(--amber)}
+.tag.err{border-color:var(--red);color:var(--red)}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{display:block;font-weight:600;font-size:13.5px;margin-bottom:4px}
+input[type=text],input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);font:14px/1.3 inherit}
+.btn{padding:10px 18px;border:0;border-radius:4px;background:var(--teal);color:var(--bg);font:600 14px/1.2 inherit;cursor:pointer}
+.btn.sec{background:var(--bg);color:var(--ink);border:1px solid var(--rule)}
+.alert{margin-top:14px;padding:12px 14px;border-radius:4px;font-size:14px;display:none}
+.alert.show{display:block}
+.alert.err{background:color-mix(in srgb,var(--red) 12%,var(--bg));border:1px solid var(--red);color:var(--red)}
+.alert.ok{background:color-mix(in srgb,var(--green) 12%,var(--bg));border:1px solid var(--green);color:var(--green)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+input[type=range]{width:100%;height:38px;accent-color:var(--teal)}
+.out{font:600 36px/1.1 Inter,sans-serif;color:var(--teal);margin:12px 0 4px}
+@media(max-width:760px){.hero,.panel,.grid2{grid-template-columns:minmax(0,1fr)}.figs{border-left:0;padding-left:0}}
+
+.contact-bar{background:var(--soft);border-bottom:1px solid var(--rule);padding:10px max(16px,calc((100% - 1240px)/2));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;font-size:13px}
+.contact-bar a{color:var(--teal);text-decoration:none;font-weight:600}
+.contact-bar a:hover{text-decoration:underline}
+.contact-links{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.site-footer{border-top:1px solid var(--rule);background:var(--soft);padding:24px max(16px,calc((100% - 1240px)/2));font-size:13.5px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px}
+.site-footer a{color:var(--teal);text-decoration:none;font-weight:600}
+
+</style>
+</head>
+<body>
+<nav class="contact-bar" aria-label="Contact Information">
+  <div><a href="index.html" style="margin-right:14px">← Portfolio Home</a><strong>Juniper Zhu</strong> · Bangkok, Thailand · E-commerce Ops &amp; AI Business Automation</div>
+  <div class="contact-links">
+    <a href="mailto:juniperzhu50@gmail.com">juniperzhu50@gmail.com</a>
+    <span>TH: <a href="tel:+66951781483">(+66) 095-178-1483</a></span>
+    <span>CN: <a href="tel:+8618251207263">(+86) 182-5120-7263</a></span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <p class="mut small">Portfolio Case Study · Influencer Ops Automation · 2026 <span class="badge">INTERACTIVE DEMO</span></p>
+    <h1>From Scattered Spreadsheets to a Closed-Loop Workspace: End-to-End Influencer Marketing Automation</h1>
+    <p>An operational workspace built for a cross-border China–Thailand e-commerce team to unify the entire creator lifecycle: one-click TikTok Shop outreach, LINE negotiation and structured form intake, automatic creator deduplication, video delivery archiving, performance recovery, commercial rights purchasing (raw video, copyright buyout, Spark Ads <code>gencode</code>), and finance payout reconciliation.</p>
+    <p class="mut small">Note: No real brand, creator privacy, or client data is shown. Records inside the interactive sandbox below are simulated demo entries illustrating the exact workflow and business logic.</p>
+  </div>
+  <div class="figs" id="figs"></div>
+</header>
+
+<section>
+  <h2>Closed-Loop Architecture: Six Core Modules</h2>
+  <p class="mut">Click any stage to inspect the operational workflow and built-in error guardrails.</p>
+  <div class="flow" id="flow" role="group" aria-label="Influencer workflow stages"></div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+</section>
+
+<section>
+  <h2>Interactive Workspace Demo</h2>
+  <p class="mut">Try the live workflow modeled on our Lark Base + intake form setup: auto-deduplication, full-lifecycle tracking with <code>gencode</code> and payout ledger, and a weekly funnel planner.</p>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tabbtn" role="tab" aria-selected="true" data-tab="t1">1. Creator Lifecycle Ledger (Rights / gencode / Payouts)</button>
+    <button type="button" class="tabbtn" role="tab" aria-selected="false" data-tab="t2">2. Auto-Dedupe &amp; LINE Intake Form Simulator</button>
+    <button type="button" class="tabbtn" role="tab" aria-selected="false" data-tab="t3">3. Outreach Funnel &amp; Budget Planner</button>
+  </div>
+
+  <!-- Tab 1 -->
+  <div class="tabpane active" id="t1">
+    <div class="kpis" id="kpis"></div>
+    <div class="filters" id="filters"></div>
+    <div class="tblwrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Creator &amp; Channel</th>
+            <th>Tier &amp; Rate Card</th>
+            <th>Stage</th>
+            <th>Video Archive &amp; Metrics</th>
+            <th>Purchased Rights (Video / Copyright / gencode)</th>
+            <th>Finance Payout</th>
+            <th>Demo Action</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="mut small" style="margin:10px 0 0">Tip: Click "Advance Stage" on any row to simulate live team updates—the summary KPI cards recalculate automatically.</p>
+  </div>
+
+  <!-- Tab 2 -->
+  <div class="tabpane" id="t2">
+    <p style="margin-top:0"><strong>Real-world workflow:</strong> Staff reach out via TikTok Creator Center, finalize terms on LINE, and log creator details + rate card via a single intake form. The workspace automatically deduplicates by <code>TikTok Handle</code> to prevent multiple reps from pitching the same creator.</p>
+    <div class="formgrid">
+      <div>
+        <label for="fHandle">TikTok Handle (Primary Dedupe Key)</label>
+        <input type="text" id="fHandle" placeholder="e.g. @demo_home_01 or a new handle" value="@demo_home_01">
+      </div>
+      <div>
+        <label for="fLine">LINE ID / Contact</label>
+        <input type="text" id="fLine" placeholder="e.g. line_demo_99" value="line_demo_new">
+      </div>
+      <div>
+        <label for="fTier">Follower Tier</label>
+        <select id="fTier">
+          <option value="Micro KOC (5K–20K)">Micro KOC (5K–20K)</option>
+          <option value="Mid-Tier (20K–100K)" selected>Mid-Tier (20K–100K)</option>
+          <option value="Macro (100K+)">Macro (100K+)</option>
+        </select>
+      </div>
+      <div>
+        <label for="fFee">Quoted Fee (THB, 0 for commission-only)</label>
+        <input type="number" id="fFee" min="0" step="500" value="3500">
+      </div>
+      <div>
+        <label for="fRights">Target Rights Package</label>
+        <select id="fRights">
+          <option value="Commission Only (Free Sample)">Commission Only (Free Sample)</option>
+          <option value="Video + gencode (30d)" selected>Video + gencode (30d)</option>
+          <option value="Video + Full Copyright + gencode">Video + Full Copyright + gencode</option>
+        </select>
+      </div>
+      <div>
+        <label for="fOwner">Assigned Rep</label>
+        <select id="fOwner">
+          <option value="Operator A">Operator A</option>
+          <option value="Operator B">Operator B</option>
+          <option value="Operator C">Operator C</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn" id="btnSubmit">Submit Form &amp; Run Dedupe Check</button>
+      <button type="button" class="btn sec" id="btnTryDup">Test Duplicate Block (Existing Handle)</button>
+      <button type="button" class="btn sec" id="btnTryNew">Fill New Creator Sample</button>
+    </div>
+    <div class="alert" id="formAlert" role="status"></div>
+  </div>
+
+  <!-- Tab 3 -->
+  <div class="tabpane" id="t3">
+    <div class="grid2">
+      <div>
+        <p style="margin-top:0">Adjust funnel assumptions to estimate weekly delivered videos, Spark Ads–ready <code>gencode</code> assets, and cash budget requirements (planning simulator, not a fixed SLA).</p>
+        <label for="sOut">Weekly creators contacted: <span id="vOut"></span></label>
+        <input type="range" id="sOut" min="50" max="1000" step="50" value="300">
+        <label for="sRep">Reply &amp; intake rate: <span id="vRep"></span>%</label>
+        <input type="range" id="sRep" min="5" max="40" step="1" value="15">
+        <label for="sDel">Sample-to-video delivery rate: <span id="vDel"></span>%</label>
+        <input type="range" id="sDel" min="15" max="80" step="5" value="45">
+        <label for="sAvg">Avg paid fee (video / rights / gencode): <span id="vAvg"></span> THB</label>
+        <input type="range" id="sAvg" min="0" max="10000" step="500" value="2500">
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:20px">
+        <h3 style="margin-top:0">Projected Weekly Output &amp; Budget</h3>
+        <div class="out" id="cVideos"></div>
+        <p class="mut small" id="cDetail" style="margin-top:0"></p>
+        <div class="kpis" style="margin-top:16px;margin-bottom:0">
+          <div class="kpi"><b id="cSigned">0</b><span>Creators Logged</span></div>
+          <div class="kpi"><b id="cGencode">0</b><span>Est. Ad-Ready gencodes</span></div>
+          <div class="kpi"><b id="cBudget">฿0</b><span>Est. Weekly Payout</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Operational Pain Points &amp; System Solutions</h2>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Before (Manual Ops)</th><th>Automated Workspace Solution</th><th>Business Impact</th></tr></thead>
+      <tbody id="eng"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Key Takeaways</h2>
+  <ul id="lessons"></ul>
+  <p class="mut small">Tools &amp; Stack: Lark Base Relational Tables &amp; Automations, TikTok Shop Creator Center, LINE Messaging, Structured Intake Forms, Primary-Key Deduplication, Bilingual SOPs &amp; Daily Reporting Views.</p>
+</section>
+
+<script>
+{
+const DATA={
+  figs:[
+    ["6 Modules","Outreach → Intake → Delivery → Metrics → Rights → Payout"],
+    ["Auto-Dedupe","TikTok handle primary key blocks duplicate pitches"],
+    ["Rights Ledger","Raw video, copyright buyout & Spark Ads gencode tracked"],
+    ["CN–TH Sync","Unified Lark Base workspace, intake forms & daily reports"]
+  ],
+  steps:[
+    {n:"1. One-Click Outreach",s:"Scale & dedupe",d:"Filter creators by niche and audience profile, trigger bulk invites via TikTok Creator Center, and run automatic handle-based deduplication before assigning leads.",g:["Primary-key deduplication blocks duplicate outreach across reps","Logs original owner and first-touch timestamp automatically","Flags unresponsive or blacklisted creators permanently"]},
+    {n:"2. Creator Intake",s:"TK + LINE to form",d:"Once a creator responds on TikTok or LINE, reps submit one structured form capturing full profile details, shipping address, contact info, and tiered rate card.",g:["Required-field validation prevents incomplete creator records","Centralizes rate history outside personal LINE chats","Auto-assigns collaboration IDs across shared team views"]},
+    {n:"3. Video Archiving",s:"Samples & delivery",d:"Tracks sample dispatch, receipt, script alignment, draft review, and live posting—archiving video URLs, publish dates, and linked SKUs into a searchable library.",g:["Overdue deliveries flag automatically for follow-up","Maps every video asset 1:1 to its creator record","Logs revision feedback to cut back-and-forth"]},
+    {n:"4. Metric Recovery",s:"Views, GMV & reports",d:"Collects post-publish views, engagement, clicks, orders, and GMV into team dashboards and daily reports to identify top performers for repeat campaigns.",g:["Separates organic creator traction from paid ad lift","Flags breakout videos for immediate paid amplification","Generates standardized daily team reports in one view"]},
+    {n:"5. Rights & gencode",s:"Video, IP & ad codes",d:"Tracks commercial usage purchases per video: raw footage buyout, copyright ownership, TikTok Spark Ads authorization code (gencode), and expiry dates.",g:["Alerts team before gencode authorization windows expire","Clearly distinguishes organic, Spark Ads, and full buyout rights","Hands ad-ready creator assets directly to media buyers"]},
+    {n:"6. Finance Payouts",s:"Approval & ledger",d:"Links quoted fees and rights purchases directly to video QA approval—payout requests trigger only after delivery and rights verification, with full settlement logs.",g:["Prevents premature or duplicate payouts via QA gating","Rolls up total collaboration cost for accurate ROI modeling","Exports clean monthly settlement sheets for finance"]}
+  ],
+  eng:[
+    ["Multiple reps pitching the same creator hurt brand credibility and wasted hours","Enforced TikTok Handle as primary dedupe key with real-time duplicate alerts on form submission","Eliminated cross-rep outreach collisions"],
+    ["Creator quotes and contacts lived inside personal LINE chats and vanished on turnover","Standardized TK + LINE negotiation → 30-second intake form writing straight to Lark Base","Turned creator relationships into permanent company assets"],
+    ["Lost track of shipped samples and overdue creator videos","Built stage-gated delivery tracking (Sampled → Received → Posted → Archived) tied to daily reports","Full visibility into fulfillment bottlenecks"],
+    ["Media buyers couldn't locate gencodes or verify copyright scope","Created a dedicated Rights & gencode ledger tracking raw files, buyouts, auth codes, and expiry","Seamless handoff from influencer ops to Spark Ads"],
+    ["Finance reconciliation was slow and prone to mispayment","Tied payout approval directly to verified video delivery and rights documentation","Audit-ready payout ledger feeding unit economics"]
+  ],
+  lessons:[
+    "The real moat in influencer marketing isn't outreach volume—it's turning outreach, rate cards, deliverables, rights, and payouts into structured, reusable data.",
+    "Putting commercial rights (video / copyright / gencode) and finance payouts in the same workspace removes handoff friction between creator ops, media buying, and finance.",
+    "Intake forms have to stay lightweight—if reps can log a creator in 30 seconds right after a LINE chat, adoption sticks without constant policing."
+  ]
+};
+
+let rows=[
+  {id:"CR-001",handle:"@demo_home_01",channel:"TK + LINE",line:"line_home01",tier:"Mid-Tier (48K)",fee:3500,owner:"Operator A",stage:"Rights & gencode",video:"Live · 2026-12-08",metrics:"86.4K views · Demo GMV ฿28,400",rights:["Raw Video","gencode (30d)"],gencode:"DEMO-AUTH-8841",pay:"Paid ฿3,500"},
+  {id:"CR-002",handle:"@demo_clean_02",channel:"TK + LINE",line:"line_clean02",tier:"Micro (14K)",fee:0,owner:"Operator B",stage:"Posted / Tracking",video:"Live · 2026-12-11",metrics:"Collecting 48h metrics",rights:["Commission Only"],gencode:"Pending",pay:"Commission Only"},
+  {id:"CR-003",handle:"@demo_car_03",channel:"TK + LINE",line:"line_car03",tier:"Macro (165K)",fee:8500,owner:"Operator A",stage:"Paid & Closed",video:"Archived · 2026-12-04",metrics:"214K views · Demo GMV ฿74,900",rights:["Raw Video","Copyright Buyout","gencode (60d)"],gencode:"DEMO-AUTH-9920",pay:"Paid ฿8,500"},
+  {id:"CR-004",handle:"@demo_daily_04",channel:"TK + LINE",line:"line_daily04",tier:"Mid-Tier (32K)",fee:2500,owner:"Operator C",stage:"Sampled / Awaiting Video",video:"Delivered · Due 12-16",metrics:"Not live yet",rights:["Video + gencode (30d)"],gencode:"After delivery",pay:"Pending QA"},
+  {id:"CR-005",handle:"@demo_review_05",channel:"TK Center",line:"line_rev05",tier:"Micro (9K)",fee:1200,owner:"Operator B",stage:"Outreach & Intake",video:"Not sampled",metrics:"—",rights:["Proposed: Raw Video"],gencode:"—",pay:"Not triggered"}
+];
+
+const STAGES=["All","Outreach & Intake","Sampled / Awaiting Video","Posted / Tracking","Rights & gencode","Paid & Closed"];
+const NEXT_STAGE={"Outreach & Intake":"Sampled / Awaiting Video","Sampled / Awaiting Video":"Posted / Tracking","Posted / Tracking":"Rights & gencode","Rights & gencode":"Paid & Closed","Paid & Closed":"Paid & Closed"};
+let activeFilter="All";
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+$("figs").innerHTML=DATA.figs.map(([v,l])=>`<div class="fig"><b>${esc(v)}</b>${esc(l)}</div>`).join("");
+const flow=$("flow");
+flow.innerHTML=DATA.steps.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(s.n)}<span>${esc(s.s)}</span></button>`).join("");
+function pick(i){
+  [...flow.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+  const s=DATA.steps[i];
+  $("panel").innerHTML=`<div><h3 style="margin-top:0">${esc(s.n)}</h3><p style="margin:0">${esc(s.d)}</p></div><div><b>Built-in Guardrails</b><ul>${s.g.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></div>`;
+}
+flow.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.i)});
+pick(0);
+
+document.querySelectorAll(".tabbtn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".tabbtn").forEach(b=>b.setAttribute("aria-selected",b===btn));
+    document.querySelectorAll(".tabpane").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.tab));
+  });
+});
+
+function renderTable(){
+  const total=rows.length;
+  const gencodeCnt=rows.filter(r=>r.gencode.startsWith("DEMO-AUTH")).length;
+  const paidSum=rows.filter(r=>r.pay.startsWith("Paid")).reduce((a,r)=>a+r.fee,0);
+  const pendingPay=rows.filter(r=>r.pay.includes("Pending")).length;
+  $("kpis").innerHTML=`
+    <div class="kpi"><b>${total}</b><span>Demo Creators in Base</span></div>
+    <div class="kpi"><b>${gencodeCnt}</b><span>Ad-Ready gencodes</span></div>
+    <div class="kpi"><b>฿${paidSum.toLocaleString()}</b><span>Simulated Payouts Settled</span></div>
+    <div class="kpi"><b>${pendingPay}</b><span>Pending QA / Payout</span></div>`;
+
+  $("filters").innerHTML=STAGES.map(st=>`<button type="button" class="chip${st===activeFilter?" on":""}" data-st="${esc(st)}">${esc(st)}</button>`).join("");
+  const shown=activeFilter==="All"?rows:rows.filter(r=>r.stage===activeFilter);
+  $("tbody").innerHTML=shown.map(r=>{
+    const stCls=r.stage==="Paid & Closed"||r.stage==="Rights & gencode"?"ok":(r.stage==="Sampled / Awaiting Video"?"warn":"");
+    const payCls=r.pay.startsWith("Paid")?"ok":(r.pay.includes("Pending")?"warn":"");
+    return `<tr>
+      <td><b>${esc(r.handle)}</b><div class="mut small">${esc(r.channel)} · ${esc(r.line)}<br>Rep: ${esc(r.owner)}</div></td>
+      <td>${esc(r.tier)}<div class="mut small">Rate: ${r.fee?("฿"+r.fee.toLocaleString()):"Commission (฿0)"}</div></td>
+      <td><span class="tag ${stCls}">${esc(r.stage)}</span></td>
+      <td>${esc(r.video)}<div class="mut small">${esc(r.metrics)}</div></td>
+      <td>${r.rights.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}<div class="mut small">Code: <code>${esc(r.gencode)}</code></div></td>
+      <td><span class="tag ${payCls}">${esc(r.pay)}</span></td>
+      <td>${r.stage!=="Paid & Closed"?`<button type="button" class="btn sec" style="padding:5px 9px;font-size:12px" data-adv="${esc(r.id)}">Advance Stage</button>`:'<span class="mut small">Closed</span>'}</td>
+    </tr>`;
+  }).join("");
+}
+
+$("filters").addEventListener("click",e=>{
+  const c=e.target.closest(".chip");
+  if(c){activeFilter=c.dataset.st;renderTable();}
+});
+$("tbody").addEventListener("click",e=>{
+  const b=e.target.closest("[data-adv]");
+  if(!b)return;
+  const r=rows.find(x=>x.id===b.dataset.adv);
+  if(!r)return;
+  r.stage=NEXT_STAGE[r.stage];
+  if(r.stage==="Sampled / Awaiting Video"){r.video="Sample shipped · Tracking";r.pay=r.fee?"Pending QA":"Commission Only";}
+  if(r.stage==="Posted / Tracking"){r.video="Live · 2026-12-14";r.metrics="Collecting metrics (demo update)";}
+  if(r.stage==="Rights & gencode"){r.gencode="DEMO-AUTH-"+Math.floor(1000+Math.random()*9000);if(!r.rights.some(x=>x.includes("gencode")))r.rights.push("gencode (30d)");}
+  if(r.stage==="Paid & Closed"){r.pay=r.fee?`Paid ฿${r.fee.toLocaleString()}`:"Commission Only";}
+  renderTable();
+});
+renderTable();
+
+$("btnTryDup").addEventListener("click",()=>{$("fHandle").value="@demo_home_01";$("fLine").value="line_home01";});
+$("btnTryNew").addEventListener("click",()=>{$("fHandle").value="@demo_creator_"+Math.floor(10+Math.random()*89);$("fLine").value="line_new_"+Math.floor(10+Math.random()*89);});
+$("btnSubmit").addEventListener("click",()=>{
+  let h=$("fHandle").value.trim();
+  if(!h){return;}
+  if(!h.startsWith("@"))h="@"+h;
+  const al=$("formAlert");
+  const dup=rows.find(r=>r.handle.toLowerCase()===h.toLowerCase());
+  if(dup){
+    al.className="alert show err";
+    al.innerHTML=`<strong>Auto-Dedupe Blocked:</strong> Handle <code>${esc(h)}</code> already exists in the workspace (Owner: ${esc(dup.owner)}, Stage: ${esc(dup.stage)}). Duplicate outreach prevented.`;
+    return;
+  }
+  const fee=Math.max(0,+$("fFee").value||0);
+  const rights=$("fRights").value;
+  rows.unshift({
+    id:"CR-"+String(rows.length+1).padStart(3,"0"),
+    handle:h,
+    channel:"TK + LINE",
+    line:$("fLine").value.trim()||"line_demo",
+    tier:$("fTier").value,
+    fee:fee,
+    owner:$("fOwner").value,
+    stage:"Outreach & Intake",
+    video:"Logged via form · Ready to sample",
+    metrics:"—",
+    rights:[rights],
+    gencode:"After delivery",
+    pay:fee?"Pending QA":"Commission Only"
+  });
+  al.className="alert show ok";
+  al.innerHTML=`<strong>Logged Successfully:</strong> <code>${esc(h)}</code> passed deduplication and was added to the Creator Lifecycle Ledger (switch back to Tab 1 to view and advance its stage).`;
+  activeFilter="All";
+  renderTable();
+});
+
+function calc(){
+  const out=+$("sOut").value,rep=+$("sRep").value,del=+$("sDel").value,avg=+$("sAvg").value;
+  $("vOut").textContent=out;$("vRep").textContent=rep;$("vDel").textContent=del;$("vAvg").textContent=avg.toLocaleString();
+  const signed=Math.round(out*rep/100);
+  const vids=Math.max(0,Math.round(signed*del/100));
+  const gc=Math.round(vids*0.45);
+  const budget=vids*avg;
+  $("cVideos").textContent=`~${vids} videos / week`;
+  $("cDetail").textContent=`Based on ${out} contacted → ${signed} logged → ${vids} delivered (~45% selected for Spark Ads gencode amplification).`;
+  $("cSigned").textContent=signed;
+  $("cGencode").textContent=gc;
+  $("cBudget").textContent="฿"+budget.toLocaleString();
+}
+["sOut","sRep","sDel","sAvg"].forEach(id=>$(id).addEventListener("input",calc));
+calc();
+
+$("eng").innerHTML=DATA.eng.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+$("lessons").innerHTML=DATA.lessons.map(l=>`<li>${esc(l)}</li>`).join("");
+}
+</script>
+<footer class="site-footer">
+  <div><strong>Juniper Zhu</strong> · Bangkok, Thailand · Open to Full-Time Roles in Thailand (Non-B &amp; Work Permit) &amp; Long-Term Remote</div>
+  <div>Email: <a href="mailto:juniperzhu50@gmail.com">juniperzhu50@gmail.com</a> · Mobile: (+66) 095-178-1483 / (+86) 182-5120-7263</div>
+</footer>
+</body>
+</html>
