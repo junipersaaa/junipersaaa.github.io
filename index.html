@@ -6,6 +6,12 @@
   <title>JUNIPER · Personal Lookbook</title>
   <meta name="description" content="JUNIPER (Zhu Yiping) — Bangkok-based SEA E-commerce, Project Delivery & AI Workflow Builder." />
   <link rel="icon" type="image/png" href="ip-office-clean.png" />
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  </script>
   <style>
     /* =====================================================================
        PALETTE · Cream Apricot + Warm Peach + Ice-Mist Blue (Scheme 2)
@@ -96,6 +102,21 @@
     .font-display {
       font-family: "SF Pro Rounded", ui-rounded, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Thonburi", "Leelawadee UI", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       letter-spacing: -0.024em;
+    }
+
+    /* Thai Modern Advertising / Editorial Typeface (Prompt + Sukhumvit Set) */
+    html[lang="th"] body {
+      font-family: "Prompt", "Sukhumvit Set", "Kanit", "IBM Plex Sans Thai", "Noto Sans Thai", "Leelawadee UI", "Thonburi", sans-serif;
+      letter-spacing: 0.005em;
+      line-height: 1.78;
+    }
+
+    html[lang="th"] .font-display,
+    html[lang="th"] .hero-title,
+    html[lang="th"] .section-title,
+    html[lang="th"] .work-title {
+      font-family: "Prompt", "Kanit", "Sukhumvit Set", "Noto Sans Thai", "Leelawadee UI", sans-serif;
+      letter-spacing: -0.01em;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -768,10 +789,30 @@
     .section-subtitle {
       font-size: 15.5px;
       color: var(--text-secondary);
-      max-width: 560px;
+      max-width: 720px;
       margin: 0;
       line-height: 1.8;
+      text-wrap: pretty;
     }
+
+    .hero-desc,
+    .work-desc,
+    .timeline-desc,
+    .about-prose,
+    .offduty-desc,
+    .contact-desc,
+    .field-sub,
+    .scrap-note-text {
+      text-wrap: pretty;
+    }
+
+    .section-title,
+    .work-title,
+    .field-title {
+      text-wrap: balance;
+    }
+
+    .section-subtitle:empty { display: none; }
 
     .reveal {
       opacity: 0;
@@ -1940,7 +1981,7 @@
           <model-viewer
             id="mv-office"
             class="lookbook-glb"
-            src="ip_office.glb?v=solo2"
+            src="ip_office.glb?v=4k1"
             alt="JUNIPER Office 3D Character"
             camera-controls
             auto-rotate
@@ -2038,7 +2079,7 @@
             <model-viewer
               id="mv-casual"
               class="lookbook-glb"
-              data-src="ip_casual.glb?v=solo1"
+              data-src="ip_casual.glb?v=4k1"
               alt="JUNIPER Casual 3D Character"
               camera-controls
               rotation-per-second="8deg"
@@ -2138,7 +2179,7 @@
             <model-viewer
               id="mv-travel"
               class="lookbook-glb"
-              data-src="ip_travel.glb?v=solo1"
+              data-src="ip_travel.glb?v=4k1"
               alt="JUNIPER Travel 3D Character"
               camera-controls
               rotation-per-second="8deg"
@@ -2329,9 +2370,20 @@
         `<div class="marquee-item">${row}</div><div class="marquee-item">${row}</div>`;
     }
 
+    let thaiFontLoaded = false;
+    function ensureThaiAdFont() {
+      if (thaiFontLoaded) return;
+      thaiFontLoaded = true;
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap';
+      document.head.appendChild(link);
+    }
+
     function renderTexts() {
       const dict = I18N[appState.lang];
       document.documentElement.lang = appState.lang === 'zh' ? 'zh-CN' : (appState.lang === 'th' ? 'th' : 'en');
+      if (appState.lang === 'th') ensureThaiAdFont();
       document.title = dict.pageTitle;
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -2654,6 +2706,13 @@
        3D MODEL VIEWERS (VIEWPORT-AWARE AUTO-ROTATE + MINI CAMERA PRESETS)
        ===================================================================== */
     function init3DViewers() {
+      // Lock full native HiDPI sharpness so model-viewer never drops to 0.5x blurry render scale
+      if (window.customElements && customElements.whenDefined) {
+        customElements.whenDefined('model-viewer').then(() => {
+          const MV = customElements.get('model-viewer');
+          if (MV) MV.minimumRenderScale = 1;
+        });
+      }
       const viewers = Array.from(document.querySelectorAll('model-viewer.lookbook-glb'));
       if ('IntersectionObserver' in window) {
         // Lazy-load below-the-fold 3D models 420px before entering viewport
@@ -2901,6 +2960,32 @@
       if (e.key === 'Escape') {
         if (document.getElementById('image-lightbox').classList.contains('open')) closeLightbox();
         else closeAllModals();
+      }
+    });
+
+    // Keep URL clean (no #works hash) while preserving smooth in-page navigation
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (!href || href === '#') return;
+        e.preventDefault();
+        if (href === '#top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          const target = document.querySelector(href);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      });
+    });
+
+    // Always land on Cover Hero (3D Portrait) at top on fresh open / refresh
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    window.addEventListener('load', () => {
+      if (window.scrollY > 0) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       }
     });
 

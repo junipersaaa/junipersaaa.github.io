@@ -95,7 +95,7 @@ window.SITE_CONTENT = {
       // Chapter 01 · Projects & Verified Results
       folioWorks: 'SELECTED PLATES',
       worksTitle: 'Selected Projects & Verified Results',
-      worksSub: 'Built from real Southeast Asia team bottlenecks—click any plate for anonymized demos, workflows, or full-size data proofs.',
+      worksSub: '',
       btnReadDetail: 'Read Breakdown',
       btnOpenDemo: 'Open Live Demo ↗',
       btnZoomHint: 'Click any image to zoom',
@@ -146,10 +146,10 @@ window.SITE_CONTENT = {
           id: 'tiktok-incubation',
           plate: 'PLATE 03',
           year: '2025.10 – 2026.12',
-          tag: 'TIKTOK GROWTH · IP INCUBATION (ANONYMIZED)',
+          tag: 'TIKTOK GROWTH · IP INCUBATION',
           title: 'TikTok Account & Creator IP Incubation Proofs',
-          desc: 'Co-built and incubated Thailand TikTok creator IPs and brand test accounts from scratch—covering persona positioning, episodic hook formats, short-video conversion loops, and small-account viral testing. Sensitive handles, faces, and brand packaging are anonymized to protect employer IP while keeping verified platform metrics intact.',
-          metrics: ['108.7K Followers · 1.7M Likes', '4M / 2M Peak Views', '1K Account → 104.5K Viral', 'Anonymized Proof'],
+          desc: 'Co-built and incubated Thailand TikTok creator IPs and brand test accounts from scratch—covering persona positioning, episodic hook formats, short-video conversion loops, and small-account viral testing.',
+          metrics: ['108.7K Followers · 1.7M Likes', '4M / 2M Peak Views', '1K Account → 104.5K Viral', 'Thailand TikTok'],
           proofCards: [
             {
               img: 'proof-account-1.jpg',
@@ -171,12 +171,11 @@ window.SITE_CONTENT = {
             }
           ],
           images: ['proof-account-1.jpg', 'proof-account-2.jpg', 'proof-account-3.jpg'],
-          summary: 'Real anonymized TikTok profile snapshots across two stages: Thailand MCN creator IP incubation & commerce growth (Accounts 01–02) and SEA brand viral short-video testing (Account 03).',
+          summary: 'Verified TikTok profile performance across two stages: Thailand MCN creator IP incubation & commerce growth (Accounts 01–02) and SEA brand viral short-video testing (Account 03).',
           points: [
             'Creator IP Incubation (Account 01): Scaled a Thai vertical creator account to 108.7K followers and 1.7M likes with serialized high-retention episodes reaching 4M, 1.9M, and 613.9K organic views plus active Showcase conversion.',
             'Commerce Account Growth (Account 02): Built a niche product-storytelling channel to 10.3K followers and 100.5K likes, generating pinned breakout clips at 2M and 750.4K views.',
-            'Brand Small-Account Testing (Account 03): Validated rapid hook & angle iteration on a 1,082-follower brand account, breaking through to 104.5K views on a single pinned product video.',
-            'Privacy & IP Compliance: All account names, @handles, avatars, bio links, video visuals, and brand packaging are masked—preserving only verified TikTok metrics.'
+            'Brand Small-Account Testing (Account 03): Validated rapid hook & angle iteration on a 1,082-follower brand account, breaking through to 104.5K views on a single pinned product video.'
           ]
         },
         {
@@ -185,8 +184,8 @@ window.SITE_CONTENT = {
           year: '2025.10 – 2026.10',
           tag: 'DATA WORKSPACE · CO-BUILT TOOL',
           title: 'SEA Brand Operations Analytics Workspace (Co-Built)',
-          desc: 'Co-designed an internal SEA brand-operations analytics & SOP hub with a colleague (engineering led by my teammate; I contributed business metric definitions, Thailand platform fee & co-funded voucher profit logic, Traffic/List conversion diagnostics, and 8 daily ops SOPs). Click to explore the anonymized interactive demo.',
-          metrics: ['5-Stage Analytics Flow', 'Co-Voucher Profit Model', '8 Team SOPs', 'Co-Built · Anonymized Demo'],
+          desc: 'Co-designed an internal SEA brand-operations analytics & SOP hub with a colleague (engineering led by my teammate; I contributed business metric definitions, Thailand platform fee & co-funded voucher profit logic, Traffic/List conversion diagnostics, and 8 daily ops SOPs). Click to explore the interactive demo.',
+          metrics: ['5-Stage Analytics Flow', 'Co-Voucher Profit Model', '8 Team SOPs', 'Co-Built Demo'],
           demoUrl: 'ops-analytics-en.html',
           artBadge: 'OPS OS · 5-STAGE BI & SOP HUB',
           artStats: [
@@ -241,7 +240,7 @@ window.SITE_CONTENT = {
       // Chapter 02 · Career Chronicle + Field Snapshots
       folioJourney: 'CAREER CHRONICLE',
       journeyTitle: 'Experience',
-      journeySub: 'Full project context and metrics are also organized neatly in my downloadable CV below.',
+      journeySub: 'Full details are available in my downloadable CV below.',
       timeline: [
         {
           period: 'Oct 2026 – Dec 2026',
@@ -268,8 +267,8 @@ window.SITE_CONTENT = {
           desc: 'Trained in information and organizational management, with three years of campus event planning and cross-department coordination—serving as a core organizer for the University Science & Arts Festival (First Prize for three consecutive years).'
         }
       ],
-      fieldTitle: 'Part-Time Mandate & Field Snapshots · Cross-Border Payment BD (Jul – Sep 2026)',
-      fieldSub: 'SEA Cross-Border Payment Tech Company (Part-Time) — On-site Bangkok Thailand–China trade exhibition execution, bilingual merchant pitching, B2B lead discovery, and onboarding follow-through (company branding & colleagues’ faces anonymized).',
+      fieldTitle: 'Cross-Border Payment BD & Bangkok Trade Expo (Jul – Sep 2026 · Part-Time)',
+      fieldSub: 'On-site Bangkok trade expo reception, bilingual solution pitching, B2B lead generation, and merchant onboarding follow-through.',
       fieldSnapshots: [
         {
           img: 'proof-bd-expo.jpg',
@@ -312,7 +311,7 @@ window.SITE_CONTENT = {
       // Chapter 04 · Off-Duty Scrapbook (Golf 3D IP + Travel 3D IP + Easter Eggs B & C)
       folioPlay: 'OFF-DUTY SCRAPBOOK',
       playTitle: 'Beyond the Desk',
-      playSub: 'Two sides of life in Bangkok—drag either 3D figurine 360°, or try the little easter eggs beside them.',
+      playSub: 'Golf and travel outside of work — drag either 3D character 360°.',
       camFront: 'Front',
       camCloseup: 'Face',
       camBack: 'Back',
@@ -335,8 +334,8 @@ window.SITE_CONTENT = {
       // Chapter 05 · Contact & Polite CV Modal
       folioContact: 'CONTACT & CV',
       contactTitle: 'Let’s Talk',
-      contactDesc: 'Based in Bangkok—open to full-time roles, long-term remote opportunities, and project collaborations.',
-      boundaryNote: 'Open to full-time roles, remote opportunities & collaborations',
+      contactDesc: 'Based in Bangkok, open to full-time and long-term remote roles.',
+      boundaryNote: 'Hiring, projects & business inquiries',
       btnOpenGate: 'Download CV (EN / CN PDF)',
       btnCopyEmail: 'Copy Gmail · juniperzhu50@gmail.com',
       footerCopy: '© 2026 JUNIPER · Bangkok · Personal Lookbook',
@@ -407,7 +406,7 @@ window.SITE_CONTENT = {
 
       folioWorks: '精选项目与实证 · PLATES',
       worksTitle: '代表项目与实战成果',
-      worksSub: '都是从真实东南亚业务里跑出来的系统工具与起号数据，点开图版可查看脱敏 Demo 或点击放大数据凭证。',
+      worksSub: '',
       btnReadDetail: '看详细拆解',
       btnOpenDemo: '打开交互 Demo ↗',
       btnZoomHint: '点击图片可放大查看',
@@ -458,10 +457,10 @@ window.SITE_CONTENT = {
           id: 'tiktok-incubation',
           plate: 'PLATE 03',
           year: '2025.10 – 2026.12',
-          tag: '账号孵化 · 达人 IP 起号实证（已脱敏）',
+          tag: '账号孵化 · 达人 IP 起号',
           title: '泰国 TikTok 账号与达人 IP 孵化带货',
-          desc: '参与泰国本土达人 IP 孵化、垂类账号起号带货与品牌小号爆款测品，覆盖人设定位、连续剧式脚本结构、挂车转化与多角度内容测试。为保护前雇主品牌与账号资产，以下真实后台截图均已对名称、Handle、头像及封面做脱敏打码，仅保留真实平台数据。',
-          metrics: ['单号 108.7K 粉 · 1.7M 赞', '单条最高 4M / 2M 播放', '1K 小号跑出 104.5K 爆款', '品牌资产已脱敏'],
+          desc: '参与泰国本土达人 IP 孵化、垂类账号起号带货与品牌小号爆款测品，覆盖人设定位、连续剧式脚本结构、挂车转化与多角度内容测试。',
+          metrics: ['单号 108.7K 粉 · 1.7M 赞', '单条最高 4M / 2M 播放', '1K 小号跑出 104.5K 爆款', '泰国 TikTok 实战'],
           proofCards: [
             {
               img: 'proof-account-1.jpg',
@@ -483,12 +482,11 @@ window.SITE_CONTENT = {
             }
           ],
           images: ['proof-account-1.jpg', 'proof-account-2.jpg', 'proof-account-3.jpg'],
-          summary: '涵盖泰国 MCN 时期参与孵化的 2 个达人/带货账号（最高单条 4M、2M 播放）及东南亚品牌出海时期的品牌内容测品小号（1K 粉跑出 104.5K 爆款），全部做隐私与公司资产脱敏处理。',
+          summary: '涵盖泰国 MCN 时期参与孵化的 2 个达人/带货账号（最高单条 4M、2M 播放）及东南亚品牌出海时期的品牌内容测品小号（1K 粉跑出 104.5K 爆款）。',
           points: [
             '达人 IP 孵化（账号 01）：参与泰国本土垂类达人账号策划与系列化内容推进，账号累计 108.7K 粉丝、1.7M 获赞，连续跑出 4M、1.9M、613.9K 播放量并挂 Showcase 橱窗带货。',
             '起号带货转化（账号 02）：围绕细分垂类强反差场景做系列化短视频起号，沉淀 10.3K 粉丝、100.5K 获赞，置顶视频分别拿到 2M 与 750.4K 播放。',
-            '品牌期小号爆款测品（账号 03）：在 1,082 粉的新号阶段快速验证内容钩子与痛点角度，单条置顶视频突破 104.5K 播放量。',
-            '严格脱敏保护：所有截图均已隐藏账号名、@Handle、头像、外链、视频封面与产品包装，仅保留真实主页数据与播放量作为实证。'
+            '品牌期小号爆款测品（账号 03）：在 1,082 粉的新号阶段快速验证内容钩子与痛点角度，单条置顶视频突破 104.5K 播放量。'
           ]
         },
         {
@@ -497,8 +495,8 @@ window.SITE_CONTENT = {
           year: '2025.10 – 2026.10',
           tag: '数据分析工具 · 参与搭建',
           title: '东南亚品牌运营数据分析与 SOP 工作台（参与搭建）',
-          desc: '在东南亚品牌出海团队期间与同事协作搭建的运营分析工作台（同事主导技术开发，本人深度参与经营口径梳理、泰国平台扣点与共资券利润模型校验、商品卡/素材诊断指标设计及 8 套日常 SOP 落地）。点开下方按钮可直接体验脱敏交互 Demo。',
-          metrics: ['5 大分析链路', '共资券利润模型', '8 套标准 SOP', '参与搭建 · 脱敏 Demo'],
+          desc: '在东南亚品牌出海团队期间与同事协作搭建的运营分析工作台（同事主导技术开发，本人深度参与经营口径梳理、泰国平台扣点与共资券利润模型校验、商品卡/素材诊断指标设计及 8 套日常 SOP 落地）。点击下方按钮可直接体验交互 Demo。',
+          metrics: ['5 大分析链路', '共资券利润模型', '8 套标准 SOP', '参与搭建 · 交互 Demo'],
           demoUrl: 'ops-analytics-cn.html',
           artBadge: 'OPS OS · 5 步数据分析与 SOP 工作台',
           artStats: [
@@ -552,7 +550,7 @@ window.SITE_CONTENT = {
 
       folioJourney: '职业脉络 · CHRONICLE',
       journeyTitle: '过往经历',
-      journeySub: '如需查看更完整的项目与履历细节，可直接点击页面底部按钮下载正式中英文简历。',
+      journeySub: '完整经历与项目细节，可直接在文末下载中英文简历。',
       timeline: [
         {
           period: '2026.10 – 2026.12',
@@ -579,8 +577,8 @@ window.SITE_CONTENT = {
           desc: '具备信息管理与组织管理专业背景，拥有三年校园活动策划、组织执行及跨部门协调经验，连续三年作为核心成员参与校科技文化艺术节并获一等奖。'
         }
       ],
-      fieldTitle: '兼职项目与工作现场 · 跨境支付商务拓展与曼谷展会（2026.07 – 2026.09）',
-      fieldSub: '东南亚跨境支付科技企业（兼职）—— 参与曼谷中泰跨境贸易展会现场接待、中英双语方案讲解、B2B 商户线索收集及开户流程跟进（公司品牌与同事面部均已脱敏处理，点击可放大）。',
+      fieldTitle: '跨境支付商务拓展与曼谷展会（2026.07 – 2026.09 · 兼职）',
+      fieldSub: '负责曼谷中泰贸易展会现场接待、中英双语方案沟通、B2B 商户线索开发与开户跟进。',
       fieldSnapshots: [
         {
           img: 'proof-bd-expo.jpg',
@@ -621,7 +619,7 @@ window.SITE_CONTENT = {
 
       folioPlay: '生活彩蛋 · OFF-DUTY',
       playTitle: '工作之外的曼谷日常',
-      playSub: '画册的最后留给轻松的两面：两只 3D 形象都可以 360° 自由拖动，旁边还藏了高尔夫和纸飞机小彩蛋。',
+      playSub: '工作之外的高尔夫与旅行，两只 3D 形象均可 360° 拖动查看。',
       camFront: '正面',
       camCloseup: '特写',
       camBack: '背面',
@@ -643,7 +641,7 @@ window.SITE_CONTENT = {
 
       folioContact: '联系与简历 · CONTACT',
       contactTitle: '联系我',
-      contactDesc: '常驻曼谷，看全职或长期远程机会，也欢迎靠谱的项目合作与业务交流。',
+      contactDesc: '常驻曼谷，开放全职与长期远程机会。',
       boundaryNote: '欢迎招聘沟通、项目合作与业务交流',
       btnOpenGate: '获取中 / 英文简历 CV',
       btnCopyEmail: '复制 Gmail · juniperzhu50@gmail.com',
@@ -715,7 +713,7 @@ window.SITE_CONTENT = {
 
       folioWorks: 'ผลงานคัดสรรและผลลัพธ์จริง',
       worksTitle: 'ผลงานระบบและผลลัพธ์จากงานจริง',
-      worksSub: 'สร้างขึ้นจากโจทย์หน้างานจริงในตลาดเอเชียตะวันออกเฉียงใต้ กดดูเดโมหรือขยายภาพหลักฐานข้อมูลแบบปิดบังความลับได้ทันที',
+      worksSub: '',
       btnReadDetail: 'ดูรายละเอียด',
       btnOpenDemo: 'เปิดดูเดโม ↗',
       btnZoomHint: 'แตะที่ภาพเพื่อขยายใหญ่',
@@ -766,10 +764,10 @@ window.SITE_CONTENT = {
           id: 'tiktok-incubation',
           plate: 'PLATE 03',
           year: '2025.10 – 2026.12',
-          tag: 'ปั้นบัญชี TIKTOK · ครีเอเตอร์ IP (ปิดบังข้อมูลลับ)',
+          tag: 'ปั้นบัญชี TIKTOK · ครีเอเตอร์ IP',
           title: 'ผลงานปั้นบัญชี TikTok และพัฒนาครีเอเตอร์ IP',
-          desc: 'มีส่วนร่วมวางแผนปั้นครีเอเตอร์ IP ในไทย สร้างช่องคอนเทนต์เพื่อการขาย และทดสอบคลิปไวรัลในบัญชีขนาดเล็ก ภาพหน้าจอทั้งหมดผ่านการปิดบังชื่อบัญชี Handle รูปโปรไฟล์ และบรรจุภัณฑ์แบรนด์เพื่อคุ้มครองทรัพย์สินขององค์กร โดยคงไว้เฉพาะตัวเลขผลลัพธ์จริงจากแพลตฟอร์ม',
-          metrics: ['ผู้ติดตาม 108.7K · 1.7M ไลก์', 'ยอดวิวสูงสุด 4M / 2M', 'ช่อง 1K แตะ 104.5K วิว', 'ปิดบังข้อมูลความลับแล้ว'],
+          desc: 'มีส่วนร่วมวางแผนปั้นครีเอเตอร์ IP ในไทย สร้างช่องคอนเทนต์เพื่อการขาย และทดสอบคลิปไวรัลในบัญชีขนาดเล็ก ครอบคลุมการวางคาแร็กเตอร์ โครงสร้างสคริปต์ต่อเนื่อง และลูปคอนเทนต์เพื่อปิดการขาย',
+          metrics: ['ผู้ติดตาม 108.7K · 1.7M ไลก์', 'ยอดวิวสูงสุด 4M / 2M', 'ช่อง 1K แตะ 104.5K วิว', 'TikTok ไทย'],
           proofCards: [
             {
               img: 'proof-account-1.jpg',
@@ -791,12 +789,11 @@ window.SITE_CONTENT = {
             }
           ],
           images: ['proof-account-1.jpg', 'proof-account-2.jpg', 'proof-account-3.jpg'],
-          summary: 'หลักฐานสถิติจริงจากหน้าบัญชี TikTok แบบปิดบังข้อมูลระบุตัวตน ครอบคลุมช่วงปั้นครีเอเตอร์และช่องขายสินค้าในไทย (บัญชี 01–02) และช่วงทดสอบคอนเทนต์แบรนด์ในเอเชียตะวันออกเฉียงใต้ (บัญชี 03)',
+          summary: 'สถิติจริงจากหน้าบัญชี TikTok ครอบคลุมช่วงปั้นครีเอเตอร์และช่องขายสินค้าในไทย (บัญชี 01–02) และช่วงทดสอบคอนเทนต์แบรนด์ในเอเชียตะวันออกเฉียงใต้ (บัญชี 03)',
           points: [
             'พัฒนาครีเอเตอร์ IP (บัญชี 01): ร่วมวางโครงสร้างคอนเทนต์แบบตอนต่อเนื่องจนเติบโตถึง 108.7K ผู้ติดตามและ 1.7M ไลก์ มีคลิปทำยอดวิวสูงถึง 4M, 1.9M และ 613.9K พร้อมเชื่อมตะกร้าสินค้า Showcase',
             'สร้างช่องขายสินค้าเฉพาะกลุ่ม (บัญชี 02): เติบโตถึง 10.3K ผู้ติดตามและ 100.5K ไลก์ โดยมีคลิปปักหมุดทำยอดรับชม 2M และ 750.4K วิว',
-            'ทดสอบไวรัลในบัญชีแบรนด์ขนาดเล็ก (บัญชี 03): ทดลองมุมเล่าเรื่องและฮุกเปิดคลิปจนสามารถดันคลิปปักหมุดแตะ 104.5K วิวได้ตั้งแต่ช่วงผู้ติดตาม 1,082 คน',
-            'มาตรฐานการคุ้มครองข้อมูล: ปิดบังชื่อบัญชี Handle รูปโปรไฟล์ ลิงก์ภายนอก และภาพสินค้าแบรนด์ทั้งหมด เหลือเพียงตัวเลขสถิติจริงเพื่อประกอบการพิจารณา'
+            'ทดสอบไวรัลในบัญชีแบรนด์ขนาดเล็ก (บัญชี 03): ทดลองมุมเล่าเรื่องและฮุกเปิดคลิปจนสามารถดันคลิปปักหมุดแตะ 104.5K วิวได้ตั้งแต่ช่วงผู้ติดตาม 1,082 คน'
           ]
         },
         {
@@ -805,8 +802,8 @@ window.SITE_CONTENT = {
           year: '2025.10 – 2026.10',
           tag: 'เครื่องมือวิเคราะห์ข้อมูล · ร่วมพัฒนา',
           title: 'แดชบอร์ดวิเคราะห์ข้อมูลการตลาดและ SOP แบรนด์ SEA (ร่วมพัฒนา)',
-          desc: 'ร่วมออกแบบและพัฒนาเวิร์กสเปซวิเคราะห์ข้อมูลร่วมกับเพื่อนร่วมทีม (เพื่อนร่วมทีมนำด้านการพัฒนาโค้ด ส่วนฉันร่วมออกแบบตรรกะตัวชี้วัดธุรกิจ โมเดลกำไรและคูปองร่วมลงทุน เกณฑ์คัดกรองวิดีโอ/โฆษณา และวางคู่มือ SOP 8 ชุด) สามารถกดทดลองใช้งานเดโมแบบปิดบังข้อมูลได้ทันที',
-          metrics: ['ครบ 5 ขั้นตอนวิเคราะห์', 'โมเดลกำไรและคูปอง', 'คู่มือ SOP 8 ชุด', 'ร่วมพัฒนา · เดโมปิดบังข้อมูล'],
+          desc: 'ร่วมออกแบบและพัฒนาเวิร์กสเปซวิเคราะห์ข้อมูลร่วมกับเพื่อนร่วมทีม (เพื่อนร่วมทีมนำด้านการพัฒนาโค้ด ส่วนฉันร่วมออกแบบตรรกะตัวชี้วัดธุรกิจ โมเดลกำไรและคูปองร่วมลงทุน เกณฑ์คัดกรองวิดีโอ/โฆษณา และวางคู่มือ SOP 8 ชุด) สามารถกดทดลองใช้งานเดโมได้ทันที',
+          metrics: ['ครบ 5 ขั้นตอนวิเคราะห์', 'โมเดลกำไรและคูปอง', 'คู่มือ SOP 8 ชุด', 'ร่วมพัฒนา · เดโมโต้ตอบ'],
           demoUrl: 'ops-analytics-en.html',
           artBadge: 'OPS OS · ระบบวิเคราะห์และ SOP 5 ขั้นตอน',
           artStats: [
@@ -860,7 +857,7 @@ window.SITE_CONTENT = {
 
       folioJourney: 'เส้นทางประสบการณ์',
       journeyTitle: 'ประสบการณ์การทำงานและการศึกษา',
-      journeySub: 'รายละเอียดฉบับเต็มและข้อมูลเชิงลึกอยู่ในไฟล์เรซูเม่ด้านล่าง',
+      journeySub: 'รายละเอียดเพิ่มเติมอยู่ในไฟล์เรซูเม่ด้านล่าง',
       timeline: [
         {
           period: 'ต.ค. 2026 – ธ.ค. 2026',
@@ -887,8 +884,8 @@ window.SITE_CONTENT = {
           desc: 'มีพื้นฐานด้านการจัดการสารสนเทศและองค์กร พร้อมประสบการณ์ 3 ปีในการวางแผนและจัดกิจกรรมระดับมหาวิทยาลัย เป็นสมาชิกแกนหลักจัดงานเทศกาลวิทยาศาสตร์และศิลปะของมหาวิทยาลัยต่อเนื่อง 3 ปี และได้รับรางวัลชนะเลิศอันดับ 1 ทุกปี'
         }
       ],
-      fieldTitle: 'โครงการพาร์ตไทม์และภาพหน้างาน · พัฒนาธุรกิจชำระเงินข้ามประเทศ (ก.ค. – ก.ย. 2026)',
-      fieldSub: 'บริษัทเทคโนโลยีการชำระเงินข้ามประเทศในเอเชียตะวันออกเฉียงใต้ (พาร์ตไทม์) — ออกบูธงานนิทรรศการการค้าไทย-จีนในกรุงเทพฯ นำเสนอโซลูชันสองภาษา เก็บข้อมูลลูกค้าองค์กร และติดตามขั้นตอนการเปิดใช้งาน (ปิดบังชื่อบริษัทและใบหน้าเพื่อนร่วมงานแล้ว)',
+      fieldTitle: 'พัฒนาธุรกิจชำระเงินข้ามประเทศและงานนิทรรศการกรุงเทพฯ (ก.ค. – ก.ย. 2026 · พาร์ตไทม์)',
+      fieldSub: 'ดูแลบูธงานนิทรรศการการค้าไทย-จีนในกรุงเทพฯ นำเสนอโซลูชันสองภาษา เก็บข้อมูลลูกค้าองค์กร และติดตามขั้นตอนการเปิดใช้งาน',
       fieldSnapshots: [
         {
           img: 'proof-bd-expo.jpg',
@@ -929,7 +926,7 @@ window.SITE_CONTENT = {
 
       folioPlay: 'มุมไลฟ์สไตล์นอกเวลางาน',
       playTitle: 'อีกด้านหนึ่งของชีวิตในกรุงเทพฯ',
-      playSub: 'ลากหมุนดูโมเดล 3D ได้รอบทิศทาง 360° และลองกดลูกเล่นเล็กๆ ด้านข้างได้เลยค่ะ',
+      playSub: 'กอล์ฟและการเดินทางนอกเวลางาน สามารถหมุนดูโมเดล 3D ได้รอบทิศทาง 360°',
       camFront: 'ด้านหน้า',
       camCloseup: 'ซูมใกล้',
       camBack: 'ด้านหลัง',
@@ -951,8 +948,8 @@ window.SITE_CONTENT = {
 
       folioContact: 'ติดต่อและเรซูเม่',
       contactTitle: 'ติดต่อร่วมงาน',
-      contactDesc: 'พำนักอยู่ในกรุงเทพฯ เปิดรับงานประจำ งานทางไกลระยะยาว และงานโปรเจกต์',
-      boundaryNote: 'เปิดรับโอกาสงานประจำ งานทางไกล และความร่วมมือทางโปรเจกต์',
+      contactDesc: 'พำนักอยู่ในกรุงเทพฯ เปิดรับงานประจำและงานทางไกลระยะยาว',
+      boundaryNote: 'ยินดีรับการติดต่อด้านการจ้างงาน โครงการ และธุรกิจ',
       btnOpenGate: 'ดาวน์โหลดเรซูเม่ PDF (EN / CN)',
       btnCopyEmail: 'คัดลอก Gmail · juniperzhu50@gmail.com',
       footerCopy: '© 2026 JUNIPER · Bangkok, Thailand',
