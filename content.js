@@ -103,7 +103,7 @@ window.SITE_CONTENT = {
         {
           id: 'video-pipeline',
           plate: 'PLATE 01',
-          year: '2026',
+          year: '2026.10 – 2026.12',
           tag: 'AI WORKFLOW · WEB APP',
           title: 'Automated Short-Video Editing Pipeline',
           desc: 'Cutting and checking footage across multiple accounts used to take 6–9 minutes per batch. I built an automated ingestion, shot-sorting, AI compliance screening, and rough-cut pipeline with a CN/TH web workbench—shipping 21 videos across 4 accounts on day one.',
@@ -121,7 +121,7 @@ window.SITE_CONTENT = {
         {
           id: 'influencer-ops',
           plate: 'PLATE 02',
-          year: '2026',
+          year: '2026.10 – 2026.12',
           tag: 'CREATOR OPS · LARK BASE AUTOMATION',
           title: 'Creator Marketing Automation Workspace (Lark Base)',
           desc: 'Built a centralized Lark Base system for a 10-person China–Thailand team managing 233 creators and 235 collaboration records. Launched a 71-creator pilot (31 paid + 40 commission-only) with 6 automated Lark workflows—achieving a 50% order conversion rate on the first live batch while eliminating upfront deposit risk.',
@@ -145,7 +145,7 @@ window.SITE_CONTENT = {
         {
           id: 'tiktok-incubation',
           plate: 'PLATE 03',
-          year: '2025–2026',
+          year: '2025.10 – 2026.12',
           tag: 'TIKTOK GROWTH · IP INCUBATION (ANONYMIZED)',
           title: 'TikTok Account & Creator IP Incubation Proofs',
           desc: 'Co-built and incubated Thailand TikTok creator IPs and brand test accounts from scratch—covering persona positioning, episodic hook formats, short-video conversion loops, and small-account viral testing. Sensitive handles, faces, and brand packaging are anonymized to protect employer IP while keeping verified platform metrics intact.',
@@ -182,7 +182,7 @@ window.SITE_CONTENT = {
         {
           id: 'ops-analytics',
           plate: 'PLATE 04',
-          year: '2025–2026',
+          year: '2025.10 – 2026.10',
           tag: 'DATA WORKSPACE · CO-BUILT TOOL',
           title: 'SEA Brand Operations Analytics Workspace (Co-Built)',
           desc: 'Co-designed an internal SEA brand-operations analytics & SOP hub with a colleague (engineering led by my teammate; I contributed business metric definitions, Thailand platform fee & co-funded voucher profit logic, Traffic/List conversion diagnostics, and 8 daily ops SOPs). Click to explore the anonymized interactive demo.',
@@ -201,6 +201,39 @@ window.SITE_CONTENT = {
             'Profit & voucher modeling: Mapped real TikTok Shop & Shopee fee breakdowns, co-funded voucher splits, return-rate adjustments, and breakeven ROAS checks.',
             'Traffic + List & creative diagnostics: Structured PID funnel tracking, low-VV noise filtering (<500), and 2s/6s ad retention alerts.',
             'Execution closure: Paired the analytics hub with 8 standardized SOPs and a daily auto-calculating logbook so insights turn directly into daily actions.'
+          ]
+        },
+        {
+          id: 'geo-europe-expo',
+          plate: 'PLATE 05',
+          year: '2025.05',
+          tag: 'OVERSEAS EXHIBITION · ADMIN & LOGISTICS',
+          title: 'The smarter E Europe 2025 — Overseas Exhibition Coordination (GEO)',
+          desc: 'Supported end-to-end administrative preparation and cross-department coordination for Green Energy Origin’s booth (No. C3.320) at The smarter E Europe in Munich—covering delegation visas & travel itineraries, promotional collateral & sample shipping lists, exhibitor badges, and SAP/OA budget approvals.',
+          metrics: ['Munich · Booth C3.320', 'Delegation Visas & Travel', 'Collateral & Logistics Prep', 'SAP / OA Budget Ops'],
+          images: ['proof-geo-europe-expo.jpg'],
+          summary: 'End-to-end administrative and logistics support for an international renewable energy exhibition in Europe during my internship at Green Energy Origin Technology (Jiangsu) Co., Ltd.',
+          points: [
+            'Delegation travel & visa coordination: Organized Schengen visa documentation, international flight bookings, Munich hotel arrangements, and daily delegation itineraries.',
+            'Materials & exhibit logistics: Tracked brochure printing, booth giveaways, product sample packing lists, customs paperwork, and China-to-Europe shipment milestones.',
+            'Vendor & organizer alignment: Coordinated exhibitor passes, booth build-up schedules, and on-site reception supply checklists across internal marketing teams and overseas booth contractors.',
+            'Budget & post-event closure: Processed exhibition cost approvals, supplier payment milestones, and post-trip expense reconciliation through SAP and OA systems.'
+          ]
+        },
+        {
+          id: 'geo-annual-gala',
+          plate: 'PLATE 06',
+          year: '2024.12',
+          tag: 'LARGE-SCALE EVENTS · 400+ ATTENDEES',
+          title: '400+ Attendee Annual Gala & Company Culture Events (GEO)',
+          desc: 'Coordinated planning and on-site execution for the 2024 SSAM & GEO Joint Annual Gala (400+ attendees) alongside seasonal holiday celebrations and team-building events—owning run-of-show timelines, vendor sourcing, stage & AV coordination, guest check-in, and post-event settlement.',
+          metrics: ['400+ Attendees', 'Multi-Vendor Coordination', 'Stage & On-Site Ops', 'Holiday & Team Events'],
+          images: ['proof-geo-gala-crowd.jpg', 'proof-geo-gala-stage.jpg'],
+          summary: 'Full-cycle event administration from countdown schedules and supplier bidding to live stage operations and post-event reconciliation at Green Energy Origin.',
+          points: [
+            'Countdown planning & vendor sourcing: Managed event timelines and coordinated staging, lighting/AV, photography, catering, and gift suppliers to hit budget and quality targets.',
+            'Program & on-site flow control: Supported host cue sheets, guest check-in, lucky-draw prize verification, stage transitions, and live contingency handling for 400+ attendees.',
+            'Year-round employee engagement: Executed domestic holiday benefits, festival celebrations, and cross-department team-building activities with standardized admin checklists.'
           ]
         }
       ],
@@ -226,7 +259,7 @@ window.SITE_CONTENT = {
           period: 'Oct 2024 – Jun 2025',
           role: 'HR, Administration & Event Execution (Intern)',
           org: 'Green Energy Origin Technology (Jiangsu) Co., Ltd.',
-          desc: 'Planned and executed a 400+ attendee annual gala, company holiday/team-building events, and overseas exhibition prep (vendor sourcing, promotional materials, participant travel logistics, and on-site coordination). Managed recruitment tracking and cross-department approval flows via SAP & OA.'
+          desc: 'Planned and executed a 400+ attendee annual gala, company holiday/team-building events, and administrative coordination for The smarter E Europe (May 2025, Munich)—covering delegation visas, travel logistics, promotional materials, and vendor alignment. Managed recruitment tracking and cross-department approval flows via SAP & OA.'
         },
         {
           period: 'Sep 2021 – Jun 2025',
@@ -382,7 +415,7 @@ window.SITE_CONTENT = {
         {
           id: 'video-pipeline',
           plate: 'PLATE 01',
-          year: '2026',
+          year: '2026.10 – 2026.12',
           tag: 'AI 提效 · 双语工作台',
           title: 'AI 短视频自动剪辑流水线',
           desc: '以前多账号剪片、排查素材全靠人肉盯，一条排片要 6–9 分钟。我搭了一套自动入库、分镜、AI 查红线到自动排片渲染的流程，并做了中泰双语网页工作台，首日给 4 个号出了 21 条片，排片缩到 1 分钟内。',
@@ -400,7 +433,7 @@ window.SITE_CONTENT = {
         {
           id: 'influencer-ops',
           plate: 'PLATE 02',
-          year: '2026',
+          year: '2026.10 – 2026.12',
           tag: '达人自动化 · LARK BASE',
           title: '达人营销自动化工作台（Lark Base）',
           desc: '面向 10 人中泰团队搭建的 Lark Base 达人协作系统，已沉淀 233 位在库达人与 235 条合作记录。推进 71 位首轮试点（31 付费 + 40 纯佣）并配置 6 套自动化工作流，首批上线视频出单率达 50%，同时用“不付定金 + 先看效果再买版权/gencode”把控投放风控。',
@@ -424,7 +457,7 @@ window.SITE_CONTENT = {
         {
           id: 'tiktok-incubation',
           plate: 'PLATE 03',
-          year: '2025–2026',
+          year: '2025.10 – 2026.12',
           tag: '账号孵化 · 达人 IP 起号实证（已脱敏）',
           title: '泰国 TikTok 账号与达人 IP 孵化带货',
           desc: '参与泰国本土达人 IP 孵化、垂类账号起号带货与品牌小号爆款测品，覆盖人设定位、连续剧式脚本结构、挂车转化与多角度内容测试。为保护前雇主品牌与账号资产，以下真实后台截图均已对名称、Handle、头像及封面做脱敏打码，仅保留真实平台数据。',
@@ -461,7 +494,7 @@ window.SITE_CONTENT = {
         {
           id: 'ops-analytics',
           plate: 'PLATE 04',
-          year: '2025–2026',
+          year: '2025.10 – 2026.10',
           tag: '数据分析工具 · 参与搭建',
           title: '东南亚品牌运营数据分析与 SOP 工作台（参与搭建）',
           desc: '在东南亚品牌出海团队期间与同事协作搭建的运营分析工作台（同事主导技术开发，本人深度参与经营口径梳理、泰国平台扣点与共资券利润模型校验、商品卡/素材诊断指标设计及 8 套日常 SOP 落地）。点开下方按钮可直接体验脱敏交互 Demo。',
@@ -480,6 +513,39 @@ window.SITE_CONTENT = {
             '利润与共资券测算：串联目标 GMV、退货率、平台扣点、达人佣金与共资券补贴口径，一键对比使用/不使用共资券的净利润与保本 ROAS。',
             '商品卡与素材诊断：合并 Traffic 与 List 转化漏斗，设置低播剔除（VV < 500）与 2s/6s 完播率诊断，快速识别爆品与高消耗低转化预警。',
             '执行闭环沉淀：配套 8 套日常 SOP 知识库与自动计算达成率/AOV/ROAS 的结构化运营日报，让数据直接变成每日动作。'
+          ]
+        },
+        {
+          id: 'geo-europe-expo',
+          plate: 'PLATE 05',
+          year: '2025.05',
+          tag: '海外展会筹办 · 行政与跨境统筹',
+          title: '2025 欧洲智慧能源博览会海外展会协同筹办（GEO）',
+          desc: '在绿能起源科技（GEO）实习期间，协同统筹 2025 年 5 月德国慕尼黑欧洲智慧能源博览会（The smarter E Europe，展位号 C3.320）行政筹备工作，覆盖参展团签证与机酒行程安排、海外宣传物料与展品装箱物流跟进、展商证件核对及 SAP / OA 预算审批归档。',
+          metrics: ['德国慕尼黑 · C3.320 展位', '参展团签证与机酒行程', '物料装箱与跨境物流跟进', 'SAP / OA 预算审批'],
+          images: ['proof-geo-europe-expo.jpg'],
+          summary: '围绕国际新能源大型展会开展全流程行政协同支持，确保参展团队出境行程顺畅、展位物料按期抵欧及费用流程合规闭环。',
+          points: [
+            '参展团跨境行程与签证统筹：整理参展高管及业务团队申根签证材料清单，协调国际机票、慕尼黑酒店预订及每日参展行程表编排。',
+            '展品与宣传物料落地：核对多语种产品手册、商务伴手礼及样机装箱清单，配合报关资料整理并追踪国内至欧洲的物流清关节点。',
+            '跨部门与搭建进度对齐：联动内部市场部、海外搭建商及主办方，核对参展证/搭建证名单、现场接待物资清单及布展时间节点。',
+            '费用台账与行后归档：通过 SAP 与 OA 系统推进展会预算审批、供应商付款节点跟进及参展团行后差旅费用报销归档。'
+          ]
+        },
+        {
+          id: 'geo-annual-gala',
+          plate: 'PLATE 06',
+          year: '2024.12',
+          tag: '大型活动统筹 · 400+ 人规模',
+          title: '400+ 人大型企业年会与企业文化活动落地（GEO）',
+          desc: '在绿能起源科技（GEO）实习期间，核心参与统筹 2024 年 SSAM & GEO 联合年终盛典（400+ 人规模）及多场国内大小节日与员工团建活动，负责活动倒排期、舞美/餐饮/摄影等多方供应商对接、现场动线与签到调度及行后费用结算。',
+          metrics: ['400+ 人联合盛典', '多方供应商比价协调', '舞台动线与现场调度', '节日与团建全覆盖'],
+          images: ['proof-geo-gala-crowd.jpg', 'proof-geo-gala-stage.jpg'],
+          summary: '覆盖从前期方案倒排期、供应商招标比价、物料制作到活动当天 400+ 人现场执行与行后复盘归档的完整行政活动闭环。',
+          points: [
+            '倒排期与供应商统筹：协助制定年会总排期表，对接舞美搭建、灯光音响、摄影摄像、餐饮茶歇及抽奖礼品等多家供应商把控交付与预算。',
+            '节目衔接与现场秩序调度：统筹嘉宾签到引导、抽奖物资核对、舞台上下场衔接及现场突发状况应急支持，保障 400+ 人活动零失误收官。',
+            '常态化企业文化活动：同步承担公司国内大小节日福利策划、季度员工团建及日常行政活动执行，沉淀可复用活动检查清单。'
           ]
         }
       ],
@@ -504,7 +570,7 @@ window.SITE_CONTENT = {
           period: '2024.10 – 2025.06',
           role: '人力资源、行政与大型活动执行（实习）',
           org: '绿能起源科技（江苏）有限公司',
-          desc: '核心统筹 400+ 人大型企业年会、多场节日团建活动及海外展会全流程筹备（供应商协调、物料准备、参展人员行程与现场执行）。同时负责全流程招聘跟进、员工档案管理，并通过 SAP / OA 推进跨部门审批与行政 SOP 标准化。'
+          desc: '核心统筹 400+ 人大型企业年会、多场节日团建活动，并协同筹办 2025 年 5 月欧洲智慧能源博览会（德国慕尼黑，展位 C3.320）行政事务（签证机酒行程、物料物流、供应商对接及 SAP/OA 预算审批）。同时负责全流程招聘跟进、员工档案管理与行政 SOP 标准化。'
         },
         {
           period: '2021.09 – 2025.06',
@@ -657,7 +723,7 @@ window.SITE_CONTENT = {
         {
           id: 'video-pipeline',
           plate: 'PLATE 01',
-          year: '2026',
+          year: '2026.10 – 2026.12',
           tag: 'ระบบ AI · เว็บแอปสองภาษา',
           title: 'ระบบตัดต่อวิดีโอสั้นอัตโนมัติด้วย AI',
           desc: 'พัฒนาเวิร์กโฟลว์ตัดต่อแบบครบวงจรสำหรับทีมที่มีหลายบัญชี TikTok ลดเวลาจัดเรียงคลิปจาก 6–9 นาทีเหลือเพียง 40–60 วินาที พร้อมเว็บแอปสองภาษา (จีน/ไทย) ส่งมอบได้ 21 คลิปในวันแรกที่เปิดใช้งาน',
@@ -675,7 +741,7 @@ window.SITE_CONTENT = {
         {
           id: 'influencer-ops',
           plate: 'PLATE 02',
-          year: '2026',
+          year: '2026.10 – 2026.12',
           tag: 'บริหารครีเอเตอร์ · LARK BASE อัตโนมัติ',
           title: 'ระบบจัดการงานอินฟลูเอนเซอร์อัตโนมัติ (Lark Base)',
           desc: 'ออกแบบระบบ Lark Base กลางสำหรับทีมไทย-จีน 10 คน รวบรวมฐานครีเอเตอร์ 233 รายและประวัติร่วมงาน 235 รายการ ขับเคลื่อนเฟสทดลอง 71 ราย (แบบมีค่าจ้าง 31 + คอมมิชชันล้วน 40) พร้อมเวิร์กโฟลว์อัตโนมัติ 6 ชุด ทำให้วิดีโอล็อตแรกปิดยอดขายได้ 50% โดยไม่ต้องจ่ายมัดจำล่วงหน้า',
@@ -699,7 +765,7 @@ window.SITE_CONTENT = {
         {
           id: 'tiktok-incubation',
           plate: 'PLATE 03',
-          year: '2025–2026',
+          year: '2025.10 – 2026.12',
           tag: 'ปั้นบัญชี TIKTOK · ครีเอเตอร์ IP (ปิดบังข้อมูลลับ)',
           title: 'ผลงานปั้นบัญชี TikTok และพัฒนาครีเอเตอร์ IP',
           desc: 'มีส่วนร่วมวางแผนปั้นครีเอเตอร์ IP ในไทย สร้างช่องคอนเทนต์เพื่อการขาย และทดสอบคลิปไวรัลในบัญชีขนาดเล็ก ภาพหน้าจอทั้งหมดผ่านการปิดบังชื่อบัญชี Handle รูปโปรไฟล์ และบรรจุภัณฑ์แบรนด์เพื่อคุ้มครองทรัพย์สินขององค์กร โดยคงไว้เฉพาะตัวเลขผลลัพธ์จริงจากแพลตฟอร์ม',
@@ -736,7 +802,7 @@ window.SITE_CONTENT = {
         {
           id: 'ops-analytics',
           plate: 'PLATE 04',
-          year: '2025–2026',
+          year: '2025.10 – 2026.10',
           tag: 'เครื่องมือวิเคราะห์ข้อมูล · ร่วมพัฒนา',
           title: 'แดชบอร์ดวิเคราะห์ข้อมูลการตลาดและ SOP แบรนด์ SEA (ร่วมพัฒนา)',
           desc: 'ร่วมออกแบบและพัฒนาเวิร์กสเปซวิเคราะห์ข้อมูลร่วมกับเพื่อนร่วมทีม (เพื่อนร่วมทีมนำด้านการพัฒนาโค้ด ส่วนฉันร่วมออกแบบตรรกะตัวชี้วัดธุรกิจ โมเดลกำไรและคูปองร่วมลงทุน เกณฑ์คัดกรองวิดีโอ/โฆษณา และวางคู่มือ SOP 8 ชุด) สามารถกดทดลองใช้งานเดโมแบบปิดบังข้อมูลได้ทันที',
@@ -755,6 +821,39 @@ window.SITE_CONTENT = {
             'จำลองกำไรและคูปองร่วมลงทุน: เปรียบเทียบกำไรสุทธิและ ROAS คุ้มทุนระหว่างกรณีใช้และไม่ใช้คูปองร่วมลงทุนได้ทันที',
             'คัดกรองสินค้าการ์ดและครีเอทีฟ: รวมข้อมูล Traffic และ List พร้อมคัดกรองวิดีโอยอดวิวต่ำและแจ้งเตือนโฆษณาที่ใช้งบสูงแต่ยอดขายต่ำ',
             'เชื่อมข้อมูลสู่การปฏิบัติจริง: ผสานคู่มือ SOP 8 ชุดเข้ากับแบบฟอร์มรายงานประจำวันแบบคำนวณอัตโนมัติ'
+          ]
+        },
+        {
+          id: 'geo-europe-expo',
+          plate: 'PLATE 05',
+          year: '2025.05',
+          tag: 'นิทรรศการต่างประเทศ · งานธุรการและประสานงาน',
+          title: 'ประสานงานเตรียมงาน The smarter E Europe 2025 (GEO)',
+          desc: 'ร่วมประสานงานด้านธุรการและการเตรียมความพร้อมสำหรับบูธ Green Energy Origin (บูธ C3.320) ในงาน The smarter E Europe ณ เมืองมิวนิก ประเทศเยอรมนี ครอบคลุมเอกสารวีซ่าและตารางเดินทางของทีมผู้บริหาร การจัดเตรียมสื่อประชาสัมพันธ์และรายการขนส่งสินค้าตัวอย่าง รวมถึงการอนุมัติงบประมาณผ่าน SAP และ OA',
+          metrics: ['มิวนิก · บูธ C3.320', 'จัดการวีซ่าและตารางเดินทาง', 'สื่อสิ่งพิมพ์และโลจิสติกส์', 'อนุมัติงบผ่าน SAP / OA'],
+          images: ['proof-geo-europe-expo.jpg'],
+          summary: 'สนับสนุนงานธุรการและประสานงานข้ามแผนกสำหรับงานนิทรรศการพลังงานสะอาดระดับนานาชาติในยุโรป ระหว่างฝึกงานที่ Green Energy Origin Technology (Jiangsu) Co., Ltd.',
+          points: [
+            'จัดการเดินทางและวีซ่าคณะผู้บริหาร: รวบรวมเอกสารขอวีซ่าเชงเก้น จองตั๋วเครื่องบิน โรงแรมในมิวนิก และจัดทำตารางเดินทางประจำวัน',
+            'ติดตามสื่อประชาสัมพันธ์และสินค้าตัวอย่าง: ตรวจสอบโบรชัวร์ ของที่ระลึก รายการแพ็กสินค้า และสถานะการขนส่งจากจีนไปยุโรป',
+            'ประสานงานทีมตลาดและผู้รับเหมาบูธ: ตรวจสอบบัตรเข้างาน ตารางติดตั้งบูธ และรายการอุปกรณ์ต้อนรับหน้างาน',
+            'บริหารงบประมาณและเอกสารหลังงาน: ดำเนินการขออนุมัติงบประมาณและสรุปค่าใช้จ่ายผ่านระบบ SAP และ OA อย่างครบถ้วน'
+          ]
+        },
+        {
+          id: 'geo-annual-gala',
+          plate: 'PLATE 06',
+          year: '2024.12',
+          tag: 'จัดงานอีเวนต์ขนาดใหญ่ · ผู้เข้าร่วม 400+ คน',
+          title: 'จัดงานเลี้ยงประจำปีผู้เข้าร่วม 400+ คนและกิจกรรมองค์กร (GEO)',
+          desc: 'ร่วมวางแผนและดูแลการดำเนินงานจริงสำหรับงานเลี้ยงประจำปี 2024 SSAM & GEO Joint Annual Gala (ผู้เข้าร่วมกว่า 400 คน) รวมถึงกิจกรรมเทศกาลและ Team Building ตลอดช่วงฝึกงาน ครอบคลุมตารางงาน การประสานซัพพลายเออร์หลายฝ่าย ระบบเวที การลงทะเบียนหน้างาน และการสรุปงบหลังงาน',
+          metrics: ['ผู้เข้าร่วม 400+ คน', 'ประสานซัพพลายเออร์หลายฝ่าย', 'คุมคิวเวทีและหน้างาน', 'กิจกรรมเทศกาลและทีม'],
+          images: ['proof-geo-gala-crowd.jpg', 'proof-geo-gala-stage.jpg'],
+          summary: 'บริหารจัดการงานอีเวนต์องค์กรครบวงจรตั้งแต่การวางตารางนับถอยหลัง คัดเลือกซัพพลายเออร์ คุมหน้างานจริง ไปจนถึงการสรุปงบประมาณ',
+          points: [
+            'ตารางงานและการประสานซัพพลายเออร์: ดูแลไทม์ไลน์งานและประสานงานทีมเวที แสงสีเสียง ช่างภาพ อาหาร และของรางวัลตามงบประมาณ',
+            'ดูแลคิวงานและจุดลงทะเบียนหน้างาน: ดูแลการต้อนรับแขก การตรวจสอบของรางวัล คิวขึ้นลงเวที และการแก้ปัญหาเฉพาะหน้าสำหรับผู้ร่วมงานกว่า 400 คน',
+            'กิจกรรมวัฒนธรรมองค์กรต่อเนื่อง: จัดเตรียมของขวัญเทศกาลและกิจกรรม Team Building พร้อมจัดทำเช็กลิสต์มาตรฐานสำหรับทีมธุรการ'
           ]
         }
       ],
@@ -779,7 +878,7 @@ window.SITE_CONTENT = {
           period: 'ต.ค. 2024 – มิ.ย. 2025',
           role: 'ปฏิบัติการทรัพยากรบุคคล ธุรการ และจัดอีเวนต์ (ฝึกงาน)',
           org: 'Green Energy Origin Technology (Jiangsu) Co., Ltd.',
-          desc: 'วางแผนและจัดงานเลี้ยงประจำปีผู้เข้าร่วมกว่า 400 คน กิจกรรมวัฒนธรรมองค์กร และการเตรียมงานนิทรรศการต่างประเทศ ครอบคลุมการประสานซัพพลายเออร์ สื่อประชาสัมพันธ์ และการเดินทาง พร้อมดูแลกระบวนการสรรหาและระบบอนุมัติผ่าน SAP และ OA'
+          desc: 'วางแผนและจัดงานเลี้ยงประจำปีผู้เข้าร่วมกว่า 400 คน กิจกรรมวัฒนธรรมองค์กร และร่วมประสานงานธุรการงานนิทรรศการ The smarter E Europe (พ.ค. 2025 มิวนิก บูธ C3.320) ครอบคลุมวีซ่า การเดินทาง สื่อประชาสัมพันธ์ และการประสานซัพพลายเออร์ พร้อมดูแลกระบวนการสรรหาและระบบอนุมัติผ่าน SAP และ OA'
         },
         {
           period: 'ก.ย. 2021 – มิ.ย. 2025',
