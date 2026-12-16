@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ops OS · 东南亚品牌运营数据分析工作台（参与搭建 · 交互式 Demo）</title>
+  <style>
+    :root {
+      --side-bg: #0D2419;
+      --side-hover: rgba(255,255,255,0.07);
+      --side-active: #1A3A2A;
+      --lime: #B8E946;
+      --emerald: #143C29;
+      --canvas: #F5F7F4;
+      --card: #FFFFFF;
+      --border: #E5E9E4;
+      --ink: #16221B;
+      --mut: #627068;
+      --ok: #15803D;
+      --warn: #B45309;
+      --bad: #B91C1C;
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 14px/1.55 "SF Pro Text", "PingFang SC", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      display: grid;
+      grid-template-columns: 236px 1fr;
+      min-height: 100vh;
+    }
+    /* Sidebar */
+    .sidebar {
+      background: var(--side-bg);
+      color: rgba(255,255,255,0.84);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--lime); color: #0D2419;
+      font-weight: 800; font-size: 13px;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 15px; color: #FFF; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: rgba(255,255,255,0.52); }
+    .nav-group-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.42); padding: 0 10px; margin-bottom: 6px;
+    }
+    .nav-btn {
+      width: 100%; border: 0; background: transparent; color: rgba(255,255,255,0.78);
+      padding: 9px 10px; border-radius: 10px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font: 600 13.5px/1.2 inherit; text-align: left; transition: background 0.15s;
+    }
+    .nav-btn:hover { background: var(--side-hover); color: #FFF; }
+    .nav-btn.active { background: var(--side-active); color: var(--lime); }
+    .nav-pill {
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: rgba(184,233,70,0.16); color: var(--lime);
+    }
+    .side-foot {
+      margin-top: auto; padding: 12px 10px; border-top: 1px solid rgba(255,255,255,0.09);
+      font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.5;
+    }
+    .side-foot a { color: var(--lime); text-decoration: none; font-weight: 700; }
+
+    /* Main Area */
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px; position: sticky; top: 0; z-index: 20;
+    }
+    .crumb { font-size: 13px; color: var(--mut); }
+    .crumb strong { color: var(--ink); }
+    .top-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
+      border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: #EDF7EC; color: var(--emerald); border: 1px solid #CFE7CD;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 999px; background: #22C55E; }
+    .back-link {
+      padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+      color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 700;
+      background: var(--canvas);
+    }
+    .back-link:hover { border-color: var(--emerald); }
+
+    .content { padding: 22px 24px 40px; max-width: 1180px; width: 100%; margin: 0 auto; }
+    .view { display: none; flex-direction: column; gap: 18px; }
+    .view.active { display: flex; }
+
+    .role-banner {
+      background: #EEF6EE; border: 1px solid #CEE3CE; border-radius: 12px;
+      padding: 10px 14px; font-size: 12.5px; color: #1F4430;
+    }
+    .hero-card {
+      background: linear-gradient(125deg, #103222 0%, #194A33 70%, #245E41 100%);
+      color: #FFF; border-radius: 18px; padding: 24px 26px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .hero-tag { font-size: 11.5px; font-weight: 700; color: var(--lime); letter-spacing: 0.06em; }
+    .hero-h { font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; margin: 4px 0 6px; }
+    .hero-p { font-size: 13.5px; color: rgba(255,255,255,0.78); margin: 0; max-width: 560px; }
+    .btn-lime {
+      padding: 10px 16px; border-radius: 10px; border: 0; background: var(--lime);
+      color: #0D2419; font: 700 13px/1 inherit; cursor: pointer;
+    }
+    .btn-ghost {
+      padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.08); color: #FFF; font: 700 13px/1 inherit; cursor: pointer;
+    }
+    .btn-dark {
+      padding: 8px 14px; border-radius: 9px; border: 0; background: var(--emerald);
+      color: #FFF; font: 600 12.5px/1 inherit; cursor: pointer;
+    }
+    .btn-outline {
+      padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card); color: var(--ink); font: 600 12.5px/1 inherit; cursor: pointer;
+    }
+    .btn-outline.on { background: var(--emerald); color: #FFF; border-color: var(--emerald); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    .kpi-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 12px; color: var(--mut); font-weight: 600; }
+    .kpi-val { font-size: 23px; font-weight: 800; color: var(--ink); margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+    .kpi-val.green { color: var(--ok); }
+    .kpi-sub { font-size: 11.5px; color: var(--mut); }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .card-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .card-title { font-size: 15.5px; font-weight: 800; margin: 0; }
+    .card-sub { font-size: 12px; color: var(--mut); margin: 2px 0 0; }
+
+    /* Pipeline 5 steps */
+    .pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .step-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      background: #FAFBF9; cursor: pointer; transition: border-color 0.15s, transform 0.15s;
+    }
+    .step-card:hover { border-color: var(--emerald); transform: translateY(-2px); }
+    .step-num { font-size: 11px; font-weight: 800; color: var(--emerald); }
+    .step-name { font-size: 14px; font-weight: 800; margin: 3px 0 2px; }
+    .step-desc { font-size: 11.5px; color: var(--mut); }
+
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 16px; }
+    .grid-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* Checklist */
+    .check-item {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      border-radius: 10px; border: 1px solid var(--border); margin-bottom: 8px;
+      cursor: pointer; background: #FAFBF9; font-size: 13px; font-weight: 600;
+    }
+    .check-item input { width: 16px; height: 16px; accent-color: var(--emerald); }
+    .check-item.done { text-decoration: line-through; color: var(--mut); }
+
+    /* Tables */
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: #F7F9F6; color: var(--mut); font-weight: 700; font-size: 12px; }
+    tr:last-child td { border-bottom: 0; }
+    .num { text-align: right; font-weight: 600; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .tag.ok { background: #DCFCE7; color: #166534; }
+    .tag.warn { background: #FEF3C7; color: #92400E; }
+    .tag.bad { background: #FEE2E2; color: #991B1B; }
+
+    /* Sliders & Forms */
+    .ctrl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .ctrl-box { background: #F8FAF7; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .ctrl-box label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .ctrl-box input[type=range] { width: 100%; accent-color: var(--emerald); }
+    .ctrl-box input[type=number], .ctrl-box input[type=text], .ctrl-box select {
+      width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: 8px;
+      font: 13px inherit; background: #FFF;
+    }
+
+    /* Bar visual */
+    .bar-row { display: grid; grid-template-columns: 110px 1fr 78px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12.5px; }
+    .bar-track { height: 10px; background: #EAEFE9; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--emerald); border-radius: 999px; transition: width 0.25s; }
+
+    /* SOP Grid */
+    .sop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .sop-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #FAFBF9; }
+    .sop-cat { font-size: 11px; font-weight: 800; color: var(--emerald); }
+    .sop-name { font-size: 14px; font-weight: 800; margin: 4px 0; }
+    .sop-desc { font-size: 12px; color: var(--mut); margin: 0; }
+
+    @media (max-width: 900px) {
+      body { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; padding: 12px; gap: 10px; }
+      .nav-list { display: flex; flex-wrap: wrap; gap: 6px; }
+      .nav-btn { width: auto; padding: 7px 10px; font-size: 12.5px; }
+      .nav-group-label, .side-foot { display: none; }
+      .pipeline { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-eq { grid-template-columns: 1fr; }
+      .content { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">OS</div>
+      <div>
+        <div class="brand-title">Ops OS</div>
+        <div class="brand-sub">东南亚运营数据分析台</div>
+      </div>
+    </div>
+
+    <div class="nav-list">
+      <div class="nav-group-label">工作空间</div>
+      <button class="nav-btn active" data-view="overview"><span>运营总览</span></button>
+
+      <div class="nav-group-label" style="margin-top:12px;">五大分析链路</div>
+      <button class="nav-btn" data-view="profit"><span>项目利润测算</span><span class="nav-pill">核心</span></button>
+      <button class="nav-btn" data-view="product"><span>商品卡 BI</span></button>
+      <button class="nav-btn" data-view="video"><span>视频与素材分析</span></button>
+
+      <div class="nav-group-label" style="margin-top:12px;">知识与执行</div>
+      <button class="nav-btn" data-view="sop"><span>SOP 中心</span><span class="nav-pill">8</span></button>
+      <button class="nav-btn" data-view="logs"><span>日志与日报</span><span class="nav-pill">LIVE</span></button>
+    </div>
+
+    <div class="side-foot">
+      <div><strong>脱敏交互 Demo</strong></div>
+      <div>团队协作搭建（同事主导技术开发，本人深度参与业务指标口径、利润模型与 SOP 落地）。</div>
+      <div style="margin-top:8px;"><a href="index.html?lang=zh">← 返回 JUNIPER 作品集</a></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">Ops OS / <strong id="crumb-title">运营总览</strong></div>
+      <div class="top-badges">
+        <span class="status-chip"><span class="dot"></span>本地演示工作区 · THB 口径</span>
+        <a class="back-link" href="ops-analytics-en.html">English</a>
+        <a class="back-link" href="index.html?lang=zh">← 返回作品集主页</a>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="role-banner">
+        <strong>项目说明与脱敏声明：</strong>本 Demo 还原东南亚品牌运营阶段<strong>团队协作搭建</strong>的数据分析与 SOP 工作台（由技术同事主导开发，本人深度参与经营指标定义、共资券/利润测算口径校验、商品卡与素材复盘逻辑及 8 份日常 SOP 流程落地）。页面内所有 SKU、金额与日期均为<strong>脱敏模拟数据</strong>，不含任何真实公司或品牌商业机密。
+      </div>
+
+      <!-- VIEW 1: OVERVIEW -->
+      <section class="view active" id="view-overview">
+        <div class="hero-card">
+          <div>
+            <div class="hero-tag">今日运营工作台 · 端到端数据闭环</div>
+            <h1 class="hero-h">让数据更快变成动作。</h1>
+            <p class="hero-p">打通「SKU 归集 → 利润测算 → 商品卡 BI → 视频分析 → 广告素材分析」五大分析环节，并用 8 套标准 SOP 与结构化日报把分析结论直接转成每日执行动作。</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-lime" data-jump="profit">进入利润测算 →</button>
+            <button class="btn-ghost" data-jump="sop">查看 8 套 SOP</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">统一项目链路</div><div class="kpi-val">5 / 5</div><div class="kpi-sub">SKU / 利润 / 商品卡 / 视频 / 素材</div></div>
+          <div class="kpi-card"><div class="kpi-label">标准化 SOP 流程</div><div class="kpi-val">8 套</div><div class="kpi-sub">覆盖巡检、巡价、复盘与履约风控</div></div>
+          <div class="kpi-card"><div class="kpi-label">模拟季度目标</div><div class="kpi-val">฿4.00M</div><div class="kpi-sub">短视频 / 直播 / 商品卡渠道拆解</div></div>
+          <div class="kpi-card"><div class="kpi-label">今日执行清单</div><div class="kpi-val green" id="ov-check-kpi">1 / 3</div><div class="kpi-sub">点击下方清单实时联动进度</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2 class="card-title">统一项目分析链路</h2><p class="card-sub">点击任意模块直接体验对应交互工作台</p></div>
+          </div>
+          <div class="pipeline">
+            <div class="step-card" data-jump="product"><div class="step-num">STEP 01 · 商品基础</div><div class="step-name">SKU 归集</div><div class="step-desc">SKUID 映射与组合单品拆分</div></div>
+            <div class="step-card" data-jump="profit"><div class="step-num">STEP 02 · 经营目标</div><div class="step-name">利润测算</div><div class="step-desc">共资券对比、保本 ROAS 与测算</div></div>
+            <div class="step-card" data-jump="product"><div class="step-num">STEP 03 · 商城承接</div><div class="step-name">商品卡 BI</div><div class="step-desc">Traffic &amp; List 合并转化漏斗</div></div>
+            <div class="step-card" data-jump="video"><div class="step-num">STEP 04 · 内容增长</div><div class="step-name">视频分析</div><div class="step-desc">稳定出单识别与 CTR/CVR 归因</div></div>
+            <div class="step-card" data-jump="video"><div class="step-num">STEP 05 · 投放放大</div><div class="step-name">素材分析</div><div class="step-desc">广告消耗、完播率与放量诊断</div></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><div><h2 class="card-title">本人在工作台搭建中的参与角色</h2><p class="card-sub">业务执行端与技术开发的桥梁</p></div></div>
+            <ul style="margin:0;padding-left:18px;line-height:1.85;color:#2D3B33;">
+              <li><strong>经营口径定义与校验：</strong>梳理泰国 TikTok Shop / Shopee 真实平台扣点（类目佣金、交易手续费、SFP、Voucher Xtra、共资券平台/商家分摊比例）及退货率折算公式。</li>
+              <li><strong>运营复盘维度设计：</strong>提炼商品卡 Traffic + List 合并指标、视频稳定出单判定阈值（剔除低 VV &lt; 500、日均订单 ≥ 1）与广告素材 2s/6s 完播诊断逻辑。</li>
+              <li><strong>SOP 与日报体系落地：</strong>将日常 30–45 分钟巡检、巡价、活动上新与周度复盘沉淀为 8 份团队 SOP 与结构化日报模板，确保工具真正融入每日执行。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2 class="card-title">今日运营清单（可勾选）</h2><p class="card-sub" id="check-pct">完成度 33%</p></div></div>
+            <label class="check-item"><input type="checkbox" class="todo-cb" /> 更新昨日 Traffic / List 数据并排查异常 PID</label>
+            <label class="check-item"><input type="checkbox" class="todo-cb" /> 检查高消耗低转化素材并标记停投/替换</label>
+            <label class="check-item done"><input type="checkbox" class="todo-cb" checked /> 复核大促活动 SKU 共资券利润底线</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PROFIT SIMULATOR -->
+      <section class="view" id="view-profit">
+        <div class="card">
+          <div class="card-head">
+            <div><h2 class="card-title">项目利润测算与共资券口径对比（模拟 THB）</h2><p class="card-sub">切换「使用共资券 / 不使用共资券」或拖动下方经营参数，实时重算净利润、保本 ROAS 与成本结构</p></div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-outline on" id="btn-co-yes">使用共资券</button>
+              <button class="btn-outline" id="btn-co-no">不使用共资券</button>
+            </div>
+          </div>
+
+          <div class="ctrl-grid" style="margin-bottom:16px;">
+            <div class="ctrl-box">
+              <label><span>项目目标 GMV (THB)</span><span id="lbl-gmv">฿1,500,000</span></label>
+              <input type="range" id="sl-gmv" min="500000" max="4000000" step="100000" value="1500000" />
+            </div>
+            <div class="ctrl-box">
+              <label><span>预计退货率</span><span id="lbl-ret">18%</span></label>
+              <input type="range" id="sl-ret" min="5" max="35" step="1" value="18" />
+            </div>
+            <div class="ctrl-box">
+              <label><span>后台广告 ROAS</span><span id="lbl-roas">3.6</span></label>
+              <input type="range" id="sl-roas" min="1.8" max="6.0" step="0.1" value="3.6" />
+            </div>
+            <div class="ctrl-box">
+              <label><span>货品成本率</span><span id="lbl-cogs">22%</span></label>
+              <input type="range" id="sl-cogs" min="12" max="40" step="1" value="22" />
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="profit-kpis"></div>
+        </div>
+
+        <div class="grid-eq">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">共资券口径核心对比</h3></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>对比指标</th><th class="num">使用共资券</th><th class="num">不使用共资券</th><th class="num">差值</th></tr></thead>
+                <tbody id="co-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">结算收入成本结构拆解</h3></div>
+            <div id="cost-bars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PRODUCT CARD BI -->
+      <section class="view" id="view-product">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">周期商品卡 GMV</div><div class="kpi-val">฿486,200</div><div class="kpi-sub">较基期 +18.4%（模拟）</div></div>
+          <div class="kpi-card"><div class="kpi-label">商品卡总曝光</div><div class="kpi-val">612,400</div><div class="kpi-sub">曝光点击率 CTR 5.42%</div></div>
+          <div class="kpi-card"><div class="kpi-label">点击成交转化率</div><div class="kpi-val green">3.86%</div><div class="kpi-sub">SKU 订单 1,282 单</div></div>
+          <div class="kpi-card"><div class="kpi-label">异常待优化 PID</div><div class="kpi-val" style="color:var(--warn);">1 个</div><div class="kpi-sub">高曝光低点击预警</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2 class="card-title">List 商品链接明细（Traffic &amp; List 合并诊断）</h2><p class="card-sub">支持按 PID / 品类筛选，自动给出主图与详情页优化判断</p></div>
+            <input type="text" id="pid-search" placeholder="搜索 PID 或模拟商品简称..." style="padding:7px 11px;border:1px solid var(--border);border-radius:9px;width:220px;" />
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>PID</th><th>模拟商品简称</th><th class="num">曝光次数</th><th class="num">CTR</th><th class="num">点击加车率</th><th class="num">点击成交率</th><th class="num">商品卡 GMV</th><th>系统诊断</th></tr>
+              </thead>
+              <tbody id="pid-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: VIDEO & AD CREATIVE ANALYSIS -->
+      <section class="view" id="view-video">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">有效素材数（VV ≥ 500）</div><div class="kpi-val">42 条</div><div class="kpi-sub">已自动剔除低播干扰</div></div>
+          <div class="kpi-card"><div class="kpi-label">稳定出单素材</div><div class="kpi-val green">11 条</div><div class="kpi-sub">日均订单 ≥ 1 稳定模型</div></div>
+          <div class="kpi-card"><div class="kpi-label">模拟广告总消耗</div><div class="kpi-val">฿128,400</div><div class="kpi-sub">平均下单成本 ฿84.2</div></div>
+          <div class="kpi-card"><div class="kpi-label">广告素材整体 ROI</div><div class="kpi-val green">3.74</div><div class="kpi-sub">6 秒完播率均值 31.8%</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2 class="card-title">视频与广告素材表现明细（脱敏模拟）</h2><p class="card-sub">按内容方向筛选，快速识别可放量素材与高消耗低转化预警</p></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="vid-filters">
+              <button class="btn-outline on" data-dir="全部">全部方向</button>
+              <button class="btn-outline" data-dir="痛点对比">痛点对比</button>
+              <button class="btn-outline" data-dir="场景评测">场景评测</button>
+              <button class="btn-outline" data-dir="成分科普">成分科普</button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>素材编号</th><th>内容方向</th><th>达人类型</th><th class="num">2s 播放率</th><th class="num">6s 播放率</th><th class="num">消耗 (THB)</th><th class="num">订单数</th><th class="num">ROI</th><th>放量建议</th></tr>
+              </thead>
+              <tbody id="vid-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: SOP CENTER -->
+      <section class="view" id="view-sop">
+        <div class="card">
+          <div class="card-head">
+            <div><h2 class="card-title">SOP 知识库（8 套标准运营流程）</h2><p class="card-sub">网站负责分类检索与口径统一，完整图文步骤联动飞书文档维护</p></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="sop-filters">
+              <button class="btn-outline on" data-cat="全部">全部 (8)</button>
+              <button class="btn-outline" data-cat="运营总控">运营总控</button>
+              <button class="btn-outline" data-cat="数据与复盘">数据与复盘</button>
+              <button class="btn-outline" data-cat="商品运营">商品运营</button>
+              <button class="btn-outline" data-cat="履约风控">履约风控</button>
+            </div>
+          </div>
+          <div class="sop-grid" id="sop-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: DAILY LOGS -->
+      <section class="view" id="view-logs">
+        <div class="card">
+          <div class="card-head">
+            <div><h2 class="card-title">结构化运营日报模拟器（实时自动算完成度 / AOV / ROAS）</h2><p class="card-sub">将每日销售、渠道拆分与 GMV MAX 广告指标收口为统一口径，便于团队每日 10 分钟复盘</p></div>
+          </div>
+          <div class="ctrl-grid" style="margin-bottom:16px;">
+            <div class="ctrl-box"><label><span>日销售目标 (THB)</span></label><input type="number" id="d-target" value="50000" step="5000" /></div>
+            <div class="ctrl-box"><label><span>实际销售额 (THB)</span></label><input type="number" id="d-actual" value="58400" step="1000" /></div>
+            <div class="ctrl-box"><label><span>有效订单数</span></label><input type="number" id="d-orders" value="146" step="5" /></div>
+            <div class="ctrl-box"><label><span>GMV MAX 广告消耗 (THB)</span></label><input type="number" id="d-spend" value="14200" step="500" /></div>
+          </div>
+          <div class="kpi-grid" id="log-kpis"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const TITLES = {
+      overview: '运营总览', profit: '项目利润测算', product: '商品卡 BI',
+      video: '视频与素材分析', sop: 'SOP 中心', logs: '日志与日报'
+    };
+    function showView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + id));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+      document.getElementById('crumb-title').textContent = TITLES[id] || id;
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+    document.querySelectorAll('[data-jump]').forEach(el => el.addEventListener('click', () => showView(el.dataset.jump)));
+
+    // Checklist live progress
+    function updateChecklist() {
+      const cbs = [...document.querySelectorAll('.todo-cb')];
+      const done = cbs.filter(c => c.checked).length;
+      cbs.forEach(c => c.closest('.check-item').classList.toggle('done', c.checked));
+      document.getElementById('ov-check-kpi').textContent = `${done} / ${cbs.length}`;
+      document.getElementById('check-pct').textContent = `完成度 ${Math.round(done / cbs.length * 100)}%`;
+    }
+    document.querySelectorAll('.todo-cb').forEach(c => c.addEventListener('change', updateChecklist));
+
+    // Profit simulator
+    let useCoVoucher = true;
+    function calcProfit(gmv, ret, roas, cogs, co) {
+      const effGmv = gmv * (1 - ret);
+      const subsidy = co ? effGmv * 0.065 : 0;
+      const merchantVoucher = co ? effGmv * 0.035 : 0;
+      const rev = effGmv + subsidy - merchantVoucher;
+      const platformFee = rev * 0.165;
+      const adSpend = gmv / roas;
+      const creatorComm = effGmv * 0.08;
+      const cogsCost = effGmv * cogs;
+      const logistics = effGmv * 0.055;
+      const totalCost = platformFee + adSpend + creatorComm + cogsCost + logistics;
+      const net = rev - totalCost;
+      const roi = totalCost > 0 ? rev / totalCost : 0;
+      return { effGmv, subsidy, rev, platformFee, adSpend, creatorComm, cogsCost, logistics, totalCost, net, roi };
+    }
+    function renderProfit() {
+      const gmv = +document.getElementById('sl-gmv').value;
+      const ret = +document.getElementById('sl-ret').value / 100;
+      const roas = +document.getElementById('sl-roas').value;
+      const cogs = +document.getElementById('sl-cogs').value / 100;
+      document.getElementById('lbl-gmv').textContent = '฿' + gmv.toLocaleString();
+      document.getElementById('lbl-ret').textContent = Math.round(ret * 100) + '%';
+      document.getElementById('lbl-roas').textContent = roas.toFixed(1);
+      document.getElementById('lbl-cogs').textContent = Math.round(cogs * 100) + '%';
+
+      const y = calcProfit(gmv, ret, roas, cogs, true);
+      const n = calcProfit(gmv, ret, roas, cogs, false);
+      const cur = useCoVoucher ? y : n;
+      const margin = cur.rev ? (cur.net / cur.rev * 100) : 0;
+      const orders = Math.round(cur.effGmv / 385);
+
+      document.getElementById('profit-kpis').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">结算收入基准</div><div class="kpi-val">฿${Math.round(cur.rev).toLocaleString()}</div><div class="kpi-sub">有效订单约 ${orders.toLocaleString()} 单</div></div>
+        <div class="kpi-card"><div class="kpi-label">品牌方净利润</div><div class="kpi-val ${cur.net>=0?'green':''}" style="${cur.net<0?'color:var(--bad)':''}">฿${Math.round(cur.net).toLocaleString()}</div><div class="kpi-sub">净利率 ${margin.toFixed(1)}%</div></div>
+        <div class="kpi-card"><div class="kpi-label">项目总 ROI</div><div class="kpi-val">${cur.roi.toFixed(2)}</div><div class="kpi-sub">结算收入 / 总成本</div></div>
+        <div class="kpi-card"><div class="kpi-label">当前广告消耗</div><div class="kpi-val">฿${Math.round(cur.adSpend).toLocaleString()}</div><div class="kpi-sub">后台 ROAS ${roas.toFixed(1)}</div></div>
+      `;
+
+      const fmt = v => '฿' + Math.round(v).toLocaleString();
+      const rows = [
+        ['有效实付 GMV', fmt(y.effGmv), fmt(n.effGmv), '฿0'],
+        ['平台共资补贴', fmt(y.subsidy), fmt(n.subsidy), fmt(n.subsidy - y.subsidy)],
+        ['结算收入基准', fmt(y.rev), fmt(n.rev), fmt(n.rev - y.rev)],
+        ['品牌方总成本', fmt(y.totalCost), fmt(n.totalCost), fmt(n.totalCost - y.totalCost)],
+        ['品牌方净利润', fmt(y.net), fmt(n.net), fmt(n.net - y.net)],
+        ['项目总 ROI', y.roi.toFixed(2), n.roi.toFixed(2), (n.roi - y.roi).toFixed(2)]
+      ];
+      document.getElementById('co-tbody').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td></tr>`).join('');
+
+      const bars = [
+        ['广告投流费用', cur.adSpend],
+        ['货品到仓成本', cur.cogsCost],
+        ['平台综合扣点', cur.platformFee],
+        ['达人带货佣金', cur.creatorComm],
+        ['物流与货损', cur.logistics]
+      ];
+      document.getElementById('cost-bars').innerHTML = bars.map(([name, val]) => {
+        const pct = Math.min(100, cur.rev ? (val / cur.rev * 100) : 0);
+        return `<div class="bar-row"><span>${name}</span><div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%"></div></div><span class="num">${pct.toFixed(1)}%</span></div>`;
+      }).join('');
+    }
+    ['sl-gmv','sl-ret','sl-roas','sl-cogs'].forEach(id => document.getElementById(id).addEventListener('input', renderProfit));
+    document.getElementById('btn-co-yes').addEventListener('click', () => { useCoVoucher = true; document.getElementById('btn-co-yes').classList.add('on'); document.getElementById('btn-co-no').classList.remove('on'); renderProfit(); });
+    document.getElementById('btn-co-no').addEventListener('click', () => { useCoVoucher = false; document.getElementById('btn-co-no').classList.add('on'); document.getElementById('btn-co-yes').classList.remove('on'); renderProfit(); });
+    renderProfit();
+
+    // Product Card BI
+    const PIDS = [
+      { pid: 'PID-DEMO-101', name: '日常护理套装 A', imp: 214500, ctr: '6.12%', cart: '14.8%', cvr: '4.45%', gmv: '฿198,400', cls: 'ok', diag: '核心爆品 · 建议加预算' },
+      { pid: 'PID-DEMO-102', name: '便携护理单品 B', imp: 148200, ctr: '5.35%', cart: '12.1%', cvr: '3.92%', gmv: '฿124,900', cls: 'ok', diag: '转化稳健 · 持续承接' },
+      { pid: 'PID-DEMO-103', name: '多件组合装 C', imp: 112600, ctr: '4.98%', cart: '11.4%', cvr: '3.40%', gmv: '฿89,300', cls: 'ok', diag: '客单较高 · 可搭满减券' },
+      { pid: 'PID-DEMO-104', name: '新品测试款 D', imp: 92400, ctr: '2.41%', cart: '7.2%', cvr: '1.85%', gmv: '฿41,200', cls: 'warn', diag: '高曝光低点击 · 优先换主图' },
+      { pid: 'PID-DEMO-105', name: '补充装规格 E', imp: 44700, ctr: '5.10%', cart: '10.6%', cvr: '3.25%', gmv: '฿32,400', cls: 'ok', diag: '复购承接 · 维持现状' }
+    ];
+    function renderPids() {
+      const q = document.getElementById('pid-search').value.trim().toLowerCase();
+      const list = PIDS.filter(x => !q || x.pid.toLowerCase().includes(q) || x.name.toLowerCase().includes(q));
+      document.getElementById('pid-tbody').innerHTML = list.map(x => `<tr><td><code>${x.pid}</code></td><td>${x.name}</td><td class="num">${x.imp.toLocaleString()}</td><td class="num">${x.ctr}</td><td class="num">${x.cart}</td><td class="num">${x.cvr}</td><td class="num">${x.gmv}</td><td><span class="tag ${x.cls}">${x.diag}</span></td></tr>`).join('');
+    }
+    document.getElementById('pid-search').addEventListener('input', renderPids);
+    renderPids();
+
+    // Video & Ad analysis
+    const VIDS = [
+      { id: 'VID-2601', dir: '痛点对比', tier: '本土 KOC', r2: '64.2%', r6: '38.5%', spend: '฿36,500', orders: 412, roi: 4.35, cls: 'ok', tip: '稳定出单 · 优先放量' },
+      { id: 'VID-2602', dir: '场景评测', tier: '腰部达人', r2: '59.8%', r6: '34.1%', spend: '฿28,900', orders: 308, roi: 3.92, cls: 'ok', tip: '复制同脚本角度' },
+      { id: 'VID-2603', dir: '成分科普', tier: '自孵账号', r2: '52.4%', r6: '29.0%', spend: '฿24,100', orders: 229, roi: 3.48, cls: 'ok', tip: '稳定承接 · 控价投放' },
+      { id: 'VID-2604', dir: '痛点对比', tier: '本土 KOC', r2: '41.0%', r6: '18.2%', spend: '฿21,800', orders: 112, roi: 1.94, cls: 'bad', tip: '高消耗低转化 · 建议关停' },
+      { id: 'VID-2605', dir: '场景评测', tier: '新测素材', r2: '61.5%', r6: '36.4%', spend: '฿17,100', orders: 194, roi: 4.12, cls: 'warn', tip: '7 天新素材潜力股 · 观察扩量' }
+    ];
+    let activeDir = '全部';
+    function renderVids() {
+      const list = activeDir === '全部' ? VIDS : VIDS.filter(v => v.dir === activeDir);
+      document.getElementById('vid-tbody').innerHTML = list.map(v => `<tr><td><code>${v.id}</code></td><td>${v.dir}</td><td>${v.tier}</td><td class="num">${v.r2}</td><td class="num">${v.r6}</td><td class="num">${v.spend}</td><td class="num">${v.orders}</td><td class="num">${v.roi.toFixed(2)}</td><td><span class="tag ${v.cls}">${v.tip}</span></td></tr>`).join('');
+    }
+    document.getElementById('vid-filters').addEventListener('click', e => {
+      const b = e.target.closest('[data-dir]'); if (!b) return;
+      activeDir = b.dataset.dir;
+      document.querySelectorAll('#vid-filters button').forEach(x => x.classList.toggle('on', x === b));
+      renderVids();
+    });
+    renderVids();
+
+    // SOP Center
+    const SOPS = [
+      { id: '01', cat: '运营总控', title: '每日运营总控：从巡检到闭环', desc: '每日 30–45 分钟完成店铺健康度、核心 KPI 波动与当日动作派发。' },
+      { id: '02', cat: '数据与复盘', title: '每日数据汇总与经营日报', desc: '统一 THB 销售、渠道拆解与 GMV MAX 口径，杜绝多表数据打架。' },
+      { id: '03', cat: '商品运营', title: '价格巡检与异常定位', desc: '监控标准到手价 vs 实际到手价差值，防止叠券穿底亏本。' },
+      { id: '04', cat: '商品运营', title: '活动、闪购与优惠券维护', desc: '大促/小促/日常三场景券规则配置与共资券利润校验。' },
+      { id: '05', cat: '履约风控', title: '异常订单与延迟发货处理', desc: '前置拦截缺货、地址异常与物流延迟，降低店铺扣分风险。' },
+      { id: '06', cat: '数据与复盘', title: '竞品研究与商品优化闭环', desc: '追踪竞品主图、价格与活动机制，形成可验证的 SKU 迭代记录。' },
+      { id: '07', cat: '数据与复盘', title: '周度经营复盘与行动追踪', desc: '围绕低指标诊断（Before/After）推动下周重点动作闭环。' },
+      { id: '08', cat: '运营总控', title: '岗位清单、周任务与专项进度', desc: '跨国团队专项任务排期、负责人与完成百分比透明追踪。' }
+    ];
+    let activeCat = '全部';
+    function renderSops() {
+      const list = activeCat === '全部' ? SOPS : SOPS.filter(s => s.cat === activeCat);
+      document.getElementById('sop-grid').innerHTML = list.map(s => `<div class="sop-card"><div class="sop-cat">${s.id} · ${s.cat}</div><div class="sop-name">${s.title}</div><p class="sop-desc">${s.desc}</p></div>`).join('');
+    }
+    document.getElementById('sop-filters').addEventListener('click', e => {
+      const b = e.target.closest('[data-cat]'); if (!b) return;
+      activeCat = b.dataset.cat;
+      document.querySelectorAll('#sop-filters button').forEach(x => x.classList.toggle('on', x === b));
+      renderSops();
+    });
+    renderSops();
+
+    // Daily Log Auto-Calculator
+    function renderLogs() {
+      const t = Math.max(1, +document.getElementById('d-target').value || 1);
+      const a = Math.max(0, +document.getElementById('d-actual').value || 0);
+      const o = Math.max(1, +document.getElementById('d-orders').value || 1);
+      const s = Math.max(1, +document.getElementById('d-spend').value || 1);
+      const pct = (a / t * 100).toFixed(1);
+      const aov = Math.round(a / o);
+      const roas = (a * 0.82 / s).toFixed(2);
+      document.getElementById('log-kpis').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">目标达成率</div><div class="kpi-val ${+pct>=100?'green':''}">${pct}%</div><div class="kpi-sub">实际 ฿${a.toLocaleString()} / 目标 ฿${t.toLocaleString()}</div></div>
+        <div class="kpi-card"><div class="kpi-label">自动计算客单价 (AOV)</div><div class="kpi-val">฿${aov.toLocaleString()}</div><div class="kpi-sub">基于 ${o} 笔有效订单</div></div>
+        <div class="kpi-card"><div class="kpi-label">自动计算广告 ROAS</div><div class="kpi-val green">${roas}</div><div class="kpi-sub">广告消耗 ฿${s.toLocaleString()}</div></div>
+        <div class="kpi-card"><div class="kpi-label">日报状态判断</div><div class="kpi-val" style="font-size:18px;color:${+pct>=100?'var(--ok)':'var(--warn)'}">${+pct>=100?'进展正常 · 达标':'需关注 · 复盘卡点'}</div><div class="kpi-sub">可直接同步团队晨会</div></div>
+      `;
+    }
+    ['d-target','d-actual','d-orders','d-spend'].forEach(id => document.getElementById(id).addEventListener('input', renderLogs));
+    renderLogs();
+  </script>
+</body>
+</html>

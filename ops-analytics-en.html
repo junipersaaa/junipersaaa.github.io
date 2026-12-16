@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ops OS · SEA Brand Operations Analytics Workspace (Co-Built Interactive Demo)</title>
+  <style>
+    :root {
+      --side-bg: #0D2419;
+      --side-hover: rgba(255,255,255,0.07);
+      --side-active: #1A3A2A;
+      --lime: #B8E946;
+      --emerald: #143C29;
+      --canvas: #F5F7F4;
+      --card: #FFFFFF;
+      --border: #E5E9E4;
+      --ink: #16221B;
+      --mut: #627068;
+      --ok: #15803D;
+      --warn: #B45309;
+      --bad: #B91C1C;
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 14px/1.55 "SF Pro Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      display: grid;
+      grid-template-columns: 236px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: var(--side-bg); color: rgba(255,255,255,0.84); padding: 18px 14px;
+      display: flex; flex-direction: column; gap: 18px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--lime); color: #0D2419;
+      font-weight: 800; font-size: 13px; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 15px; color: #FFF; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: rgba(255,255,255,0.52); }
+    .nav-group-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: rgba(255,255,255,0.42); padding: 0 10px; margin-bottom: 6px; text-transform: uppercase; }
+    .nav-btn {
+      width: 100%; border: 0; background: transparent; color: rgba(255,255,255,0.78);
+      padding: 9px 10px; border-radius: 10px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font: 600 13px/1.2 inherit; text-align: left; transition: background 0.15s;
+    }
+    .nav-btn:hover { background: var(--side-hover); color: #FFF; }
+    .nav-btn.active { background: var(--side-active); color: var(--lime); }
+    .nav-pill { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(184,233,70,0.16); color: var(--lime); }
+    .side-foot { margin-top: auto; padding: 12px 10px; border-top: 1px solid rgba(255,255,255,0.09); font-size: 11.5px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+    .side-foot a { color: var(--lime); text-decoration: none; font-weight: 700; }
+
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .crumb { font-size: 13px; color: var(--mut); }
+    .crumb strong { color: var(--ink); }
+    .top-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; background: #EDF7EC; color: var(--emerald); border: 1px solid #CFE7CD;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 999px; background: #22C55E; }
+    .back-link { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 700; background: var(--canvas); }
+    .back-link:hover { border-color: var(--emerald); }
+
+    .content { padding: 22px 24px 40px; max-width: 1180px; width: 100%; margin: 0 auto; }
+    .view { display: none; flex-direction: column; gap: 18px; }
+    .view.active { display: flex; }
+
+    .role-banner { background: #EEF6EE; border: 1px solid #CEE3CE; border-radius: 12px; padding: 10px 14px; font-size: 12.5px; color: #1F4430; }
+    .hero-card {
+      background: linear-gradient(125deg, #103222 0%, #194A33 70%, #245E41 100%);
+      color: #FFF; border-radius: 18px; padding: 24px 26px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .hero-tag { font-size: 11.5px; font-weight: 700; color: var(--lime); letter-spacing: 0.06em; text-transform: uppercase; }
+    .hero-h { font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; margin: 4px 0 6px; }
+    .hero-p { font-size: 13.5px; color: rgba(255,255,255,0.78); margin: 0; max-width: 560px; }
+    .btn-lime { padding: 10px 16px; border-radius: 10px; border: 0; background: var(--lime); color: #0D2419; font: 700 13px/1 inherit; cursor: pointer; }
+    .btn-ghost { padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.08); color: #FFF; font: 700 13px/1 inherit; cursor: pointer; }
+    .btn-outline { padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--ink); font: 600 12.5px/1 inherit; cursor: pointer; }
+    .btn-outline.on { background: var(--emerald); color: #FFF; border-color: var(--emerald); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .kpi-label { font-size: 12px; color: var(--mut); font-weight: 600; }
+    .kpi-val { font-size: 23px; font-weight: 800; color: var(--ink); margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+    .kpi-val.green { color: var(--ok); }
+    .kpi-sub { font-size: 11.5px; color: var(--mut); }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .card-title { font-size: 15.5px; font-weight: 800; margin: 0; }
+    .card-sub { font-size: 12px; color: var(--mut); margin: 2px 0 0; }
+
+    .pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .step-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #FAFBF9; cursor: pointer; transition: border-color 0.15s, transform 0.15s; }
+    .step-card:hover { border-color: var(--emerald); transform: translateY(-2px); }
+    .step-num { font-size: 10.5px; font-weight: 800; color: var(--emerald); }
+    .step-name { font-size: 13.5px; font-weight: 800; margin: 3px 0 2px; }
+    .step-desc { font-size: 11.5px; color: var(--mut); }
+
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 16px; }
+    .grid-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .check-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 8px; cursor: pointer; background: #FAFBF9; font-size: 12.5px; font-weight: 600; }
+    .check-item input { width: 16px; height: 16px; accent-color: var(--emerald); }
+    .check-item.done { text-decoration: line-through; color: var(--mut); }
+
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: #F7F9F6; color: var(--mut); font-weight: 700; font-size: 12px; }
+    tr:last-child td { border-bottom: 0; }
+    .num { text-align: right; font-weight: 600; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .tag.ok { background: #DCFCE7; color: #166534; }
+    .tag.warn { background: #FEF3C7; color: #92400E; }
+    .tag.bad { background: #FEE2E2; color: #991B1B; }
+
+    .ctrl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .ctrl-box { background: #F8FAF7; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .ctrl-box label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .ctrl-box input[type=range] { width: 100%; accent-color: var(--emerald); }
+    .ctrl-box input[type=number], .ctrl-box input[type=text] { width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: 8px; font: 13px inherit; background: #FFF; }
+
+    .bar-row { display: grid; grid-template-columns: 126px 1fr 64px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12.5px; }
+    .bar-track { height: 10px; background: #EAEFE9; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--emerald); border-radius: 999px; transition: width 0.25s; }
+
+    .sop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .sop-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #FAFBF9; }
+    .sop-cat { font-size: 11px; font-weight: 800; color: var(--emerald); }
+    .sop-name { font-size: 13.5px; font-weight: 800; margin: 4px 0; }
+    .sop-desc { font-size: 12px; color: var(--mut); margin: 0; }
+
+    @media (max-width: 900px) {
+      body { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; padding: 12px; gap: 10px; }
+      .nav-list { display: flex; flex-wrap: wrap; gap: 6px; }
+      .nav-btn { width: auto; padding: 7px 10px; font-size: 12px; }
+      .nav-group-label, .side-foot { display: none; }
+      .pipeline { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-eq { grid-template-columns: 1fr; }
+      .content { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">OS</div>
+      <div>
+        <div class="brand-title">Ops OS</div>
+        <div class="brand-sub">SEA Brand Ops Analytics</div>
+      </div>
+    </div>
+
+    <div class="nav-list">
+      <div class="nav-group-label">Workspace</div>
+      <button class="nav-btn active" data-view="overview"><span>Overview</span></button>
+
+      <div class="nav-group-label" style="margin-top:12px;">5-Step Pipeline</div>
+      <button class="nav-btn" data-view="profit"><span>Profit Simulator</span><span class="nav-pill">CORE</span></button>
+      <button class="nav-btn" data-view="product"><span>Product Card BI</span></button>
+      <button class="nav-btn" data-view="video"><span>Video &amp; Ad BI</span></button>
+
+      <div class="nav-group-label" style="margin-top:12px;">Knowledge &amp; Logs</div>
+      <button class="nav-btn" data-view="sop"><span>SOP Center</span><span class="nav-pill">8</span></button>
+      <button class="nav-btn" data-view="logs"><span>Daily Logbook</span><span class="nav-pill">LIVE</span></button>
+    </div>
+
+    <div class="side-foot">
+      <div><strong>Anonymized Interactive Demo</strong></div>
+      <div>Co-built team workspace (engineering led by a colleague; I co-designed business metrics, profit logic &amp; SOP workflows).</div>
+      <div style="margin-top:8px;"><a href="index.html">← Back to JUNIPER Portfolio</a></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">Ops OS / <strong id="crumb-title">Overview</strong></div>
+      <div class="top-badges">
+        <span class="status-chip"><span class="dot"></span>Demo Sandbox · THB Model</span>
+        <a class="back-link" href="ops-analytics-cn.html">中文版</a>
+        <a class="back-link" href="index.html">← Portfolio Home</a>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="role-banner">
+        <strong>Attribution &amp; Privacy Note:</strong> Anonymized recreation of an internal SEA brand-operations analytics workspace <strong>co-built with my team</strong> (technical build led by a colleague; I contributed operational metric definitions, Thailand platform fee &amp; co-funded voucher profit logic, conversion diagnostics, and 8 daily execution SOPs). All SKUs, figures, and logs below are simulated demo data.
+      </div>
+
+      <!-- VIEW 1: OVERVIEW -->
+      <section class="view active" id="view-overview">
+        <div class="hero-card">
+          <div>
+            <div class="hero-tag">Daily Operations Hub · End-to-End Pipeline</div>
+            <h1 class="hero-h">Turn daily data into clear action faster.</h1>
+            <p class="hero-p">Unifies a 5-stage SEA marketplace workflow (SKU Mapping → Profit Simulation → Product Card BI → Video Analytics → Ad Creative BI) alongside 8 operational SOPs and structured daily reporting.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-lime" data-jump="profit">Open Profit Simulator →</button>
+            <button class="btn-ghost" data-jump="sop">Browse 8 SOPs</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Unified Modules</div><div class="kpi-val">5 / 5</div><div class="kpi-sub">SKU · Profit · Card BI · Video · Ads</div></div>
+          <div class="kpi-card"><div class="kpi-label">Standardized SOPs</div><div class="kpi-val">8 Docs</div><div class="kpi-sub">Daily patrol, pricing, reviews &amp; risk</div></div>
+          <div class="kpi-card"><div class="kpi-label">Simulated Q3 Target</div><div class="kpi-val">฿4.00M</div><div class="kpi-sub">Video / Live / Product Card mix</div></div>
+          <div class="kpi-card"><div class="kpi-label">Today’s Checklist</div><div class="kpi-val green" id="ov-check-kpi">1 / 3</div><div class="kpi-sub">Click checklist items below to update</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h2 class="card-title">Unified 5-Stage Analytics Pipeline</h2><p class="card-sub">Click any module to explore the interactive sandbox</p></div></div>
+          <div class="pipeline">
+            <div class="step-card" data-jump="product"><div class="step-num">STEP 01 · BASE</div><div class="step-name">SKU Mapping</div><div class="step-desc">SKUID normalization &amp; bundle splits</div></div>
+            <div class="step-card" data-jump="profit"><div class="step-num">STEP 02 · TARGET</div><div class="step-name">Profit Model</div><div class="step-desc">Co-funded voucher &amp; breakeven ROAS</div></div>
+            <div class="step-card" data-jump="product"><div class="step-num">STEP 03 · MALL</div><div class="step-name">Product Card BI</div><div class="step-desc">Merged Traffic &amp; List funnel table</div></div>
+            <div class="step-card" data-jump="video"><div class="step-num">STEP 04 · CONTENT</div><div class="step-name">Video Analytics</div><div class="step-desc">Steady-order detection &amp; CTR/CVR</div></div>
+            <div class="step-card" data-jump="video"><div class="step-num">STEP 05 · PAID</div><div class="step-name">Ad Creative BI</div><div class="step-desc">Spend, 2s/6s hold rate &amp; ROI alerts</div></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><div><h2 class="card-title">My Role in Co-Building This Workspace</h2><p class="card-sub">Bridging daily operations execution with technical tooling</p></div></div>
+            <ul style="margin:0;padding-left:18px;line-height:1.85;color:#2D3B33;">
+              <li><strong>Business Logic &amp; Fee Modeling:</strong> Mapped real Thailand TikTok Shop &amp; Shopee fee structures (category commission, transaction fees, SFP, Voucher Xtra, co-funded voucher splits) and return-adjusted P&amp;L rules.</li>
+              <li><strong>Diagnostics &amp; Thresholds:</strong> Co-defined Traffic + List funnel metrics, video stability filters (exclude VV &lt; 500, daily orders ≥ 1), and ad creative 2s/6s retention alerts.</li>
+              <li><strong>SOP &amp; Daily Log Adoption:</strong> Structured the 30–45 min daily patrol, price-check logs, campaign launch checks, and weekly review cadence into 8 actionable team SOPs.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2 class="card-title">Today’s Ops Checklist</h2><p class="card-sub" id="check-pct">33% completed</p></div></div>
+            <label class="check-item"><input type="checkbox" class="todo-cb" /> Refresh yesterday’s Traffic / List files &amp; flag anomalies</label>
+            <label class="check-item"><input type="checkbox" class="todo-cb" /> Audit high-spend / low-ROI ad creatives</label>
+            <label class="check-item done"><input type="checkbox" class="todo-cb" checked /> Verify campaign SKU margin floor with co-vouchers</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PROFIT SIMULATOR -->
+      <section class="view" id="view-profit">
+        <div class="card">
+          <div class="card-head">
+            <div><h2 class="card-title">Project Profit Model &amp; Co-Funded Voucher Comparison (Simulated THB)</h2><p class="card-sub">Toggle voucher scenarios or adjust sliders to recalculate net profit, project ROI, and cost structure live</p></div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-outline on" id="btn-co-yes">With Co-Voucher</button>
+              <button class="btn-outline" id="btn-co-no">Without Co-Voucher</button>
+            </div>
+          </div>
+
+          <div class="ctrl-grid" style="margin-bottom:16px;">
+            <div class="ctrl-box"><label><span>Target GMV (THB)</span><span id="lbl-gmv">฿1,500,000</span></label><input type="range" id="sl-gmv" min="500000" max="4000000" step="100000" value="1500000" /></div>
+            <div class="ctrl-box"><label><span>Return Rate</span><span id="lbl-ret">18%</span></label><input type="range" id="sl-ret" min="5" max="35" step="1" value="18" /></div>
+            <div class="ctrl-box"><label><span>Ad ROAS</span><span id="lbl-roas">3.6</span></label><input type="range" id="sl-roas" min="1.8" max="6.0" step="0.1" value="3.6" /></div>
+            <div class="ctrl-box"><label><span>COGS Ratio</span><span id="lbl-cogs">22%</span></label><input type="range" id="sl-cogs" min="12" max="40" step="1" value="22" /></div>
+          </div>
+          <div class="kpi-grid" id="profit-kpis"></div>
+        </div>
+
+        <div class="grid-eq">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Co-Funded Voucher Comparison</h3></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Metric</th><th class="num">With Co-Voucher</th><th class="num">Without</th><th class="num">Delta</th></tr></thead>
+                <tbody id="co-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Cost Structure (% of Settlement Revenue)</h3></div>
+            <div id="cost-bars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PRODUCT CARD BI -->
+      <section class="view" id="view-product">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Product Card GMV</div><div class="kpi-val">฿486,200</div><div class="kpi-sub">+18.4% vs base period (sim)</div></div>
+          <div class="kpi-card"><div class="kpi-label">Impressions</div><div class="kpi-val">612,400</div><div class="kpi-sub">CTR 5.42%</div></div>
+          <div class="kpi-card"><div class="kpi-label">Click-to-Order CVR</div><div class="kpi-val green">3.86%</div><div class="kpi-sub">1,282 SKU orders</div></div>
+          <div class="kpi-card"><div class="kpi-label">Flagged PIDs</div><div class="kpi-val" style="color:var(--warn);">1</div><div class="kpi-sub">High impression / low CTR</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2 class="card-title">Merged Traffic &amp; List PID Diagnostics</h2><p class="card-sub">Search by PID or demo SKU name to inspect funnel bottlenecks</p></div>
+            <input type="text" id="pid-search" placeholder="Search PID or demo SKU..." style="padding:7px 11px;border:1px solid var(--border);border-radius:9px;width:220px;" />
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>PID</th><th>Demo SKU Name</th><th class="num">Impressions</th><th class="num">CTR</th><th class="num">Add-to-Cart</th><th class="num">CVR</th><th class="num">Card GMV</th><th>Diagnosis</th></tr></thead>
+              <tbody id="pid-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: VIDEO & AD BI -->
+      <section class="view" id="view-video">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Valid Creatives (VV ≥ 500)</div><div class="kpi-val">42</div><div class="kpi-sub">Low-view noise filtered out</div></div>
+          <div class="kpi-card"><div class="kpi-label">Steady Converters</div><div class="kpi-val green">11</div><div class="kpi-sub">Avg daily orders ≥ 1</div></div>
+          <div class="kpi-card"><div class="kpi-label">Simulated Ad Spend</div><div class="kpi-val">฿128,400</div><div class="kpi-sub">Avg CPA ฿84.2</div></div>
+          <div class="kpi-card"><div class="kpi-label">Overall Ad ROI</div><div class="kpi-val green">3.74</div><div class="kpi-sub">Avg 6s hold rate 31.8%</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2 class="card-title">Video &amp; Ad Creative Performance (Simulated)</h2><p class="card-sub">Filter by creative angle to spot scalable winners and stop wasted spend</p></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="vid-filters">
+              <button class="btn-outline on" data-dir="All">All Angles</button>
+              <button class="btn-outline" data-dir="Pain-Point">Pain-Point</button>
+              <button class="btn-outline" data-dir="Demo Review">Demo Review</button>
+              <button class="btn-outline" data-dir="Education">Education</button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Creative ID</th><th>Angle</th><th>Source</th><th class="num">2s View</th><th class="num">6s View</th><th class="num">Spend</th><th class="num">Orders</th><th class="num">ROI</th><th>Action</th></tr></thead>
+              <tbody id="vid-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: SOP CENTER -->
+      <section class="view" id="view-sop">
+        <div class="card">
+          <div class="card-head">
+            <div><h2 class="card-title">SOP Knowledge Hub (8 Standard Workflows)</h2><p class="card-sub">Indexed by operations domain; full visual steps maintained in Feishu/Lark</p></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="sop-filters">
+              <button class="btn-outline on" data-cat="All">All (8)</button>
+              <button class="btn-outline" data-cat="Ops Control">Ops Control</button>
+              <button class="btn-outline" data-cat="Data & Reviews">Data &amp; Reviews</button>
+              <button class="btn-outline" data-cat="Merchandising">Merchandising</button>
+              <button class="btn-outline" data-cat="Fulfillment Risk">Fulfillment Risk</button>
+            </div>
+          </div>
+          <div class="sop-grid" id="sop-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: DAILY LOGS -->
+      <section class="view" id="view-logs">
+        <div class="card">
+          <div class="card-head">
+            <div><h2 class="card-title">Structured Daily Report Simulator (Auto-Calc Completion / AOV / ROAS)</h2><p class="card-sub">Standardizes daily sales, channel splits, and GMV MAX spend for 10-minute morning standups</p></div>
+          </div>
+          <div class="ctrl-grid" style="margin-bottom:16px;">
+            <div class="ctrl-box"><label><span>Daily Target (THB)</span></label><input type="number" id="d-target" value="50000" step="5000" /></div>
+            <div class="ctrl-box"><label><span>Actual Sales (THB)</span></label><input type="number" id="d-actual" value="58400" step="1000" /></div>
+            <div class="ctrl-box"><label><span>Valid Orders</span></label><input type="number" id="d-orders" value="146" step="5" /></div>
+            <div class="ctrl-box"><label><span>GMV MAX Spend (THB)</span></label><input type="number" id="d-spend" value="14200" step="500" /></div>
+          </div>
+          <div class="kpi-grid" id="log-kpis"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const TITLES = { overview: 'Overview', profit: 'Profit Simulator', product: 'Product Card BI', video: 'Video & Ad BI', sop: 'SOP Center', logs: 'Daily Logbook' };
+    function showView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + id));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+      document.getElementById('crumb-title').textContent = TITLES[id] || id;
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+    document.querySelectorAll('[data-jump]').forEach(el => el.addEventListener('click', () => showView(el.dataset.jump)));
+
+    function updateChecklist() {
+      const cbs = [...document.querySelectorAll('.todo-cb')];
+      const done = cbs.filter(c => c.checked).length;
+      cbs.forEach(c => c.closest('.check-item').classList.toggle('done', c.checked));
+      document.getElementById('ov-check-kpi').textContent = `${done} / ${cbs.length}`;
+      document.getElementById('check-pct').textContent = `${Math.round(done / cbs.length * 100)}% completed`;
+    }
+    document.querySelectorAll('.todo-cb').forEach(c => c.addEventListener('change', updateChecklist));
+
+    let useCoVoucher = true;
+    function calcProfit(gmv, ret, roas, cogs, co) {
+      const effGmv = gmv * (1 - ret);
+      const subsidy = co ? effGmv * 0.065 : 0;
+      const merchantVoucher = co ? effGmv * 0.035 : 0;
+      const rev = effGmv + subsidy - merchantVoucher;
+      const platformFee = rev * 0.165;
+      const adSpend = gmv / roas;
+      const creatorComm = effGmv * 0.08;
+      const cogsCost = effGmv * cogs;
+      const logistics = effGmv * 0.055;
+      const totalCost = platformFee + adSpend + creatorComm + cogsCost + logistics;
+      const net = rev - totalCost;
+      const roi = totalCost > 0 ? rev / totalCost : 0;
+      return { effGmv, subsidy, rev, platformFee, adSpend, creatorComm, cogsCost, logistics, totalCost, net, roi };
+    }
+    function renderProfit() {
+      const gmv = +document.getElementById('sl-gmv').value;
+      const ret = +document.getElementById('sl-ret').value / 100;
+      const roas = +document.getElementById('sl-roas').value;
+      const cogs = +document.getElementById('sl-cogs').value / 100;
+      document.getElementById('lbl-gmv').textContent = '฿' + gmv.toLocaleString();
+      document.getElementById('lbl-ret').textContent = Math.round(ret * 100) + '%';
+      document.getElementById('lbl-roas').textContent = roas.toFixed(1);
+      document.getElementById('lbl-cogs').textContent = Math.round(cogs * 100) + '%';
+
+      const y = calcProfit(gmv, ret, roas, cogs, true);
+      const n = calcProfit(gmv, ret, roas, cogs, false);
+      const cur = useCoVoucher ? y : n;
+      const margin = cur.rev ? (cur.net / cur.rev * 100) : 0;
+      const orders = Math.round(cur.effGmv / 385);
+
+      document.getElementById('profit-kpis').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Settlement Revenue</div><div class="kpi-val">฿${Math.round(cur.rev).toLocaleString()}</div><div class="kpi-sub">~${orders.toLocaleString()} valid orders</div></div>
+        <div class="kpi-card"><div class="kpi-label">Brand Net Profit</div><div class="kpi-val ${cur.net>=0?'green':''}" style="${cur.net<0?'color:var(--bad)':''}">฿${Math.round(cur.net).toLocaleString()}</div><div class="kpi-sub">Net margin ${margin.toFixed(1)}%</div></div>
+        <div class="kpi-card"><div class="kpi-label">Project Total ROI</div><div class="kpi-val">${cur.roi.toFixed(2)}</div><div class="kpi-sub">Revenue / Total Cost</div></div>
+        <div class="kpi-card"><div class="kpi-label">Ad Spend</div><div class="kpi-val">฿${Math.round(cur.adSpend).toLocaleString()}</div><div class="kpi-sub">Ad ROAS ${roas.toFixed(1)}</div></div>
+      `;
+
+      const fmt = v => '฿' + Math.round(v).toLocaleString();
+      const rows = [
+        ['Effective Paid GMV', fmt(y.effGmv), fmt(n.effGmv), '฿0'],
+        ['Platform Subsidy', fmt(y.subsidy), fmt(n.subsidy), fmt(n.subsidy - y.subsidy)],
+        ['Settlement Revenue', fmt(y.rev), fmt(n.rev), fmt(n.rev - y.rev)],
+        ['Total Cost', fmt(y.totalCost), fmt(n.totalCost), fmt(n.totalCost - y.totalCost)],
+        ['Brand Net Profit', fmt(y.net), fmt(n.net), fmt(n.net - y.net)],
+        ['Project Total ROI', y.roi.toFixed(2), n.roi.toFixed(2), (n.roi - y.roi).toFixed(2)]
+      ];
+      document.getElementById('co-tbody').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td></tr>`).join('');
+
+      const bars = [['Ad Spend', cur.adSpend], ['Landed COGS', cur.cogsCost], ['Platform Fees', cur.platformFee], ['Creator Comm.', cur.creatorComm], ['Logistics & Loss', cur.logistics]];
+      document.getElementById('cost-bars').innerHTML = bars.map(([name, val]) => {
+        const pct = Math.min(100, cur.rev ? (val / cur.rev * 100) : 0);
+        return `<div class="bar-row"><span>${name}</span><div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%"></div></div><span class="num">${pct.toFixed(1)}%</span></div>`;
+      }).join('');
+    }
+    ['sl-gmv','sl-ret','sl-roas','sl-cogs'].forEach(id => document.getElementById(id).addEventListener('input', renderProfit));
+    document.getElementById('btn-co-yes').addEventListener('click', () => { useCoVoucher = true; document.getElementById('btn-co-yes').classList.add('on'); document.getElementById('btn-co-no').classList.remove('on'); renderProfit(); });
+    document.getElementById('btn-co-no').addEventListener('click', () => { useCoVoucher = false; document.getElementById('btn-co-no').classList.add('on'); document.getElementById('btn-co-yes').classList.remove('on'); renderProfit(); });
+    renderProfit();
+
+    const PIDS = [
+      { pid: 'PID-DEMO-101', name: 'Daily Care Kit A', imp: 214500, ctr: '6.12%', cart: '14.8%', cvr: '4.45%', gmv: '฿198,400', cls: 'ok', diag: 'Hero SKU · Scale budget' },
+      { pid: 'PID-DEMO-102', name: 'Travel Essential B', imp: 148200, ctr: '5.35%', cart: '12.1%', cvr: '3.92%', gmv: '฿124,900', cls: 'ok', diag: 'Steady conversion' },
+      { pid: 'PID-DEMO-103', name: 'Value Bundle C', imp: 112600, ctr: '4.98%', cart: '11.4%', cvr: '3.40%', gmv: '฿89,300', cls: 'ok', diag: 'High AOV · Pair w/ voucher' },
+      { pid: 'PID-DEMO-104', name: 'New Launch Test D', imp: 92400, ctr: '2.41%', cart: '7.2%', cvr: '1.85%', gmv: '฿41,200', cls: 'warn', diag: 'Low CTR · Refresh cover' },
+      { pid: 'PID-DEMO-105', name: 'Refill Pack E', imp: 44700, ctr: '5.10%', cart: '10.6%', cvr: '3.25%', gmv: '฿32,400', cls: 'ok', diag: 'Repeat-order SKU · Hold' }
+    ];
+    function renderPids() {
+      const q = document.getElementById('pid-search').value.trim().toLowerCase();
+      const list = PIDS.filter(x => !q || x.pid.toLowerCase().includes(q) || x.name.toLowerCase().includes(q));
+      document.getElementById('pid-tbody').innerHTML = list.map(x => `<tr><td><code>${x.pid}</code></td><td>${x.name}</td><td class="num">${x.imp.toLocaleString()}</td><td class="num">${x.ctr}</td><td class="num">${x.cart}</td><td class="num">${x.cvr}</td><td class="num">${x.gmv}</td><td><span class="tag ${x.cls}">${x.diag}</span></td></tr>`).join('');
+    }
+    document.getElementById('pid-search').addEventListener('input', renderPids);
+    renderPids();
+
+    const VIDS = [
+      { id: 'VID-2601', dir: 'Pain-Point', tier: 'Local KOC', r2: '64.2%', r6: '38.5%', spend: '฿36,500', orders: 412, roi: 4.35, cls: 'ok', tip: 'Steady · Scale spend' },
+      { id: 'VID-2602', dir: 'Demo Review', tier: 'Mid-Tier', r2: '59.8%', r6: '34.1%', spend: '฿28,900', orders: 308, roi: 3.92, cls: 'ok', tip: 'Clone hook angle' },
+      { id: 'VID-2603', dir: 'Education', tier: 'In-House', r2: '52.4%', r6: '29.0%', spend: '฿24,100', orders: 229, roi: 3.48, cls: 'ok', tip: 'Maintain bid cap' },
+      { id: 'VID-2604', dir: 'Pain-Point', tier: 'Local KOC', r2: '41.0%', r6: '18.2%', spend: '฿21,800', orders: 112, roi: 1.94, cls: 'bad', tip: 'High spend low ROI · Pause' },
+      { id: 'VID-2605', dir: 'Demo Review', tier: 'New Test', r2: '61.5%', r6: '36.4%', spend: '฿17,100', orders: 194, roi: 4.12, cls: 'warn', tip: '7-day winner · Watch & scale' }
+    ];
+    let activeDir = 'All';
+    function renderVids() {
+      const list = activeDir === 'All' ? VIDS : VIDS.filter(v => v.dir === activeDir);
+      document.getElementById('vid-tbody').innerHTML = list.map(v => `<tr><td><code>${v.id}</code></td><td>${v.dir}</td><td>${v.tier}</td><td class="num">${v.r2}</td><td class="num">${v.r6}</td><td class="num">${v.spend}</td><td class="num">${v.orders}</td><td class="num">${v.roi.toFixed(2)}</td><td><span class="tag ${v.cls}">${v.tip}</span></td></tr>`).join('');
+    }
+    document.getElementById('vid-filters').addEventListener('click', e => {
+      const b = e.target.closest('[data-dir]'); if (!b) return;
+      activeDir = b.dataset.dir;
+      document.querySelectorAll('#vid-filters button').forEach(x => x.classList.toggle('on', x === b));
+      renderVids();
+    });
+    renderVids();
+
+    const SOPS = [
+      { id: '01', cat: 'Ops Control', title: 'Daily Operations Control: Patrol to Closure', desc: '30–45 min daily check across store health, KPI shifts, and owner handoffs.' },
+      { id: '02', cat: 'Data & Reviews', title: 'Daily Reporting & Metric Alignment', desc: 'Unified THB sales, channel splits, and GMV MAX definitions across sheets.' },
+      { id: '03', cat: 'Merchandising', title: 'Price Patrol & Anomaly Detection', desc: 'Tracks standard vs actual checkout price to prevent voucher-stacking losses.' },
+      { id: '04', cat: 'Merchandising', title: 'Campaign, Flash Sale & Voucher Setup', desc: 'Daily / mini-promo / mega-sale voucher guardrails and margin checks.' },
+      { id: '05', cat: 'Fulfillment Risk', title: 'Order Exceptions & Late Dispatch SOP', desc: 'Early flagging of stockouts and shipping delays to protect store score.' },
+      { id: '06', cat: 'Data & Reviews', title: 'Competitor Tracking & Listing Optimization', desc: 'Structured Before/After logs for covers, titles, pricing, and promos.' },
+      { id: '07', cat: 'Data & Reviews', title: 'Weekly Performance Review & Action Loop', desc: 'Converts low-metric diagnostics into next week’s tracked action items.' },
+      { id: '08', cat: 'Ops Control', title: 'Role Checklists & Special Project Tracker', desc: 'Cross-border milestone tracking with owners and % completion status.' }
+    ];
+    let activeCat = 'All';
+    function renderSops() {
+      const list = activeCat === 'All' ? SOPS : SOPS.filter(s => s.cat === activeCat);
+      document.getElementById('sop-grid').innerHTML = list.map(s => `<div class="sop-card"><div class="sop-cat">${s.id} · ${s.cat}</div><div class="sop-name">${s.title}</div><p class="sop-desc">${s.desc}</p></div>`).join('');
+    }
+    document.getElementById('sop-filters').addEventListener('click', e => {
+      const b = e.target.closest('[data-cat]'); if (!b) return;
+      activeCat = b.dataset.cat;
+      document.querySelectorAll('#sop-filters button').forEach(x => x.classList.toggle('on', x === b));
+      renderSops();
+    });
+    renderSops();
+
+    function renderLogs() {
+      const t = Math.max(1, +document.getElementById('d-target').value || 1);
+      const a = Math.max(0, +document.getElementById('d-actual').value || 0);
+      const o = Math.max(1, +document.getElementById('d-orders').value || 1);
+      const s = Math.max(1, +document.getElementById('d-spend').value || 1);
+      const pct = (a / t * 100).toFixed(1);
+      const aov = Math.round(a / o);
+      const roas = (a * 0.82 / s).toFixed(2);
+      document.getElementById('log-kpis').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Target Completion</div><div class="kpi-val ${+pct>=100?'green':''}">${pct}%</div><div class="kpi-sub">฿${a.toLocaleString()} / ฿${t.toLocaleString()}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Auto-Calc AOV</div><div class="kpi-val">฿${aov.toLocaleString()}</div><div class="kpi-sub">Across ${o} valid orders</div></div>
+        <div class="kpi-card"><div class="kpi-label">Auto-Calc Ad ROAS</div><div class="kpi-val green">${roas}</div><div class="kpi-sub">Ad spend ฿${s.toLocaleString()}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Daily Status</div><div class="kpi-val" style="font-size:18px;color:${+pct>=100?'var(--ok)':'var(--warn)'}">${+pct>=100?'On Track':'Needs Review'}</div><div class="kpi-sub">Ready for morning standup</div></div>
+      `;
+    }
+    ['d-target','d-actual','d-orders','d-spend'].forEach(id => document.getElementById(id).addEventListener('input', renderLogs));
+    renderLogs();
+  </script>
+</body>
+</html>

@@ -21,7 +21,7 @@ window.SITE_CONTENT = {
   // --------------------------------------------------------------------------
   models: {
     office: {
-      glb: 'ip_office.glb?v=solo1',
+      glb: 'ip_office.glb?v=solo2',
       poster: 'ip-office-clean.png',
       orbit: '0deg 83deg 108%'
     },
@@ -177,6 +177,30 @@ window.SITE_CONTENT = {
             'Commerce Account Growth (Account 02): Built a niche product-storytelling channel to 10.3K followers and 100.5K likes, generating pinned breakout clips at 2M and 750.4K views.',
             'Brand Small-Account Testing (Account 03): Validated rapid hook & angle iteration on a 1,082-follower brand account, breaking through to 104.5K views on a single pinned product video.',
             'Privacy & IP Compliance: All account names, @handles, avatars, bio links, video visuals, and brand packaging are masked—preserving only verified TikTok metrics.'
+          ]
+        },
+        {
+          id: 'ops-analytics',
+          plate: 'PLATE 04',
+          year: '2025–2026',
+          tag: 'DATA WORKSPACE · CO-BUILT TOOL',
+          title: 'SEA Brand Operations Analytics Workspace (Co-Built)',
+          desc: 'Co-designed an internal SEA brand-operations analytics & SOP hub with a colleague (engineering led by my teammate; I contributed business metric definitions, Thailand platform fee & co-funded voucher profit logic, Traffic/List conversion diagnostics, and 8 daily ops SOPs). Click to explore the anonymized interactive demo.',
+          metrics: ['5-Stage Analytics Flow', 'Co-Voucher Profit Model', '8 Team SOPs', 'Co-Built · Anonymized Demo'],
+          demoUrl: 'ops-analytics-en.html',
+          artBadge: 'OPS OS · 5-STAGE BI & SOP HUB',
+          artStats: [
+            { num: '5 Modules', lbl: 'SKU · Profit · Card BI · Video · Ads' },
+            { num: 'P&L Sim', lbl: 'Co-voucher vs non-voucher margin' },
+            { num: '8 SOPs', lbl: 'Daily patrol, pricing & risk control' },
+            { num: 'Co-Built', lbl: 'Business logic & SOPs by Juniper' }
+          ],
+          summary: 'Team-built analytics workspace unifying SKU mapping, THB profit modeling, Product Card BI, video/ad diagnostics, 8 operational SOPs, and structured daily logs.',
+          points: [
+            'Role clarity: Technical engineering was led by a colleague; I co-built the business logic, Thailand platform fee/voucher rules, diagnostic thresholds, and daily SOP adoption.',
+            'Profit & voucher modeling: Mapped real TikTok Shop & Shopee fee breakdowns, co-funded voucher splits, return-rate adjustments, and breakeven ROAS checks.',
+            'Traffic + List & creative diagnostics: Structured PID funnel tracking, low-VV noise filtering (<500), and 2s/6s ad retention alerts.',
+            'Execution closure: Paired the analytics hub with 8 standardized SOPs and a daily auto-calculating logbook so insights turn directly into daily actions.'
           ]
         }
       ],
@@ -433,6 +457,30 @@ window.SITE_CONTENT = {
             '品牌期小号爆款测品（账号 03）：在 1,082 粉的新号阶段快速验证内容钩子与痛点角度，单条置顶视频突破 104.5K 播放量。',
             '严格脱敏保护：所有截图均已隐藏账号名、@Handle、头像、外链、视频封面与产品包装，仅保留真实主页数据与播放量作为实证。'
           ]
+        },
+        {
+          id: 'ops-analytics',
+          plate: 'PLATE 04',
+          year: '2025–2026',
+          tag: '数据分析工具 · 参与搭建',
+          title: '东南亚品牌运营数据分析与 SOP 工作台（参与搭建）',
+          desc: '在东南亚品牌出海团队期间与同事协作搭建的运营分析工作台（同事主导技术开发，本人深度参与经营口径梳理、泰国平台扣点与共资券利润模型校验、商品卡/素材诊断指标设计及 8 套日常 SOP 落地）。点开下方按钮可直接体验脱敏交互 Demo。',
+          metrics: ['5 大分析链路', '共资券利润模型', '8 套标准 SOP', '参与搭建 · 脱敏 Demo'],
+          demoUrl: 'ops-analytics-cn.html',
+          artBadge: 'OPS OS · 5 步数据分析与 SOP 工作台',
+          artStats: [
+            { num: '5 大模块', lbl: 'SKU / 利润 / 商品卡 / 视频 / 素材' },
+            { num: '共资券测算', lbl: '实时对比补贴前后净利与 ROAS' },
+            { num: '8 套 SOP', lbl: '巡检 / 巡价 / 复盘 / 履约风控' },
+            { num: '参与搭建', lbl: '业务口径、利润逻辑与 SOP 落地' }
+          ],
+          summary: '团队协作搭建的一站式东南亚品牌运营工作台，把原本分散在多张 Excel 里的利润测算、商品卡 BI、视频素材归因与每日巡检收口到同一套流程中。',
+          points: [
+            '真实分工说明：系统前端与技术开发由同事主导，本人深度参与业务指标定义、泰国平台真实扣点与共资券利润逻辑校验，以及团队日常落地推进。',
+            '利润与共资券测算：串联目标 GMV、退货率、平台扣点、达人佣金与共资券补贴口径，一键对比使用/不使用共资券的净利润与保本 ROAS。',
+            '商品卡与素材诊断：合并 Traffic 与 List 转化漏斗，设置低播剔除（VV < 500）与 2s/6s 完播率诊断，快速识别爆品与高消耗低转化预警。',
+            '执行闭环沉淀：配套 8 套日常 SOP 知识库与自动计算达成率/AOV/ROAS 的结构化运营日报，让数据直接变成每日动作。'
+          ]
         }
       ],
 
@@ -683,6 +731,30 @@ window.SITE_CONTENT = {
             'สร้างช่องขายสินค้าเฉพาะกลุ่ม (บัญชี 02): เติบโตถึง 10.3K ผู้ติดตามและ 100.5K ไลก์ โดยมีคลิปปักหมุดทำยอดรับชม 2M และ 750.4K วิว',
             'ทดสอบไวรัลในบัญชีแบรนด์ขนาดเล็ก (บัญชี 03): ทดลองมุมเล่าเรื่องและฮุกเปิดคลิปจนสามารถดันคลิปปักหมุดแตะ 104.5K วิวได้ตั้งแต่ช่วงผู้ติดตาม 1,082 คน',
             'มาตรฐานการคุ้มครองข้อมูล: ปิดบังชื่อบัญชี Handle รูปโปรไฟล์ ลิงก์ภายนอก และภาพสินค้าแบรนด์ทั้งหมด เหลือเพียงตัวเลขสถิติจริงเพื่อประกอบการพิจารณา'
+          ]
+        },
+        {
+          id: 'ops-analytics',
+          plate: 'PLATE 04',
+          year: '2025–2026',
+          tag: 'เครื่องมือวิเคราะห์ข้อมูล · ร่วมพัฒนา',
+          title: 'แดชบอร์ดวิเคราะห์ข้อมูลการตลาดและ SOP แบรนด์ SEA (ร่วมพัฒนา)',
+          desc: 'ร่วมออกแบบและพัฒนาเวิร์กสเปซวิเคราะห์ข้อมูลร่วมกับเพื่อนร่วมทีม (เพื่อนร่วมทีมนำด้านการพัฒนาโค้ด ส่วนฉันร่วมออกแบบตรรกะตัวชี้วัดธุรกิจ โมเดลกำไรและคูปองร่วมลงทุน เกณฑ์คัดกรองวิดีโอ/โฆษณา และวางคู่มือ SOP 8 ชุด) สามารถกดทดลองใช้งานเดโมแบบปิดบังข้อมูลได้ทันที',
+          metrics: ['ครบ 5 ขั้นตอนวิเคราะห์', 'โมเดลกำไรและคูปอง', 'คู่มือ SOP 8 ชุด', 'ร่วมพัฒนา · เดโมปิดบังข้อมูล'],
+          demoUrl: 'ops-analytics-en.html',
+          artBadge: 'OPS OS · ระบบวิเคราะห์และ SOP 5 ขั้นตอน',
+          artStats: [
+            { num: '5 โมดูล', lbl: 'SKU · กำไร · การ์ดสินค้า · วิดีโอ · โฆษณา' },
+            { num: 'จำลองกำไร', lbl: 'เทียบผลต่างคูปองร่วมลงทุนแบบเรียลไทม์' },
+            { num: '8 SOP', lbl: 'ตรวจร้าน เช็กราคา รีวิว และคุมความเสี่ยง' },
+            { num: 'ร่วมพัฒนา', lbl: 'ออกแบบตรรกะธุรกิจและวางระบบ SOP' }
+          ],
+          summary: 'เวิร์กสเปซวิเคราะห์ข้อมูลที่ร่วมพัฒนากับทีมเพื่อรวมการคำนวณกำไร สินค้าการ์ด วิดีโอ โฆษณา และรายงานประจำวันไว้ในระบบเดียว',
+          points: [
+            'บทบาทชัดเจน: เพื่อนร่วมทีมรับผิดชอบการพัฒนาเทคนิค ส่วนฉันร่วมกำหนดนิยามตัวชี้วัดธุรกิจ ตรรกะค่าธรรมเนียมแพลตฟอร์มไทย และผลักดันการใช้งาน SOP จริงในทีม',
+            'จำลองกำไรและคูปองร่วมลงทุน: เปรียบเทียบกำไรสุทธิและ ROAS คุ้มทุนระหว่างกรณีใช้และไม่ใช้คูปองร่วมลงทุนได้ทันที',
+            'คัดกรองสินค้าการ์ดและครีเอทีฟ: รวมข้อมูล Traffic และ List พร้อมคัดกรองวิดีโอยอดวิวต่ำและแจ้งเตือนโฆษณาที่ใช้งบสูงแต่ยอดขายต่ำ',
+            'เชื่อมข้อมูลสู่การปฏิบัติจริง: ผสานคู่มือ SOP 8 ชุดเข้ากับแบบฟอร์มรายงานประจำวันแบบคำนวณอัตโนมัติ'
           ]
         }
       ],

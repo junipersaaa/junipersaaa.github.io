@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Influencer Marketing SOP Automation Workspace (Interactive Demo)</title>
-<meta name="description" content="Portfolio case study of an end-to-end SEA influencer marketing automation workspace: one-click outreach with auto-deduplication, TikTok/LINE intake forms, video delivery tracking, performance recovery, video/copyright/Spark Ads gencode rights, and finance payouts.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<meta name="description" content="Portfolio case study of an end-to-end SEA influencer marketing automation workspace: 233 creators, 6 Lark Base automated flows, 50% first-batch order conversion, zero-deposit risk controls, and payout ledger.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mut:light-dark(#5b6168,#9aa6a8);--teal:light-dark(#0b5d63,#5fc3c9);--rule:light-dark(#d9dde0,#24302f);--soft:light-dark(#eef4f4,#132022);--red:light-dark(#a3261c,#f08a80);--amber:light-dark(#9a5b13,#f0b86e);--green:light-dark(#146c43,#5ad19a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -108,6 +106,7 @@ input[type=range]{width:100%;height:38px;accent-color:var(--teal)}
     <button type="button" class="tabbtn" role="tab" aria-selected="true" data-tab="t1">1. Creator Lifecycle Ledger (Rights / gencode / Payouts)</button>
     <button type="button" class="tabbtn" role="tab" aria-selected="false" data-tab="t2">2. Auto-Dedupe &amp; LINE Intake Form Simulator</button>
     <button type="button" class="tabbtn" role="tab" aria-selected="false" data-tab="t3">3. Outreach Funnel &amp; Budget Planner</button>
+    <button type="button" class="tabbtn" role="tab" aria-selected="false" data-tab="t4">4. 6 Lark Automation Flows</button>
   </div>
 
   <!-- Tab 1 -->
@@ -208,6 +207,18 @@ input[type=range]{width:100%;height:38px;accent-color:var(--teal)}
       </div>
     </div>
   </div>
+
+  <!-- Tab 4: 6 Lark Automation Flows -->
+  <div class="tabpane" id="t4">
+    <p style="margin-top:0"><strong>6 live Lark Base automations built for a 10-person China–Thailand team:</strong> click "Simulate" on any flow to preview the real bot alert and risk guardrail.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Automation Flow</th><th>Trigger</th><th>Automated Action</th><th>Demo</th></tr></thead>
+        <tbody id="autoTbody"></tbody>
+      </table>
+    </div>
+    <div class="alert ok" id="autoAlert" role="status"></div>
+  </div>
 </section>
 
 <section>
@@ -230,10 +241,10 @@ input[type=range]{width:100%;height:38px;accent-color:var(--teal)}
 {
 const DATA={
   figs:[
-    ["6 Modules","Outreach → Intake → Delivery → Metrics → Rights → Payout"],
-    ["Auto-Dedupe","TikTok handle primary key blocks duplicate pitches"],
-    ["Rights Ledger","Raw video, copyright buyout & Spark Ads gencode tracked"],
-    ["CN–TH Sync","Unified Lark Base workspace, intake forms & daily reports"]
+    ["233 / 235","Creators & collab records · 71-creator pilot (31 paid + 40 commission)"],
+    ["50% Orders","4 of first 8 live videos converted · 21 videos scheduled week 1"],
+    ["6 Lark Flows","10-person CN–TH team: 19:00 nudges, CEO report & AI TH→CN"],
+    ["0 Deposit","Pay rights (฿1K–5K) / gencode only after post performance"]
   ],
   steps:[
     {n:"1. One-Click Outreach",s:"Scale & dedupe",d:"Filter creators by niche and audience profile, trigger bulk invites via TikTok Creator Center, and run automatic handle-based deduplication before assigning leads.",g:["Primary-key deduplication blocks duplicate outreach across reps","Logs original owner and first-touch timestamp automatically","Flags unresponsive or blacklisted creators permanently"]},
@@ -390,10 +401,21 @@ calc();
 
 $("eng").innerHTML=DATA.eng.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
 $("lessons").innerHTML=DATA.lessons.map(l=>`<li>${esc(l)}</li>`).join("");
+
+const AUTOS=[
+  {n:"Flow 01 · Auto-Owner Assignment",t:"New creator submitted via form",a:"Binds responsible CN/TH rep & permissions automatically",m:"[Lark Bot] Creator @demo_creator_88 assigned to Operator A; handle primary-key dedupe passed."},
+  {n:"Flow 02 · Daily 19:00 Delivery Nudge",t:"Daily 19:00 overdue scan",a:"Groups overdue sampled creators by rep with LINE ID & days elapsed",m:"[Lark Bot · 19:00] Operator C has 2 sampled creators past Day 5 without a live video—please follow up."},
+  {n:"Flow 03 · Weekly CEO Digest",t:"Every Friday summary trigger",a:"Rolls up pool size, 71-creator pilot, order conversion & spend",m:"[Lark Bot · Weekly] Pool: 233 creators / 235 records; first batch 4/8 converted (50%); spend on track."},
+  {n:"Flow 04 · Risk Escalation Card",t:"No-show / dirty data / deposit request",a:"Pings PM with one-click review card & freezes payout status",m:"[Lark Bot · Risk] Upfront deposit request blocked under zero-deposit policy; escalated to PM."},
+  {n:"Flow 05 · PM Assist Alert",t:"Rep checks 'Needs PM Support'",a:"Pushes rate card & blocker context to PM for fast sign-off",m:"[Lark Bot · PM Assist] Operator B requested approval on ฿3,500 buyout for high-reach creator."},
+  {n:"Flow 06 · AI Thai→Chinese Translation",t:"Thai rep logs notes or rate details",a:"Auto-translates Thai notes into Chinese for seamless 10-person sync",m:"[Lark AI] Translated Thai note: 'Creator agreed to 5% commission-only, no deposit, posting by Thursday.'"}
+];
+$("autoTbody").innerHTML=AUTOS.map((x,i)=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${esc(x.t)}</td><td>${esc(x.a)}</td><td><button type="button" class="btn sec" style="padding:5px 10px;font-size:12px" data-auto="${i}">Simulate</button></td></tr>`).join("");
+$("autoTbody").addEventListener("click",e=>{const b=e.target.closest("[data-auto]");if(!b)return;const a=AUTOS[+b.dataset.auto];const al=$("autoAlert");al.className="alert show ok";al.innerHTML=`<strong>${esc(a.n)} Triggered:</strong> ${esc(a.m)}`;});
 }
 </script>
 <footer class="site-footer">
-  <div><strong>Juniper Zhu</strong> · Bangkok, Thailand · Open to Full-Time Roles in Thailand (Non-B &amp; Work Permit) &amp; Long-Term Remote</div>
+  <div><strong>Juniper Zhu</strong> · Bangkok, Thailand · Open to Full-Time &amp; Long-Term Remote Roles</div>
   <div>Email: <a href="mailto:juniperzhu50@gmail.com">juniperzhu50@gmail.com</a> · Mobile: (+66) 095-178-1483 / (+86) 182-5120-7263</div>
 </footer>
 </body>
