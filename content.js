@@ -46,12 +46,12 @@ window.SITE_CONTENT = {
   // 3. 首屏下方流动排版飘带关键词（中英通用视觉节奏）
   // --------------------------------------------------------------------------
   marqueeItems: [
-    'SEA E-COMMERCE',
-    'TIKTOK IP INCUBATION',
-    'AI VIDEO PIPELINE',
+    'PROJECT EXECUTION',
+    'WORKFLOW & SOP MAPPING',
     'LARK BASE · 233 CREATORS',
-    'CROSS-BORDER BD & EXPOS',
-    '400+ GALA & EVENTS',
+    'AI VIDEO PIPELINE',
+    '400+ GALA & EXPOS',
+    'CROSS-BORDER BD',
     'BANGKOK · CN / EN / TH'
   ],
 
@@ -74,7 +74,7 @@ window.SITE_CONTENT = {
       coverCity: 'BANGKOK · 2026',
       heroStatus: 'Bangkok · Open to Full-Time & Remote',
       heroTitle: '<span class="soft-gradient">JUNIPER</span>',
-      heroDesc: 'Based in Bangkok and looking for my next long-term role. I work across Southeast Asia e-commerce, TikTok account & creator IP incubation, cross-border BD, and practical AI workflow tools that turn team bottlenecks into clear systems.',
+      heroDesc: 'Based in Bangkok and looking for my next long-term role. I focus on end-to-end project execution, workflow & SOP mapping, large-scale events & overseas exhibitions, and China–Thailand cross-team delivery—backed by practical Lark Base and AI automation tools.',
       heroBtnWorks: 'See Projects ↓',
       heroBtnResume: 'Get CV',
       heroBtnPlay: 'Off-Duty Notes',
@@ -188,27 +188,21 @@ window.SITE_CONTENT = {
       timeline: [
         {
           period: 'Oct 2026 – Dec 2026',
-          role: 'E-commerce Project Manager',
+          role: 'Project Execution Lead (0-to-1 Launch)',
           org: 'Thailand Cross-Border E-commerce & MCN Agency',
-          desc: 'Independently led the 0-to-1 launch of a Thailand TikTok Shop project, owning business planning, cost modeling, timeline execution, and China–Thailand team coordination. Participated in creator IP incubation and account growth while building a 233-creator Lark Base workspace and AI short-video automation workflows.'
-        },
-        {
-          period: 'Jul 2026 – Sep 2026',
-          role: 'Cross-Border Payment & Business Development (Part-Time)',
-          org: 'SEA Cross-Border Payment Tech Company',
-          desc: 'Supported China–Thailand cross-border payment expansion across client acquisition, on-site trade expo outreach, needs discovery, commercial communication, and onboarding follow-through, building strong cross-border business judgment and account management skills.'
+          desc: 'Independently led the 0-to-1 setup and milestone delivery of a Thailand TikTok Shop project, owning schedules, cost modeling, and 10-person China–Thailand team coordination. Mapped the 6-step creator workflow into a 233-creator Lark Base hub (6 automated flows, 50% first-batch conversion, 0 deposit), built an AI video pipeline (9× faster), and delivered bilingual SOPs for team handover.'
         },
         {
           period: 'Oct 2025 – Oct 2026',
-          role: 'Cross-Border E-commerce Operations & BD',
+          role: 'Brand Operations & Project Execution',
           org: 'SEA Brand Expansion Agency',
-          desc: 'Managed multi-brand SEA marketplace operations, brand account viral testing, campaign planning, creator partnerships, and BD—aligning brand owners, local teams, and external partners to drive conversion ($300K+ cumulative GMV, 120%+ target achievement, 3.5+ ROI).'
+          desc: 'Coordinated brand owners, local Thai teams, and external partners across multi-brand SEA rollouts—delivering $300K+ cumulative GMV, 120%+ target achievement, and 3.5+ ROI. Standardized daily workflows into bilingual SOP playbooks and drove a 104.5K-view breakout on a 1K-follower brand account.'
         },
         {
           period: 'Oct 2024 – Jun 2025',
-          role: 'HR & Administration Operations (Intern)',
+          role: 'HR, Administration & Event Execution (Intern)',
           org: 'Green Energy Origin Technology (Jiangsu) Co., Ltd.',
-          desc: 'Supported HR and administrative operations at a renewable energy company, covering recruiting, employee relations, and internal workflows. Led planning and vendor coordination for a 400+ attendee annual gala, company culture events, and overseas exhibition prep.'
+          desc: 'Planned and executed a 400+ attendee annual gala, company holiday/team-building events, and overseas exhibition prep (vendor sourcing, promotional materials, participant travel logistics, and on-site coordination). Managed recruitment tracking and cross-department approval flows via SAP & OA.'
         },
         {
           period: 'Sep 2021 – Jun 2025',
@@ -217,8 +211,8 @@ window.SITE_CONTENT = {
           desc: 'Trained in information and organizational management, with three years of campus event planning and cross-department coordination—serving as a core organizer for the University Science & Arts Festival (First Prize for three consecutive years).'
         }
       ],
-      fieldTitle: 'Field Snapshots · Cross-Border BD & Team Presence',
-      fieldSub: 'Real on-the-ground moments from Bangkok cross-border payment exhibitions and bilingual team milestones (company names & colleagues’ faces anonymized).',
+      fieldTitle: 'Part-Time Mandate & Field Snapshots · Cross-Border Payment BD (Jul – Sep 2026)',
+      fieldSub: 'SEA Cross-Border Payment Tech Company (Part-Time) — On-site Bangkok Thailand–China trade exhibition execution, bilingual merchant pitching, B2B lead discovery, and onboarding follow-through (company branding & colleagues’ faces anonymized).',
       fieldSnapshots: [
         {
           img: 'proof-bd-expo.jpg',
@@ -337,7 +331,7 @@ window.SITE_CONTENT = {
       coverCity: '曼谷 · 2026',
       heroStatus: '曼谷 · 看全职 / 长期远程机会',
       heroTitle: '<span class="soft-gradient">JUNIPER</span><br />朱依萍',
-      heroDesc: '常驻曼谷，正在看新的长期机会。做过东南亚电商运营、TikTok 账号与达人 IP 孵化、跨境支付商务拓展，也自己搭过 AI 剪辑流水线和达人自动化工作台。习惯直接看结果，能快速把事跑顺。',
+      heroDesc: '常驻曼谷，正在看新的长期机会。深耕项目落地执行、业务流程与 SOP 梳理、400+ 人大型活动与海外展会统筹，以及中泰跨团队协作；擅长结合 Lark Base 自动化与 AI 工具把复杂事项跑成清晰闭环。',
       heroBtnWorks: '看代表项目 ↓',
       heroBtnResume: '获取简历 CV',
       heroBtnPlay: '逛生活彩蛋',
@@ -448,27 +442,21 @@ window.SITE_CONTENT = {
       timeline: [
         {
           period: '2026.10 – 2026.12',
-          role: '电商项目负责人',
+          role: '项目落地负责人（0→1 筹建交付）',
           org: '泰国跨境电商及 MCN 机构',
-          desc: '独立推进泰国 TikTok Shop 项目从零到一落地，负责业务规划、成本测算、项目进度管理及中泰团队协调。参与泰国本土达人 IP 孵化与起号带货，同时搭建 233 位达人 Lark Base 自动化管理系统与 AI 剪辑工作流，具备业务统筹、跨文化沟通及流程优化能力。'
-        },
-        {
-          period: '2026.07 – 2026.09',
-          role: '跨境支付与商务拓展（兼职）',
-          org: '东南亚跨境支付科技企业',
-          desc: '参与中泰跨境支付业务拓展与曼谷线下展会现场获客，负责客户开发、需求分析、商务沟通及业务流程跟进，具备跨境商业理解能力、客户关系管理及资源对接能力。'
+          desc: '独立推进泰国项目从零筹建与阶段交付，负责进度排期、成本测算及 10 人中泰团队日常分工协调。梳理达人建联至核销 6 步全链路，搭建 233 位达人 Lark Base 自动化中台（6 套自动化流、0 定金风控、首批出单率 50%）与 AI 短视频流水线（排片提速 9×），沉淀双语 SOP 平稳交接团队。'
         },
         {
           period: '2025.10 – 2026.10',
-          role: '跨境电商运营与商务拓展',
+          role: '品牌运营与项目执行',
           org: '东南亚品牌出海营销公司',
-          desc: '负责多品牌东南亚市场运营、品牌账号内容测品起号、营销策划、达人合作及商务拓展，协调品牌方、当地团队与外部合作资源，推动营销项目落地及销售转化。累计 GMV 超 30 万美元，目标达成率 120%+，ROI 3.5+。'
+          desc: '协同品牌方、泰国本地团队与外部合作方推进多品牌东南亚落地执行，累计 GMV 超 30 万美元、目标达成率 120%+、ROI 3.5+。梳理上架、活动、履约与售后日常链路并沉淀运营白皮书与双语 SOP，在品牌小号阶段跑出单条 104.5K 播放爆款。'
         },
         {
           period: '2024.10 – 2025.06',
-          role: '人力资源与行政运营（实习）',
+          role: '人力资源、行政与大型活动执行（实习）',
           org: '绿能起源科技（江苏）有限公司',
-          desc: '深度参与新能源企业人力资源与行政综合管理，涵盖招聘、员工关系及内部流程管理。统筹 400+ 人大型年会、企业文化活动及海外展会筹备，具备大型活动策划、跨部门沟通、供应商协调及项目执行能力。'
+          desc: '核心统筹 400+ 人大型企业年会、多场节日团建活动及海外展会全流程筹备（供应商协调、物料准备、参展人员行程与现场执行）。同时负责全流程招聘跟进、员工档案管理，并通过 SAP / OA 推进跨部门审批与行政 SOP 标准化。'
         },
         {
           period: '2021.09 – 2025.06',
@@ -477,8 +465,8 @@ window.SITE_CONTENT = {
           desc: '具备信息管理与组织管理专业背景，拥有三年校园活动策划、组织执行及跨部门协调经验，连续三年作为核心成员参与校科技文化艺术节并获一等奖。'
         }
       ],
-      fieldTitle: '工作现场 · 曼谷展会与中泰团队协作',
-      fieldSub: '跨境支付商务拓展期间的曼谷展会一线与团队合作记录（公司品牌与同事面部均已脱敏处理，点击可放大）。',
+      fieldTitle: '兼职项目与工作现场 · 跨境支付商务拓展与曼谷展会（2026.07 – 2026.09）',
+      fieldSub: '东南亚跨境支付科技企业（兼职）—— 参与曼谷中泰跨境贸易展会现场接待、中英双语方案讲解、B2B 商户线索收集及开户流程跟进（公司品牌与同事面部均已脱敏处理，点击可放大）。',
       fieldSnapshots: [
         {
           img: 'proof-bd-expo.jpg',
@@ -594,7 +582,7 @@ window.SITE_CONTENT = {
       coverCity: 'กรุงเทพฯ · 2026',
       heroStatus: 'กรุงเทพฯ · เปิดรับงานประจำและงานทางไกล',
       heroTitle: '<span class="soft-gradient">JUNIPER</span>',
-      heroDesc: 'พำนักอยู่ในกรุงเทพฯ และกำลังมองหาโอกาสงานระยะยาว มีประสบการณ์ด้านอีคอมเมิร์ซเอเชียตะวันออกเฉียงใต้ การปั้นบัญชีและครีเอเตอร์ TikTok งานพัฒนาธุรกิจข้ามประเทศ รวมถึงการสร้างระบบ AI และเวิร์กโฟลว์ช่วยลดงานซ้ำซ้อน',
+      heroDesc: 'พำนักอยู่ในกรุงเทพฯ และกำลังมองหาโอกาสงานระยะยาว เชี่ยวชาญการขับเคลื่อนโปรเจกต์และการลงมือทำจริง การวางระบบเวิร์กโฟลว์และ SOP การจัดอีเวนต์ขนาดใหญ่และนิทรรศการต่างประเทศ รวมถึงการประสานงานทีมไทย-จีนด้วย Lark Base และเครื่องมือ AI',
       heroBtnWorks: 'ดูผลงานเด่น ↓',
       heroBtnResume: 'ดาวน์โหลดเรซูเม่',
       heroBtnPlay: 'มุมไลฟ์สไตล์ 3D',
@@ -705,27 +693,21 @@ window.SITE_CONTENT = {
       timeline: [
         {
           period: 'ต.ค. 2026 – ธ.ค. 2026',
-          role: 'ผู้จัดการโครงการอีคอมเมิร์ซ',
+          role: 'หัวหน้าฝ่ายขับเคลื่อนและวางระบบโครงการ (0 ถึง 1)',
           org: 'บริษัทอีคอมเมิร์ซข้ามประเทศและ MCN ในประเทศไทย',
-          desc: 'รับผิดชอบผลักดันโปรเจกต์ TikTok Shop ประเทศไทยตั้งแต่ศูนย์จนเปิดดำเนินการ ดูแลการวางแผนธุรกิจ การคำนวณต้นทุน การบริหารตารางงาน และการประสานงานทีมไทย-จีน ร่วมปั้นบัญชีครีเอเตอร์ IP พร้อมวางระบบจัดการอินฟลูเอนเซอร์ 233 รายบน Lark Base และเวิร์กโฟลว์อัตโนมัติด้วย AI'
-        },
-        {
-          period: 'ก.ค. 2026 – ก.ย. 2026',
-          role: 'พัฒนาธุรกิจและระบบชำระเงินข้ามประเทศ (พาร์ตไทม์)',
-          org: 'บริษัทเทคโนโลยีการชำระเงินข้ามประเทศในเอเชียตะวันออกเฉียงใต้',
-          desc: 'ร่วมขยายธุรกิจระบบชำระเงินข้ามประเทศไทย-จีน รวมถึงการออกบูธงานแสดงสินค้าในกรุงเทพฯ ดูแลการหาลูกค้า วิเคราะห์ความต้องการ เจรจาธุรกิจ และติดตามขั้นตอนการเปิดใช้งาน มีความเข้าใจธุรกิจข้ามประเทศ การดูแลลูกค้า และการเชื่อมโยงพันธมิตร'
+          desc: 'รับผิดชอบผลักดันโปรเจกต์ตั้งแต่ศูนย์จนส่งมอบงาน ดูแลแผนงาน การคำนวณต้นทุน และประสานงานทีมไทย-จีน 10 คน วางระบบครีเอเตอร์ 233 รายพร้อมเวิร์กโฟลว์อัตโนมัติ 6 ชุดบน Lark Base (ปิดยอดล็อตแรก 50% ไม่จ่ายมัดจำ) พัฒนาระบบตัดต่อ AI และส่งมอบคู่มือ SOP สองภาษาให้ทีม'
         },
         {
           period: 'ต.ค. 2025 – ต.ค. 2026',
-          role: 'ปฏิบัติการอีคอมเมิร์ซข้ามประเทศและพัฒนาธุรกิจ',
+          role: 'ปฏิบัติการแบรนด์และการดำเนินโครงการข้ามประเทศ',
           org: 'บริษัทการตลาดและขยายแบรนด์เอเชียตะวันออกเฉียงใต้',
-          desc: 'ดูแลการบริหารร้านค้าหลายแบรนด์ในตลาดเอเชียตะวันออกเฉียงใต้ การทดสอบคอนเทนต์ปั้นบัญชี การวางแผนการตลาด การร่วมงานกับครีเอเตอร์ และงานพัฒนาธุรกิจ ประสานงานเจ้าของแบรนด์ ทีมท้องถิ่น และพาร์ตเนอร์ภายนอกเพื่อผลักดันยอดขาย ทำยอดขายสะสม GMV กว่า 300,000 ดอลลาร์สหรัฐ บรรลุเป้าหมาย 120%+ และ ROI 3.5+'
+          desc: 'ประสานงานเจ้าของแบรนด์ ทีมไทย และพันธมิตรภายนอกเพื่อขับเคลื่อนแคมเปญหลายแบรนด์ในเอเชียตะวันออกเฉียงใต้ ทำยอดขายสะสม GMV กว่า 300,000 ดอลลาร์สหรัฐ บรรลุเป้าหมาย 120%+ และ ROI 3.5+ พร้อมจัดทำคู่มือ SOP สองภาษาและปั้นคลิปทดสอบแตะ 104.5K วิว'
         },
         {
           period: 'ต.ค. 2024 – มิ.ย. 2025',
-          role: 'ปฏิบัติการทรัพยากรบุคคลและธุรการ (ฝึกงาน)',
+          role: 'ปฏิบัติการทรัพยากรบุคคล ธุรการ และจัดอีเวนต์ (ฝึกงาน)',
           org: 'Green Energy Origin Technology (Jiangsu) Co., Ltd.',
-          desc: 'ร่วมดูแลงานบริหารบุคคลและธุรการในบริษัทพลังงานหมุนเวียน ครอบคลุมการสรรหา พนักงานสัมพันธ์ และกระบวนการภายใน พร้อมบริหารจัดการงานเลี้ยงประจำปีผู้เข้าร่วมกว่า 400 คน กิจกรรมวัฒนธรรมองค์กร และการเตรียมงานนิทรรศการต่างประเทศ'
+          desc: 'วางแผนและจัดงานเลี้ยงประจำปีผู้เข้าร่วมกว่า 400 คน กิจกรรมวัฒนธรรมองค์กร และการเตรียมงานนิทรรศการต่างประเทศ ครอบคลุมการประสานซัพพลายเออร์ สื่อประชาสัมพันธ์ และการเดินทาง พร้อมดูแลกระบวนการสรรหาและระบบอนุมัติผ่าน SAP และ OA'
         },
         {
           period: 'ก.ย. 2021 – มิ.ย. 2025',
@@ -734,8 +716,8 @@ window.SITE_CONTENT = {
           desc: 'มีพื้นฐานด้านการจัดการสารสนเทศและองค์กร พร้อมประสบการณ์ 3 ปีในการวางแผนและจัดกิจกรรมระดับมหาวิทยาลัย เป็นสมาชิกแกนหลักจัดงานเทศกาลวิทยาศาสตร์และศิลปะของมหาวิทยาลัยต่อเนื่อง 3 ปี และได้รับรางวัลชนะเลิศอันดับ 1 ทุกปี'
         }
       ],
-      fieldTitle: 'ภาพบรรยากาศการทำงาน · งานแสดงสินค้าและทีมไทย-จีน',
-      fieldSub: 'บรรยากาศการออกบูธและทำงานร่วมกับทีมพัฒนาธุรกิจชำระเงินข้ามประเทศในกรุงเทพฯ (ปิดบังชื่อบริษัทและใบหน้าเพื่อนร่วมงานแล้ว)',
+      fieldTitle: 'โครงการพาร์ตไทม์และภาพหน้างาน · พัฒนาธุรกิจชำระเงินข้ามประเทศ (ก.ค. – ก.ย. 2026)',
+      fieldSub: 'บริษัทเทคโนโลยีการชำระเงินข้ามประเทศในเอเชียตะวันออกเฉียงใต้ (พาร์ตไทม์) — ออกบูธงานนิทรรศการการค้าไทย-จีนในกรุงเทพฯ นำเสนอโซลูชันสองภาษา เก็บข้อมูลลูกค้าองค์กร และติดตามขั้นตอนการเปิดใช้งาน (ปิดบังชื่อบริษัทและใบหน้าเพื่อนร่วมงานแล้ว)',
       fieldSnapshots: [
         {
           img: 'proof-bd-expo.jpg',
