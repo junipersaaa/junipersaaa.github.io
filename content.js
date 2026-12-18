@@ -119,25 +119,25 @@ window.SITE_CONTENT = {
           ]
         },
         {
-          id: 'tk-opshub',
+          id: 'multi-store-workbench',
           plate: 'PLATE 02',
           year: '2026.12',
-          tag: 'TIKTOK SHOP US · AFFILIATE WORKBENCH',
-          title: 'TK OpsHub — Multi-Store Affiliate Operations Workbench',
-          desc: 'Built an all-in-one TikTok Shop US affiliate workbench covering two stores, cross-timezone SLA triage, an AI-translated bilingual creator inbox with human sign-off, deduplicated photo-collab outreach (555 invited → 46 assets sent), product-level evidence scoring, and 11 automated sync and listener jobs.',
-          metrics: ['2 US Stores · 142 Deliverables', '555 → 46 Photo Funnel', '129 SKU-Creator Scores', '11 Automated Jobs · 5-Min Patrol'],
-          demoUrl: 'tk-opshub-en.html',
+          tag: 'MULTI-STORE OPS · AFFILIATE WORKBENCH',
+          title: 'Multi-Store Workbench',
+          desc: 'Built an all-in-one multi-store creator operations workbench covering cross-store SLA triage, an AI-translated bilingual creator inbox with human sign-off, deduplicated photo-collab outreach (555 invited → 46 assets sent), product-level evidence scoring, and 11 automated sync and listener jobs.',
+          metrics: ['Multi-Store · 142 Deliverables', '555 → 46 Photo Funnel', '129 SKU-Creator Scores', '11 Automated Jobs · 5-Min Patrol'],
+          demoUrl: 'multi-store-workbench-en.html',
           images: [
-            'tk-opshub-01-home.jpg',
-            'tk-opshub-02-inbox.jpg',
-            'tk-opshub-03-photo-collabs.jpg',
-            'tk-opshub-04-scoring.jpg',
-            'tk-opshub-05-content.jpg',
-            'tk-opshub-06-automation.jpg'
+            'workbench-01-home.jpg',
+            'workbench-02-inbox.jpg',
+            'workbench-03-photo-collabs.jpg',
+            'workbench-04-scoring.jpg',
+            'workbench-05-content.jpg',
+            'workbench-06-automation.jpg'
           ],
           summary: 'Unifies daily SLA triage, bilingual creator outreach, deduplicated photo campaigns, SKU-level creator scoring, deliverable matching, and 11 background automation jobs in one operations hub.',
           points: [
-            'Multi-store SLA command center: Tracks 175 samples expiring within 48h (127 within 24h), 46 pending affiliate replies, 27 pending briefs, and 13 overdue deliverables across US Store A (76 collabs) and US Store B (13 collabs).',
+            'Multi-store SLA command center: Tracks 175 samples expiring within 48h (127 within 24h), 46 pending affiliate replies, 27 pending briefs, and 13 overdue deliverables across Store A (76 collabs) and Store B (13 collabs).',
             'Bilingual creator inbox with human review: Auto-translates incoming English DMs to Chinese, provides 4 quick-reply draft templates, translates Chinese replies into natural English, and displays live creator GMV ($233.50) and fulfillment rate (31.83%) beside the chat.',
             'Deduplicated photo-collab funnel & asset pool: Manages 555 invited → 73 replied → 47 agreed → 46 assets sent with a shared creative pool (15 available / 42 assigned) enforcing one unique pack per creator.',
             'Product-level scoring & 11 automated jobs: Evaluates 129 Store × Creator × Product pairs with a non-penalizing dynamic denominator (e.g., 48.3/75) and runs 11 scheduled and always-on listeners (sample sync, email, Lark replies, ad codes, briefs, KPIs) on a 5-minute patrol.'
@@ -455,28 +455,28 @@ window.SITE_CONTENT = {
           ]
         },
         {
-          id: 'tk-opshub',
+          id: 'multi-store-workbench',
           plate: 'PLATE 02',
           year: '2026.12',
-          tag: '美区达人工作台 · 多店自动化',
-          title: 'TK OpsHub · TikTok 美区多店达人运营工作台',
-          desc: '面向 TikTok Shop 美区双店场景搭建的一体化达人运营工作台，打通跨时区每日待办分流、AI 双向翻译达人收件箱、图文合作批量去重发图（555 邀约 → 46 已发素材）、分产品证据评分、142 条回片纳管及 11 项定时/常驻巡检任务。',
-          metrics: ['美区双店 · 142 条回片', '555→46 图文去重漏斗', '129 组分产品评分', '11 项自动化 · 5 分钟巡检'],
-          demoUrl: 'tk-opshub-cn.html',
+          tag: '多店铺协同 · 达人自动化工作台',
+          title: '多店铺工作台',
+          desc: '面向多店铺跨境电商场景搭建的一体化达人运营工作台，打通每日待办分流、AI 双向翻译达人收件箱、图文合作批量去重发图（555 邀约 → 46 已发素材）、分产品证据评分、142 条回片纳管及 11 项定时/常驻巡检任务。',
+          metrics: ['多店铺 · 142 条回片', '555→46 图文去重漏斗', '129 组分产品评分', '11 项自动化 · 5 分钟巡检'],
+          demoUrl: 'multi-store-workbench-cn.html',
           images: [
-            'tk-opshub-01-home.jpg',
-            'tk-opshub-02-inbox.jpg',
-            'tk-opshub-03-photo-collabs.jpg',
-            'tk-opshub-04-scoring.jpg',
-            'tk-opshub-05-content.jpg',
-            'tk-opshub-06-automation.jpg'
+            'workbench-01-home.jpg',
+            'workbench-02-inbox.jpg',
+            'workbench-03-photo-collabs.jpg',
+            'workbench-04-scoring.jpg',
+            'workbench-05-content.jpg',
+            'workbench-06-automation.jpg'
           ],
           summary: '将多店样品审单、双语私信、图文素材去重配发、分产品达人评估、回片匹配与 11 项自动化巡检收敛至同一套 Web 工作台，兼顾批量吞吐效率与人工终审安全。',
           points: [
-            '主理人多店分流首页：实时追踪 48 小时内到期样品 175 份（24h 内 127 份）、联盟待回复 46 条、Brief 待处理 27 项与签收满 7 天未回片 13 条，并行展示一店（76 合作）与二店（13 合作）进度。',
+            '主理人多店铺分流首页：实时追踪 48 小时内到期样品 175 份（24h 内 127 份）、联盟待回复 46 条、Brief 待处理 27 项与签收满 7 天未回片 13 条，并行展示多店铺合作进度。',
             '双语达人收件箱：达人英文私信自动中译，内置 4 类快捷回复草稿模板并支持中文一键译成地道英文，审核后手动发送；右侧同步展示历史 GMV（$233.50）、履约率（31.83%）与样品申请。',
             'SPU-01 图文合作与素材去重池：完整跑通 555 邀约 → 73 回复 → 47 同意收图 → 46 已发素材漏斗，素材中心（15 组可分配 / 42 组已分配）严格按“每人一组”去重配发。',
-            '分产品评分与 11 项自动化巡检：按“店铺 × 达人 × 商品”追踪 129 组记录并采用“缺数据不扣分”动态分母算法；自动化中心每 5 分钟巡检样品、邮箱、飞书监听、广告码、Brief 与双店经营数据同步。'
+            '分产品评分与 11 项自动化巡检：按“店铺 × 达人 × 商品”追踪 129 组记录并采用“缺数据不扣分”动态分母算法；自动化中心每 5 分钟巡检样品、邮箱、飞书监听、广告码、Brief 与多店经营数据同步。'
           ]
         },
         {
@@ -787,25 +787,25 @@ window.SITE_CONTENT = {
           ]
         },
         {
-          id: 'tk-opshub',
+          id: 'multi-store-workbench',
           plate: 'PLATE 02',
           year: '2026.12',
-          tag: 'TIKTOK SHOP US · ระบบบริหารครีเอเตอร์หลายร้าน',
-          title: 'TK OpsHub · เวิร์กเบนช์บริหารครีเอเตอร์หลายร้าน TikTok Shop US',
-          desc: 'ระบบปฏิบัติการบริหารครีเอเตอร์สำหรับร้านค้า TikTok Shop สหรัฐฯ 2 ร้านในหน้าเดียว รวมแดชบอร์ดจัดลำดับงานข้ามเขตเวลา กล่องข้อความสองภาษาพร้อมแปลอัตโนมัติและตรวจทานก่อนส่ง ระบบส่งภาพแบบไม่ซ้ำ (เชิญ 555 ราย ส่งชุดภาพ 46 ราย) ระบบให้คะแนนครีเอเตอร์รายสินค้า และงานอัตโนมัติ 11 ชุดที่ตรวจเช็กทุก 5 นาที',
-          metrics: ['2 ร้านค้า US · 142 คลิปส่งมอบ', 'ฟันเนลภาพ 555 → 46 ราย', 'คะแนนรายสินค้า 129 คู่', 'งานอัตโนมัติ 11 ชุด · รอบ 5 นาที'],
-          demoUrl: 'tk-opshub-en.html',
+          tag: 'ระบบบริหารหลายร้านค้า · งานครีเอเตอร์อัตโนมัติ',
+          title: 'Multi-Store Workbench · เวิร์กเบนช์บริหารหลายร้านค้า',
+          desc: 'ระบบปฏิบัติการบริหารครีเอเตอร์สำหรับทีมดูแลหลายร้านค้าในหน้าเดียว รวมแดชบอร์ดจัดลำดับงานประจำวัน กล่องข้อความสองภาษาพร้อมแปลอัตโนมัติและตรวจทานก่อนส่ง ระบบส่งภาพแบบไม่ซ้ำ (เชิญ 555 ราย ส่งชุดภาพ 46 ราย) ระบบให้คะแนนครีเอเตอร์รายสินค้า และงานอัตโนมัติ 11 ชุดที่ตรวจเช็กทุก 5 นาที',
+          metrics: ['หลายร้านค้า · 142 คลิปส่งมอบ', 'ฟันเนลภาพ 555 → 46 ราย', 'คะแนนรายสินค้า 129 คู่', 'งานอัตโนมัติ 11 ชุด · รอบ 5 นาที'],
+          demoUrl: 'multi-store-workbench-en.html',
           images: [
-            'tk-opshub-01-home.jpg',
-            'tk-opshub-02-inbox.jpg',
-            'tk-opshub-03-photo-collabs.jpg',
-            'tk-opshub-04-scoring.jpg',
-            'tk-opshub-05-content.jpg',
-            'tk-opshub-06-automation.jpg'
+            'workbench-01-home.jpg',
+            'workbench-02-inbox.jpg',
+            'workbench-03-photo-collabs.jpg',
+            'workbench-04-scoring.jpg',
+            'workbench-05-content.jpg',
+            'workbench-06-automation.jpg'
           ],
           summary: 'รวมการจัดลำดับงานประจำวัน กล่องข้อความครีเอเตอร์สองภาษา คลังภาพกันซ้ำ การประเมินครีเอเตอร์รายสินค้า การจับคู่คลิปส่งมอบ และงานซิงก์อัตโนมัติ 11 รายการไว้ในเว็บแอปเดียว',
           points: [
-            'ศูนย์จัดลำดับงานหลายร้าน: ติดตามคำขอสินค้าตัวอย่างใกล้หมดอายุใน 48 ชม. 175 รายการ (ใน 24 ชม. 127 รายการ) แชตพันธมิตรรอตอบ 46 รายการ บรีฟรอส่ง 27 รายการ และงานรับของเกิน 7 วันยังไม่ส่งคลิป 13 รายการ ครอบคลุมทั้งร้านที่ 1 (76 ดีล) และร้านที่ 2 (13 ดีล)',
+            'ศูนย์จัดลำดับงานหลายร้านค้า: ติดตามคำขอสินค้าตัวอย่างใกล้หมดอายุใน 48 ชม. 175 รายการ (ใน 24 ชม. 127 รายการ) แชตพันธมิตรรอตอบ 46 รายการ บรีฟรอส่ง 27 รายการ และงานรับของเกิน 7 วันยังไม่ส่งคลิป 13 รายการ ครอบคลุมทั้งร้าน A (76 ดีล) และร้าน B (13 ดีล)',
             'กล่องข้อความครีเอเตอร์สองภาษา: แปลข้อความภาษาอังกฤษเป็นจีนอัตโนมัติ พร้อมเทมเพลตร่างข้อความด่วน 4 แบบ แปลคำตอบเป็นภาษาอังกฤษที่เป็นธรรมชาติ และให้ทีมตรวจสอบก่อนกดส่ง พร้อมแสดงยอด GMV ($233.50) และอัตราการส่งมอบงาน (31.83%) ข้างแชต',
             'ฟันเนลความร่วมมือภาพและคลังสื่อกันซ้ำ: บริหารยอดเชิญ 555 ราย ตอบกลับ 73 ราย ตกลงรับภาพ 47 ราย และส่งชุดภาพแล้ว 46 ราย โดยมีคลังสื่อกลาง (พร้อมใช้ 15 ชุด จ่ายแล้ว 42 ชุด) กำหนด 1 ชุดต่อครีเอเตอร์เพื่อป้องกันภาพซ้ำ',
             'ระบบคะแนนรายสินค้าและงานอัตโนมัติ 11 ชุด: ประเมินผลระดับร้านค้า × ครีเอเตอร์ × สินค้า 129 คู่ด้วยตัวหารแบบยืดหยุ่นที่ไม่หักคะแนนเมื่อข้อมูลยังไม่ครบ พร้อมรันงานซิงก์และมอนิเตอร์ 11 ชุดทุก 5 นาที'
