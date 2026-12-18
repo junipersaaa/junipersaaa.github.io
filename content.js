@@ -207,17 +207,17 @@ window.SITE_CONTENT = {
           id: 'ops-analytics',
           plate: 'PLATE 05',
           year: '2025.10 – 2026.10',
-          tag: 'DATA WORKSPACE · CO-BUILT TOOL',
-          title: 'SEA Brand Operations Analytics Workspace (Co-Built)',
+          tag: 'DATA WORKSPACE · OPS BI',
+          title: 'SEA Brand Operations Analytics Workspace',
           desc: 'Co-designed an internal SEA brand-operations analytics & SOP hub with a colleague (engineering led by my teammate; I contributed business metric definitions, Thailand platform fee & co-funded voucher profit logic, Traffic/List conversion diagnostics, and 8 daily ops SOPs). Click to explore the interactive demo.',
-          metrics: ['5-Stage Analytics Flow', 'Co-Voucher Profit Model', '8 Team SOPs', 'Co-Built Demo'],
+          metrics: ['5-Stage Analytics Flow', 'Co-Voucher Profit Model', '8 Team SOPs', 'Interactive Demo'],
           demoUrl: 'ops-analytics-en.html',
           artBadge: 'OPS OS · 5-STAGE BI & SOP HUB',
           artStats: [
             { num: '5 Modules', lbl: 'SKU · Profit · Card BI · Video · Ads' },
             { num: 'P&L Sim', lbl: 'Co-voucher vs non-voucher margin' },
             { num: '8 SOPs', lbl: 'Daily patrol, pricing & risk control' },
-            { num: 'Co-Built', lbl: 'Business logic & SOPs by Juniper' }
+            { num: 'THB P&L', lbl: 'Business logic & SOPs by Juniper' }
           ],
           summary: 'Team-built analytics workspace unifying SKU mapping, THB profit modeling, Product Card BI, video/ad diagnostics, 8 operational SOPs, and structured daily logs.',
           points: [
@@ -543,17 +543,17 @@ window.SITE_CONTENT = {
           id: 'ops-analytics',
           plate: 'PLATE 05',
           year: '2025.10 – 2026.10',
-          tag: '数据分析工具 · 参与搭建',
-          title: '东南亚品牌运营数据分析与 SOP 工作台（参与搭建）',
+          tag: '数据分析工具 · 运营 BI',
+          title: '东南亚品牌运营数据分析与 SOP 工作台',
           desc: '在东南亚品牌出海团队期间与同事协作搭建的运营分析工作台（同事主导技术开发，本人深度参与经营口径梳理、泰国平台扣点与共资券利润模型校验、商品卡/素材诊断指标设计及 8 套日常 SOP 落地）。点击下方按钮可直接体验交互 Demo。',
-          metrics: ['5 大分析链路', '共资券利润模型', '8 套标准 SOP', '参与搭建 · 交互 Demo'],
+          metrics: ['5 大分析链路', '共资券利润模型', '8 套标准 SOP', '交互 Demo'],
           demoUrl: 'ops-analytics-cn.html',
           artBadge: 'OPS OS · 5 步数据分析与 SOP 工作台',
           artStats: [
             { num: '5 大模块', lbl: 'SKU / 利润 / 商品卡 / 视频 / 素材' },
             { num: '共资券测算', lbl: '实时对比补贴前后净利与 ROAS' },
             { num: '8 套 SOP', lbl: '巡检 / 巡价 / 复盘 / 履约风控' },
-            { num: '参与搭建', lbl: '业务口径、利润逻辑与 SOP 落地' }
+            { num: 'THB 口径', lbl: '业务口径、利润逻辑与 SOP 落地' }
           ],
           summary: '团队协作搭建的一站式东南亚品牌运营工作台，把原本分散在多张 Excel 里的利润测算、商品卡 BI、视频素材归因与每日巡检收口到同一套流程中。',
           points: [
@@ -875,17 +875,17 @@ window.SITE_CONTENT = {
           id: 'ops-analytics',
           plate: 'PLATE 05',
           year: '2025.10 – 2026.10',
-          tag: 'เครื่องมือวิเคราะห์ข้อมูล · ร่วมพัฒนา',
-          title: 'แดชบอร์ดวิเคราะห์ข้อมูลการตลาดและ SOP แบรนด์ SEA (ร่วมพัฒนา)',
+          tag: 'เครื่องมือวิเคราะห์ข้อมูล · OPS BI',
+          title: 'แดชบอร์ดวิเคราะห์ข้อมูลการตลาดและ SOP แบรนด์ SEA',
           desc: 'ร่วมออกแบบและพัฒนาเวิร์กสเปซวิเคราะห์ข้อมูลร่วมกับเพื่อนร่วมทีม (เพื่อนร่วมทีมนำด้านการพัฒนาโค้ด ส่วนฉันร่วมออกแบบตรรกะตัวชี้วัดธุรกิจ โมเดลกำไรและคูปองร่วมลงทุน เกณฑ์คัดกรองวิดีโอ/โฆษณา และวางคู่มือ SOP 8 ชุด) สามารถกดทดลองใช้งานเดโมได้ทันที',
-          metrics: ['ครบ 5 ขั้นตอนวิเคราะห์', 'โมเดลกำไรและคูปอง', 'คู่มือ SOP 8 ชุด', 'ร่วมพัฒนา · เดโมโต้ตอบ'],
+          metrics: ['ครบ 5 ขั้นตอนวิเคราะห์', 'โมเดลกำไรและคูปอง', 'คู่มือ SOP 8 ชุด', 'เดโมโต้ตอบ'],
           demoUrl: 'ops-analytics-en.html',
           artBadge: 'OPS OS · ระบบวิเคราะห์และ SOP 5 ขั้นตอน',
           artStats: [
             { num: '5 โมดูล', lbl: 'SKU · กำไร · การ์ดสินค้า · วิดีโอ · โฆษณา' },
             { num: 'จำลองกำไร', lbl: 'เทียบผลต่างคูปองร่วมลงทุนแบบเรียลไทม์' },
             { num: '8 SOP', lbl: 'ตรวจร้าน เช็กราคา รีวิว และคุมความเสี่ยง' },
-            { num: 'ร่วมพัฒนา', lbl: 'ออกแบบตรรกะธุรกิจและวางระบบ SOP' }
+            { num: 'THB P&L', lbl: 'ออกแบบตรรกะธุรกิจและวางระบบ SOP' }
           ],
           summary: 'เวิร์กสเปซวิเคราะห์ข้อมูลที่ร่วมพัฒนากับทีมเพื่อรวมการคำนวณกำไร สินค้าการ์ด วิดีโอ โฆษณา และรายงานประจำวันไว้ในระบบเดียว',
           points: [
