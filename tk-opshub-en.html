@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TK OpsHub · Multi-Store US TikTok Affiliate & Automation Workbench</title>
+<meta name="description" content="End-to-end multi-store US TikTok Shop affiliate operations hub: priority action queue, bilingual creator inbox, deduplicated photo-collab asset pool, evidence-based creator scoring, deliverable matching, and 11 automated background jobs.">
+<style>
+:root{--sb:#0c342e;--sb2:#134c42;--sb-ink:#d8ece7;--accent:#0e7a5f;--accent-soft:#e8f5f1;--bg:#f4f7f6;--card:#ffffff;--ink:#13201e;--mut:#60706c;--rule:#e2eae7;--warn-bg:#fff8e6;--warn-ink:#9a5b13;--warn-bd:#f5dca0;--red:#c23b2b;--red-bg:#fdeeed}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;display:flex;min-height:100vh}
+.sidebar{width:232px;background:var(--sb);color:var(--sb-ink);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh}
+.brand{padding:18px 18px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand-dot{width:24px;height:24px;border-radius:50%;border:5px solid #22c58b;flex-shrink:0}
+.brand b{font-size:16px;color:#fff;letter-spacing:.01em}
+.brand small{display:block;font-size:11px;color:#8bb4ab}
+.nav{padding:10px;flex:1;overflow-y:auto}
+.nav button{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:4px;border:0;border-radius:8px;background:transparent;color:var(--sb-ink);font:500 13.5px/1.25 inherit;cursor:pointer;text-align:left;transition:background .15s}
+.nav button:hover{background:rgba(255,255,255,.07)}
+.nav button.active{background:var(--sb2);color:#fff;font-weight:600}
+.nav .ic{width:18px;text-align:center;opacity:.85}
+.nav .sub{display:block;font-size:11px;color:#8bb4ab;font-weight:400;margin-top:2px}
+.nav .bdg{margin-left:auto;background:#e08a28;color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}
+.sb-foot{padding:12px 14px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:#8bb4ab}
+.sb-foot a{color:#7ee2be;text-decoration:none;font-weight:600;display:block;margin-bottom:6px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{height:52px;background:var(--card);border-bottom:1px solid var(--rule);padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:20}
+.crumb{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.crumb b{color:var(--ink)}
+.mob-menu{display:none;border:1px solid var(--rule);background:var(--card);border-radius:6px;padding:5px 10px;font-size:13px;cursor:pointer}
+.content{padding:22px 24px 40px;max-width:1360px;width:100%;margin:0 auto}
+.view{display:none}.view.active{display:block}
+.vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.vhead h1{margin:0;font-size:22px;font-weight:700;line-height:1.2}
+.vhead p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.banner-warn{background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn-ink);padding:10px 14px;border-radius:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.kpi.hi{background:var(--sb);color:#fff;border-color:var(--sb)}
+.kpi.hi .kt,.kpi.hi .ks{color:#b6dad0}
+.kt{font-size:12.5px;color:var(--mut);font-weight:600}
+.kn{font-size:28px;font-weight:700;line-height:1.2;margin:6px 0 4px}
+.ks{font-size:11.5px;color:var(--mut)}
+.grid-home{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.card h2{margin:0 0 12px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.pill{border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer}
+.pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;padding:6px 12px;border-radius:6px;font:600 12.5px/1.2 inherit;cursor:pointer}
+.btn.sec{background:var(--card);color:var(--ink);border-color:var(--rule)}
+.btn.sec:hover{background:var(--bg)}
+.btn.sm{padding:4px 9px;font-size:12px}
+select,input[type=text],textarea{border:1px solid var(--rule);border-radius:6px;padding:7px 10px;font:13px/1.4 inherit;color:var(--ink);background:var(--card)}
+.qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--rule);flex-wrap:wrap}
+.qtag{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:5px;background:var(--accent-soft);color:var(--accent);flex-shrink:0}
+.qtag.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.qtag.red{background:var(--red-bg);color:var(--red)}
+.store-box{border:1px solid var(--rule);border-radius:8px;padding:12px;margin-bottom:10px;background:var(--bg)}
+.store-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;text-align:center}
+.store-stats div{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:7px 4px}
+.store-stats b{display:block;font-size:16px}
+.store-stats span{font-size:11px;color:var(--mut)}
+/* Inbox 3-col */
+.inbox-grid{display:grid;grid-template-columns:260px minmax(0,1fr) 250px;gap:12px;align-items:start}
+.titem{padding:11px;border:1px solid var(--rule);border-radius:8px;margin-bottom:8px;cursor:pointer;background:var(--card)}
+.titem.on{border-color:var(--accent);background:var(--accent-soft)}
+.chat-box{min-height:220px;max-height:320px;overflow-y:auto;padding:12px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 12px;border-radius:8px;font-size:13px;background:var(--card);border:1px solid var(--rule)}
+.msg.me{align-self:flex-end;background:var(--accent-soft);border-color:#bfe2d7}
+.msg .cn{margin-top:5px;padding-top:5px;border-top:1px dashed var(--rule);color:var(--mut);font-size:12px}
+/* Tables */
+.tblwrap{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600;color:var(--mut);white-space:nowrap}
+.funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px;margin-bottom:14px}
+.fbox{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px}
+.fbox b{display:block;font-size:24px;color:var(--ink)}
+.fbox span{font-size:12px;color:var(--mut)}
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.job{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px}
+.jtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.jmeta{font-size:12px;color:var(--mut);margin-bottom:10px;line-height:1.6}
+.ev-drawer{margin-top:12px;padding:12px 14px;border-radius:8px;background:var(--accent-soft);border:1px solid #bfe2d7;font-size:13px;display:none}
+.ev-drawer.show{display:block}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.gcard{background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden;cursor:zoom-in}
+.gcard img{width:100%;height:auto;display:block;border-bottom:1px solid var(--rule)}
+.gcard .gcap{padding:12px 14px}
+.gcard .gcap b{display:block;font-size:14px;margin-bottom:3px}
+.gcard .gcap span{font-size:12.5px;color:var(--mut)}
+.lb{position:fixed;inset:0;background:rgba(8,22,19,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:99;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:96vw;max-height:92vh;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+@media(max-width:960px){
+  .sidebar{position:fixed;left:-250px;z-index:50;transition:left .2s}.sidebar.open{left:0}
+  .mob-menu{display:inline-block}
+  .grid-home,.inbox-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div><b>TK OpsHub</b><small>US Multi-Store Affiliate Hub</small></div>
+  </div>
+  <nav class="nav" id="nav"></nav>
+  <div class="sb-foot">
+    <a href="index.html">← Back to Portfolio</a>
+    <div>Juniper Zhu · juniperzhu50@gmail.com</div>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="crumb">
+      <button type="button" class="mob-menu" id="mobBtn">☰</button>
+      <span>TK OpsHub</span> / <b id="crumbCur">Home</b>
+    </div>
+    <div class="crumb"><span>2026-12-18 BJT</span></div>
+  </header>
+
+  <main class="content">
+    <!-- VIEW 1: HOME -->
+    <section class="view active" id="v-home">
+      <div class="vhead">
+        <div><h1>Operations Home</h1><p>Lead View · Dual-Store Collabs & Team Progress</p></div>
+        <button type="button" class="btn sec" onclick="go('gallery')">Live Screens ↗</button>
+      </div>
+      <div class="banner-warn">
+        <span>● US Store B affiliate inbox missing read scope (check sync health on the right)</span>
+        <button type="button" class="btn sm sec" onclick="go('auto')">Sync Healthy · 5-Min Patrol</button>
+      </div>
+      <div class="kpis" id="homeKpis"></div>
+      <div class="grid-home">
+        <div class="card">
+          <h2><span>Action Required (<span id="qCount">0</span>)</span>
+            <select id="storeSel"><option value="all">All Stores</option><option value="A">US Store A</option><option value="B">US Store B</option></select>
+          </h2>
+          <div class="pills" id="qTabs"></div>
+          <div id="qList"></div>
+        </div>
+        <div class="card">
+          <h2>Dual-Store Progress</h2>
+          <div class="store-box">
+            <div style="display:flex;justify-content:space-between"><b>US Store A</b><span style="color:var(--mut);font-size:12px">76 collabs</span></div>
+            <div class="store-stats">
+              <div><b>5</b><span>In Transit</span></div>
+              <div><b>27</b><span>Need Brief</span></div>
+              <div><b>4</b><span>Awaiting Post</span></div>
+              <div><b>38</b><span>Posted</span></div>
+            </div>
+          </div>
+          <div class="store-box">
+            <div style="display:flex;justify-content:space-between"><b>US Store B</b><span style="color:var(--mut);font-size:12px">13 collabs</span></div>
+            <div class="store-stats">
+              <div><b>0</b><span>In Transit</span></div>
+              <div><b>0</b><span>Need Brief</span></div>
+              <div><b>0</b><span>Awaiting Post</span></div>
+              <div><b>1</b><span>Posted</span></div>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--mut);margin:6px 0 0">Delivery timestamps in BJT; post dates synced to latest PST publish logs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: INBOX -->
+    <section class="view" id="v-inbox">
+      <div class="vhead"><div><h1>Creator Inbox</h1><p>Store A · Auto EN→CN reading + one-click CN→EN reply drafts</p></div></div>
+      <div class="pills" id="inboxFilters"></div>
+      <div class="inbox-grid">
+        <div class="card" style="padding:10px" id="threadList"></div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div><b id="chatHandle" style="font-size:15px"></b> <span id="chatTag" class="qtag" style="margin-left:6px"></span></div>
+            <span id="chatStatus" class="qtag warn"></span>
+          </div>
+          <div class="chat-box" id="chatBox"></div>
+          <div style="font-weight:700;font-size:12.5px;margin-bottom:6px">Reply Draft</div>
+          <div class="pills" id="quickChips"></div>
+          <div style="display:flex;gap:8px;margin-bottom:8px">
+            <input type="text" id="cnDraft" style="flex:1" placeholder="Type a quick Chinese reply note and translate to natural US English…">
+            <button type="button" class="btn sec" id="btnTrans">Translate to EN</button>
+          </div>
+          <textarea id="enDraft" rows="2" style="width:100%;margin-bottom:8px">Thanks for getting back to us! We'll take a look and follow up here.</textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:12px;color:var(--mut)">Human-reviewed send · prevents accidental bulk blasts</span>
+            <button type="button" class="btn" id="btnSend">Send to Creator</button>
+          </div>
+        </div>
+        <div class="card" id="creatorSide"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PHOTO COLLABS -->
+    <section class="view" id="v-photo">
+      <div class="vhead"><div><h1>SPU-01 Photo Collaboration Board</h1><p>Deduplicated by creator handle · 1 unique asset pack per creator</p></div></div>
+      <div class="funnel" id="photoFunnel"></div>
+      <div class="card" style="margin-bottom:14px;background:var(--accent-soft);border-color:#bfe2d7">
+        <b>Deduplicated Asset Pool</b>
+        <p style="margin:4px 0 0;font-size:13px;color:var(--ink)">15 packs available · 42 assigned · 0 waiting for pack · covers 15 more creators (1 unique pack per creator by asset ID & theme).</p>
+      </div>
+      <div class="pills" id="photoChips"></div>
+      <div class="tblwrap"><table><thead><tr><th>Creator</th><th>Next Action</th><th>Batch / Reply Time</th><th>Asset / Dispatch</th><th>Action</th></tr></thead><tbody id="photoBody"></tbody></table></div>
+    </section>
+
+    <!-- VIEW 4: SCORING -->
+    <section class="view" id="v-scoring">
+      <div class="vhead"><div><h1>Product-Level Creator Scoring</h1><p>Scored per Store × Creator × Product · Missing data is never penalized</p></div></div>
+      <div class="kpis" id="scoreKpis"></div>
+      <div class="banner-warn" style="background:var(--accent-soft);border-color:#bfe2d7;color:var(--ink)">Review evidence before re-booking: e.g. 48.3 / 75 means 75 available points had data; missing fields do not penalize the creator.</div>
+      <div class="tblwrap"><table><thead><tr><th>Product & Creator</th><th>Score / Evidence</th><th>Posts & Collabs</th><th>Views & Clicks</th><th>CTR</th><th>Orders</th><th>GMV</th></tr></thead><tbody id="scoreBody"></tbody></table></div>
+      <div class="ev-drawer" id="evDrawer"></div>
+    </section>
+
+    <!-- VIEW 5: CONTENT -->
+    <section class="view" id="v-content">
+      <div class="vhead"><div><h1>Creator Deliverables Hub</h1><p>142 tracked videos · Auto-ingested & matched to collaboration IDs</p></div></div>
+      <div class="pills" id="contentFilters"></div>
+      <div class="tblwrap"><table><thead><tr><th>Creator</th><th>Product</th><th>Store</th><th>Published (PST)</th><th>Match Status</th><th>Action</th></tr></thead><tbody id="contentBody"></tbody></table></div>
+    </section>
+
+    <!-- VIEW 6: AUTOMATION -->
+    <section class="view" id="v-auto">
+      <div class="vhead"><div><h1>Automation Center · Job Overview</h1><p>Patrolled every 5 minutes · 11 scheduled & real-time listener jobs</p></div></div>
+      <div class="kpis" id="autoKpis"></div>
+      <div class="jobs" id="jobGrid"></div>
+    </section>
+
+    <!-- VIEW 7: GALLERY -->
+    <section class="view" id="v-gallery">
+      <div class="vhead"><div><h1>TK OpsHub Production Interface Gallery</h1><p>Click any screen to inspect full-size details across all 6 operational modules.</p></div></div>
+      <div class="gal" id="galGrid"></div>
+    </section>
+  </main>
+</div>
+
+<div class="lb" id="lb"><img id="lbImg" alt=""></div>
+
+<script>
+const T = {"htmlLang":"en","title":"TK OpsHub · Multi-Store US TikTok Affiliate & Automation Workbench","desc":"End-to-end multi-store US TikTok Shop affiliate operations hub: priority action queue, bilingual creator inbox, deduplicated photo-collab asset pool, evidence-based creator scoring, deliverable matching, and 11 automated background jobs.","backText":"← Back to Portfolio","dateTag":"2026-12-18 BJT","nav":[{"id":"home","icon":"⊞","label":"Home","sub":"Today's Work"},{"id":"inbox","icon":"✉","label":"Inbox","sub":"Creator Messages","badge":"46"},{"id":"photo","icon":"▣","label":"Photo Collabs","sub":"Campaign Board","badge":"26"},{"id":"scoring","icon":"◈","label":"Creator Hub","sub":"Product Scoring"},{"id":"content","icon":"▶","label":"Content Hub","sub":"Deliverables"},{"id":"auto","icon":"↻","label":"Automation","sub":"Job Overview"},{"id":"gallery","icon":"◫","label":"Live Screens","sub":"6 Module Views"}],"sidebarNote":"US Multi-Store Affiliate Hub","contactBar":"Juniper Zhu · juniperzhu50@gmail.com","homeTitle":"Operations Home","homeSub":"Lead View · Dual-Store Collabs & Team Progress","homeAlert":"US Store B affiliate inbox missing read scope (check sync health on the right)","homeAlertBtn":"Sync Healthy · 5-Min Patrol","homeKpis":[{"n":"175","t":"Expiring in 48h","s":"Store A samples · 127 due in 24h","hi":true},{"n":"46","t":"Affiliate Replies","s":"Store A · 30 unassigned"},{"n":"2","t":"Unreplied Emails","s":"Last 30 days · read-only watch"},{"n":"27","t":"Briefs Pending","s":"Delivered or send retry"},{"n":"13","t":"7+ Days Post-Delivery","s":"No video yet · follow up"}],"queueTitle":"Action Required","queueTabs":["Priority","Assigned to Me","Shared Queue","All Tasks"],"storeFilterAll":"All Stores","btnMarkDone":"Mark Done","btnDone":"Done","dualTitle":"Dual-Store Progress","dualCol":["In Transit","Need Brief","Awaiting Post","Posted"],"dualFoot":"Delivery timestamps in BJT; post dates synced to latest PST publish logs.","inboxTitle":"Creator Inbox","inboxSub":"Store A · Auto EN→CN reading + one-click CN→EN reply drafts","inboxFilters":["All Pending","Awaiting My Reply","Unclaimed"],"draftTitle":"Reply Draft","quickChips":[{"label":"Accept","cn":"已锁定主力款样品名额，请确认收件地址。","en":"Thanks for getting back to us! We have reserved a flagship sample for you—could you confirm your shipping address?"},{"label":"Decline","cn":"本轮排期已满，下轮活动优先邀请。","en":"Thank you for reaching out! Our current campaign wave is full, and we would love to keep you in mind for the next round."},{"label":"Thank","cn":"非常感谢回复，我们将尽快跟进。","en":"Thanks so much for the quick reply! We will review and follow up shortly."},{"label":"Follow Up","cn":"请问预计哪天可以发布体验视频？","en":"Quick follow-up—do you have an estimated posting date for the review video?"}],"cnPlaceholder":"Type a quick Chinese reply note and translate to natural US English…","btnTranslate":"Translate to EN","btnSend":"Send to Creator","sendNote":"Human-reviewed send · prevents accidental bulk blasts","profileTitle":"Creator Snapshot","gmvLbl":"Creator GMV","fulfillLbl":"Fulfillment Rate","sampleTitle":"Sample Request","photoTitle":"SPU-01 Photo Collaboration Board","photoSub":"Deduplicated by creator handle · 1 unique asset pack per creator","photoFunnel":[["555","Invited"],["73","Replied"],["47","Opted In"],["46","Assets Sent"],["0","Posts Logged"],["—","Order Creators"],["—","Ad Codes"]],"assetPoolTitle":"Deduplicated Asset Pool","assetPoolDesc":"15 packs available · 42 assigned · 0 waiting for pack · covers 15 more creators (1 unique pack per creator by asset ID & theme).","photoChips":["All","Needs Human","Asked Sample","Verify Delivery"],"photoCols":["Creator","Next Action","Batch / Reply Time","Asset / Dispatch","Action"],"btnAdvancePhoto":"Verify","scoreTitle":"Product-Level Creator Scoring","scoreSub":"Scored per Store × Creator × Product · Missing data is never penalized","scoreKpis":[["129","Store × Creator × SKU","Scored separately per SKU"],["71","With Evidence","Weighted only on available metrics"],["11","Content Audited","Flagship sample reviews"],["16","Attributed Orders","Verified product deliverables"]],"scoreRule":"Review evidence before re-booking: e.g. 48.3 / 75 means 75 available points had data; missing fields do not penalize the creator.","scoreCols":["Product & Creator","Score / Evidence","Posts & Collabs","Views & Clicks","CTR","Orders","GMV"],"btnEvidence":"Evidence","contentTitle":"Creator Deliverables Hub","contentSub":"142 tracked videos · Auto-ingested & matched to collaboration IDs","contentFilterAll":"All Status","contentFilterPending":"Unmatched","contentFilterLinked":"Matched","contentCols":["Creator","Product","Store","Published (PST)","Match Status","Action"],"btnLinkCoop":"Match Collab","btnLinked":"Matched","autoTitle":"Automation Center · Job Overview","autoSub":"Patrolled every 5 minutes · 11 scheduled & real-time listener jobs","autoKpis":["Daily Jobs","Running","Paused","Alerts"],"btnPause":"Pause","btnResume":"Resume","btnRunNow":"Run Now","statusRun":"Running","statusOk":"Last OK","statusPaused":"Paused","galleryTitle":"TK OpsHub Production Interface Gallery","gallerySub":"Click any screen to inspect full-size details across all 6 operational modules.","galleryCaps":[["01-home","Operations Home · Daily Triage","5 alert KPI cards + priority action queue + dual-store US progress"],["02-inbox","Creator Inbox · Bilingual Drafting","Auto EN→CN reading + one-click CN→EN drafts + creator GMV & fulfillment card"],["03-photo-collabs","Photo Collab Funnel & Asset Pool","555→73→47→46 funnel + deduplicated 1-pack-per-creator allocator"],["04-scoring","Product-Level Creator Scoring","Store × Creator × SKU scoring with non-penalizing evidence denominators"],["05-content","Deliverables & Content Library","142 synced videos, unmatched alerts, script & viral asset libraries"],["06-automation","Automation Center · 11 Jobs","11 scheduled syncs & real-time listeners checked every 5 minutes"]]};
+const S = {"tasks":[{"id":1,"tag":"Email","title":"Creator A","sub":"No direct reply · 150h elapsed","store":"US Store A","prio":"Urgent","owner":"BD-A","bucket":"mine","done":false},{"id":2,"tag":"Email","title":"Creator B","sub":"No direct reply · 84h elapsed","store":"US Store A","prio":"Urgent","owner":"BD-A","bucket":"mine","done":false},{"id":3,"tag":"Sample","title":"@creator_01 · SPU-01 Home Hero","sub":"Store A · ~1h left · Pending approval","store":"US Store A","prio":"Due Today","owner":"Shared","bucket":"public","done":false},{"id":4,"tag":"Sample","title":"@creator_02 · SPU-01 Home Hero","sub":"Store A · ~1h left · Pending approval","store":"US Store A","prio":"Due Today","owner":"Shared","bucket":"public","done":false},{"id":5,"tag":"Brief","title":"@creator_09 · SPU-02 Daily SKU","sub":"Store B · Delivered, ready for Brief","store":"US Store B","prio":"Pending","owner":"Mine","bucket":"mine","done":false}],"threads":[{"id":"u1","handle":"@demo_user_01","status":"Awaiting My Reply","tag":"Review Needed","time":"12-18 06:15","preview":"Ofcourse","gmv":"$233.50","fulfill":"31.83%","sku":"SPU-01 Hero SKU","skuSub":"Cream · Std · Processed","msgs":[{"from":"creator","time":"12-15 18:10","en":"The product quality looks solid. If it fits well I can film an authentic review within 5 days of delivery.","cn":"中译：产品质感很不错，如果合适我可以在收到产品的前 5 天拍一条真实使用体验视频。"},{"from":"me","time":"12-15 18:27","en":"Thanks so much for taking the time to get back to me!","cn":""},{"from":"creator","time":"12-18 06:15","en":"Ofcourse","cn":"中译：当然"}]},{"id":"u2","handle":"@demo_user_02","status":"Unclaimed","tag":"Photo Opt-In","time":"12-18 05:33","preview":"Hi! Yes, I would love to receive the photo set…","gmv":"$412.80","fulfill":"46.20%","sku":"SPU-01 Photo Pack","skuSub":"Ready to assign Post 34","msgs":[{"from":"creator","time":"12-18 05:33","en":"Hi! Yes, I would love to receive the photo set and post a carousel this week!","cn":"中译：嗨！是的，我很乐意收到照片集，这周可以发一条图文帖！"}]},{"id":"u3","handle":"@demo_user_04","status":"Awaiting My Reply","tag":"Product Feedback","time":"12-18 04:51","preview":"Hi yes! I received the item and filmed today…","gmv":"$189.00","fulfill":"58.00%","sku":"SPU-02 Daily SKU","skuSub":"Delivered · Video pending","msgs":[{"from":"creator","time":"12-18 04:51","en":"Hi yes! I received the item and filmed a quick demo today. Will upload tonight!","cn":"中译：嗨，是的！我收到了物品，今天拍了一条实测视频，今晚上传！"}]},{"id":"u4","handle":"@demo_user_05","status":"Unclaimed","tag":"Inbound Pitch","time":"12-18 04:38","preview":"Hello! I really love this home item…","gmv":"$620.40","fulfill":"64.50%","sku":"SPU-01 Hero SKU","skuSub":"High fulfillment · Priority lead","msgs":[{"from":"creator","time":"12-18 04:38","en":"Hello! I really love this home item and would love to collaborate on a showcase video.","cn":"中译：你好！很喜欢这款居家单品，希望能合作拍一条挂车体验视频。"}]}],"photos":[{"id":"p1","handle":"@demo_creator_03","note":"No prior collab","next":"Verify Receipt","reason":"Opted In","batch":"Active · 12-17 10:37","asset":"Post 31 · 1 dispatch logged","filter":"Verify Delivery","done":false},{"id":"p2","handle":"@demo_creator_04","note":"No prior collab","next":"Manual Reply","reason":"Other Reply","batch":"Active · 12-18 05:33","asset":"Unassigned pack","filter":"Needs Human","done":false},{"id":"p3","handle":"@demo_creator_07","note":"In master CRM","next":"Route to Sample","reason":"Asked Sample","batch":"Wave B · 12-17 21:14","asset":"Send after delivery","filter":"Asked Sample","done":false},{"id":"p4","handle":"@demo_creator_11","note":"Collab linked","next":"Manual Reply","reason":"Confirm Tags","batch":"Wave A · 12-18 03:40","asset":"Post 28 · Dispatched","filter":"Needs Human","done":false}],"scores":[{"prod":"SPU-01 Hero SKU","store":"Store A","handle":"@demo_star_01","score":"48.3 / 75","cov":"75/100 evidence · Unranked","posts":"2 videos","rel":"2 matched · 1 collab","views":"1,323","clicks":"180 clicks","ctr":"13.61%","orders":2,"gmv":"$49.30","evidence":"Click & conversion score (35/45) + content audit (13.3/30). Repeat-order dimension lacks data so it is excluded from denominator (no penalty)."},{"prod":"SPU-01 Hero SKU","store":"Store A","handle":"@demo_star_02","score":"18.8 / 75","cov":"75/100 evidence · Unranked","posts":"1 video","rel":"1 matched · 1 collab","views":"2,233","clicks":"83 clicks","ctr":"3.72%","orders":0,"gmv":"$0.00","evidence":"Solid reach (8.8/25), weak click-to-order (0/20), content audit (10/30). Recommend hook iteration before re-booking."},{"prod":"SPU-02 Daily SKU","store":"Store A","handle":"@demo_star_03","score":"47.1 / 55","cov":"55/100 evidence · Unranked","posts":"2 videos","rel":"Unmatched · 0 linked","views":"5,514","clicks":"169 clicks","ctr":"3.06%","orders":6,"gmv":"$104.84","evidence":"Strong attributed orders (6 orders / $104.84 -> 38/40) + steady reach (9.1/15). Content audit pending so denominator is 55—high priority for re-booking."},{"prod":"SPU-03 Seasonal","store":"Store B","handle":"@demo_star_08","score":"41.5 / 55","cov":"55/100 evidence · Re-book","posts":"1 video","rel":"1 matched · 1 collab","views":"3,890","clicks":"204 clicks","ctr":"5.24%","orders":4,"gmv":"$78.60","evidence":"5.24% CTR outperforms category baseline with 4 orders on first cut—request Spark Ads auth code to scale."}],"videos":[{"id":"v1","handle":"@demo_vid_01","sku":"SPU-03 Seasonal SKU","store":"US Store A","time":"2026-12-05 22:25","matched":false},{"id":"v2","handle":"@demo_vid_02","sku":"SPU-01 Home Hero","store":"US Store A","time":"2026-12-05 16:13","matched":true},{"id":"v3","handle":"@demo_vid_03","sku":"SPU-01 Home Hero","store":"US Store A","time":"2026-12-05 15:08","matched":true},{"id":"v4","handle":"@demo_vid_04","sku":"SPU-02 High-Repeat","store":"US Store A","time":"2026-12-05 15:01","matched":false},{"id":"v5","handle":"@demo_vid_05","sku":"SPU-01 Home Hero","store":"US Store B","time":"2026-12-05 14:37","matched":true},{"id":"v6","handle":"@demo_vid_06","sku":"SPU-02 High-Repeat","store":"US Store A","time":"2026-12-05 13:27","matched":false}],"jobs":[{"id":"j1","name":"Hero Sample Reply Sync","last":"2026-12-18 09:01:12","next":"Every 15 min","state":"ok"},{"id":"j2","name":"Creator Email Sync","last":"2026-12-18 09:11:59","next":"Every 5 min","state":"ok"},{"id":"j3","name":"Lark Reply Listener","last":"2026-12-15 18:05:10","next":"Daemon","state":"running"},{"id":"j4","name":"Store A Ad-Code Listener","last":"2026-12-12 15:44:03","next":"Daemon","state":"running"},{"id":"j5","name":"Store A Brief Listener","last":"2026-12-15 18:05:02","next":"Daemon","state":"running"},{"id":"j6","name":"Store A Brief Dispatcher","last":"2026-12-18 09:00:01","next":"Daily 09:00","state":"ok"},{"id":"j7","name":"Store A Affiliate Inbox & Photo Ops","last":"2026-12-18 09:11:09","next":"Every 5 min","state":"running"},{"id":"j8","name":"Post-Approval Auto Invite","last":"2026-12-18 09:13:20","next":"Event Trigger","state":"running"},{"id":"j9","name":"Dual-Store KPI Sync","last":"2026-12-17 10:15:01","next":"Daily 10:15","state":"ok"}]};
+const IMG_PREFIX = "";
+let curView = 'home', qTab = 0, storeF = 'all', inboxF = 0, curThread = S.threads[0].id, photoF = 0, contentF = 'all';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function renderNav() {
+  $('nav').innerHTML = T.nav.map(n => `<button type="button" class="${n.id===curView?'active':''}" onclick="go('${n.id}')">
+    <span class="ic">${n.icon}</span>
+    <span>${esc(n.label)}<span class="sub">${esc(n.sub)}</span></span>
+    ${n.badge ? `<span class="bdg">${n.badge}</span>` : ''}
+  </button>`).join('');
+}
+
+function go(id) {
+  curView = id;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'v-' + id));
+  const item = T.nav.find(n => n.id === id);
+  $('crumbCur').textContent = item ? item.label + ' · ' + item.sub : id;
+  $('sidebar').classList.remove('open');
+  renderNav();
+}
+$('mobBtn').onclick = () => $('sidebar').classList.toggle('open');
+
+// HOME
+function renderHome() {
+  $('homeKpis').innerHTML = T.homeKpis.map(k => `<div class="kpi ${k.hi?'hi':''}"><div class="kt">${esc(k.t)}</div><div class="kn">${esc(k.n)}</div><div class="ks">${esc(k.s)}</div></div>`).join('');
+  $('qTabs').innerHTML = T.queueTabs.map((lbl,i) => `<button type="button" class="pill ${i===qTab?'on':''}" onclick="qTab=${i};renderHome()">${esc(lbl)}</button>`).join('');
+  const list = S.tasks.filter(t => {
+    if (storeF === 'A' && !t.store.includes('A')) return false;
+    if (storeF === 'B' && !t.store.includes('B')) return false;
+    if (qTab === 1 && t.bucket !== 'mine') return false;
+    if (qTab === 2 && t.bucket !== 'public') return false;
+    return true;
+  });
+  $('qCount').textContent = list.filter(t => !t.done).length;
+  $('qList').innerHTML = list.map(t => `<div class="qrow" style="opacity:${t.done?.45:1}">
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <span class="qtag ${t.prio.includes('急')||t.prio==='Urgent'?'red':'warn'}">${esc(t.tag)}</span>
+      <div><b>${esc(t.title)}</b><div style="font-size:12px;color:var(--mut)">${esc(t.sub)}</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:12px;color:var(--mut)">${esc(t.prio)} · ${esc(t.owner)}</span>
+      <button type="button" class="btn sm ${t.done?'sec':''}" onclick="toggleTask(${t.id})">${t.done?T.btnDone:T.btnMarkDone}</button>
+    </div>
+  </div>`).join('');
+}
+window.toggleTask = id => { const t = S.tasks.find(x => x.id === id); if (t) { t.done = !t.done; renderHome(); } };
+$('storeSel').onchange = e => { storeF = e.target.value; renderHome(); };
+
+// INBOX
+function renderInbox() {
+  $('inboxFilters').innerHTML = T.inboxFilters.map((lbl,i) => `<button type="button" class="pill ${i===inboxF?'on':''}" onclick="inboxF=${i};renderInbox()">${esc(lbl)}</button>`).join('');
+  const list = S.threads.filter(t => inboxF === 0 || (inboxF === 1 && t.status === T.inboxFilters[1]) || (inboxF === 2 && t.status === T.inboxFilters[2]));
+  if (!list.find(x => x.id === curThread) && list.length) curThread = list[0].id;
+  $('threadList').innerHTML = list.map(t => `<div class="titem ${t.id===curThread?'on':''}" onclick="curThread='${t.id}';renderInbox()">
+    <div style="display:flex;justify-content:space-between"><b>${esc(t.handle)}</b><span style="font-size:11px;color:var(--mut)">${esc(t.time)}</span></div>
+    <div style="font-size:12px;color:var(--mut);margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.preview)}</div>
+    <span class="qtag warn">${esc(t.status)}</span>
+  </div>`).join('');
+  const cur = S.threads.find(x => x.id === curThread) || S.threads[0];
+  $('chatHandle').textContent = cur.handle;
+  $('chatTag').textContent = cur.tag;
+  $('chatStatus').textContent = cur.status;
+  $('chatBox').innerHTML = cur.msgs.map(m => `<div class="msg ${m.from==='me'?'me':''}">
+    <div style="font-size:11px;color:var(--mut);margin-bottom:3px">${m.from==='me'?'Ops Team':esc(cur.handle)} · ${esc(m.time)}</div>
+    <div>${esc(m.en)}</div>
+    ${m.cn ? `<div class="cn">${esc(m.cn)}</div>` : ''}
+  </div>`).join('');
+  $('quickChips').innerHTML = T.quickChips.map((c,i) => `<button type="button" class="pill" onclick="applyChip(${i})">${esc(c.label)}</button>`).join('');
+  $('creatorSide').innerHTML = `<h2 style="margin-bottom:10px">${T.profileTitle}</h2>
+    <div class="store-stats" style="grid-template-columns:1fr 1fr;margin-bottom:12px">
+      <div><b>${esc(cur.gmv)}</b><span>${T.gmvLbl}</span></div>
+      <div><b>${esc(cur.fulfill)}</b><span>${T.fulfillLbl}</span></div>
+    </div>
+    <div style="font-weight:700;font-size:12.5px;margin-bottom:6px">${T.sampleTitle}</div>
+    <div class="store-box" style="margin:0"><b>${esc(cur.sku)}</b><div style="font-size:12px;color:var(--mut);margin-top:3px">${esc(cur.skuSub)}</div></div>`;
+}
+window.applyChip = i => { $('cnDraft').value = T.quickChips[i].cn; $('enDraft').value = T.quickChips[i].en; };
+$('btnTrans').onclick = () => {
+  const txt = $('cnDraft').value.trim();
+  if (!txt) return;
+  const hit = T.quickChips.find(c => txt.includes(c.label));
+  $('enDraft').value = hit ? hit.en : "Thanks so much for your reply! We've noted your update (" + txt.slice(0,30) + ") and will follow up right away.";
+};
+$('btnSend').onclick = () => {
+  const txt = $('enDraft').value.trim();
+  if (!txt) return;
+  const cur = S.threads.find(x => x.id === curThread);
+  if (cur) { cur.msgs.push({ from: 'me', time: 'Just now', en: txt, cn: '' }); $('enDraft').value = ''; $('cnDraft').value = ''; renderInbox(); }
+};
+
+// PHOTO
+function renderPhoto() {
+  $('photoFunnel').innerHTML = T.photoFunnel.map(([n,l]) => `<div class="fbox"><span>${esc(l)}</span><b>${esc(n)}</b></div>`).join('');
+  $('photoChips').innerHTML = T.photoChips.map((lbl,i) => `<button type="button" class="pill ${i===photoF?'on':''}" onclick="photoF=${i};renderPhoto()">${esc(lbl)}</button>`).join('');
+  const list = S.photos.filter(p => photoF === 0 || p.filter === T.photoChips[photoF]);
+  $('photoBody').innerHTML = list.map(p => `<tr>
+    <td><b>${esc(p.handle)}</b><div style="font-size:11.5px;color:var(--mut)">${esc(p.note)}</div></td>
+    <td><span class="qtag ${p.done?'':'warn'}">${esc(p.done?T.btnDone:p.next)}</span><div style="font-size:11.5px;color:var(--mut);margin-top:3px">${esc(p.reason)}</div></td>
+    <td>${esc(p.batch)}</td>
+    <td>${esc(p.asset)}</td>
+    <td><button type="button" class="btn sm sec" onclick="togglePhoto('${p.id}')">${p.done?T.btnDone:T.btnAdvancePhoto}</button></td>
+  </tr>`).join('');
+}
+window.togglePhoto = id => { const p = S.photos.find(x => x.id === id); if (p) { p.done = !p.done; renderPhoto(); } };
+
+// SCORING
+function renderScoring() {
+  $('scoreKpis').innerHTML = T.scoreKpis.map(([n,t,s]) => `<div class="kpi"><div class="kt">${esc(t)}</div><div class="kn">${esc(n)}</div><div class="ks">${esc(s)}</div></div>`).join('');
+  $('scoreBody').innerHTML = S.scores.map((r,i) => `<tr>
+    <td><b>${esc(r.prod)}</b><div style="font-size:12px;color:var(--mut)">${esc(r.store)} · ${esc(r.handle)}</div></td>
+    <td><b style="color:var(--accent)">${esc(r.score)}</b> <button type="button" class="btn sm sec" style="margin-left:6px" onclick="showEv(${i})">${T.btnEvidence}</button><div style="font-size:11.5px;color:var(--mut);margin-top:3px">${esc(r.cov)}</div></td>
+    <td>${esc(r.posts)}<div style="font-size:11.5px;color:var(--mut)">${esc(r.rel)}</div></td>
+    <td>${esc(r.views)}<div style="font-size:11.5px;color:var(--mut)">${esc(r.clicks)}</div></td>
+    <td><b>${esc(r.ctr)}</b></td>
+    <td>${r.orders}</td>
+    <td><b>${esc(r.gmv)}</b></td>
+  </tr>`).join('');
+}
+window.showEv = i => {
+  const r = S.scores[i];
+  $('evDrawer').className = 'ev-drawer show';
+  $('evDrawer').innerHTML = `<b>${esc(r.prod)} · ${esc(r.handle)} (${esc(r.score)})</b><div style="margin-top:4px">${esc(r.evidence)}</div>`;
+};
+
+// CONTENT
+function renderContent() {
+  const btns = [['all', T.contentFilterAll], ['pending', T.contentFilterPending], ['linked', T.contentFilterLinked]];
+  $('contentFilters').innerHTML = btns.map(([k,l]) => `<button type="button" class="pill ${contentF===k?'on':''}" onclick="contentF='${k}';renderContent()">${esc(l)}</button>`).join('');
+  const list = S.videos.filter(v => contentF === 'all' || (contentF === 'pending' && !v.matched) || (contentF === 'linked' && v.matched));
+  $('contentBody').innerHTML = list.map(v => `<tr>
+    <td><b>${esc(v.handle)}</b></td>
+    <td>${esc(v.sku)}</td>
+    <td>${esc(v.store)}</td>
+    <td>${esc(v.time)}</td>
+    <td><span class="qtag ${v.matched?'':'warn'}">${v.matched?T.contentFilterLinked:T.contentFilterPending}</span></td>
+    <td><button type="button" class="btn sm ${v.matched?'sec':''}" onclick="matchVid('${v.id}')">${v.matched?T.btnLinked:T.btnLinkCoop}</button></td>
+  </tr>`).join('');
+}
+window.matchVid = id => { const v = S.videos.find(x => x.id === id); if (v) { v.matched = !v.matched; renderContent(); } };
+
+// AUTOMATION
+function renderAuto() {
+  const running = S.jobs.filter(j => j.state === 'running').length;
+  const paused = S.jobs.filter(j => j.state === 'paused').length;
+  const nums = [11, running, paused, 0];
+  $('autoKpis').innerHTML = T.autoKpis.map((lbl,i) => `<div class="kpi"><div class="kt">${esc(lbl)}</div><div class="kn">${nums[i]}</div></div>`).join('');
+  $('jobGrid').innerHTML = S.jobs.map(j => {
+    const tagCls = j.state === 'paused' ? 'warn' : '';
+    const tagTxt = j.state === 'running' ? T.statusRun : (j.state === 'paused' ? T.statusPaused : T.statusOk);
+    return `<div class="job">
+      <div class="jtop"><b>${esc(j.name)}</b><span class="qtag ${tagCls}">${tagTxt}</span></div>
+      <div class="jmeta">Last: ${esc(j.last)}<br>Schedule: ${esc(j.next)}</div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn sm sec" onclick="toggleJob('${j.id}')">${j.state==='paused'?T.btnResume:T.btnPause}</button>
+        <button type="button" class="btn sm" onclick="runJob('${j.id}')">${T.btnRunNow}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+window.toggleJob = id => { const j = S.jobs.find(x => x.id === id); if (j) { j.state = j.state === 'paused' ? 'running' : 'paused'; renderAuto(); } };
+window.runJob = id => { const j = S.jobs.find(x => x.id === id); if (j) { j.state = 'ok'; j.last = 'Just now'; renderAuto(); } };
+
+// GALLERY
+function renderGallery() {
+  $('galGrid').innerHTML = T.galleryCaps.map(([slug,t,d]) => `<div class="gcard" onclick="openLb('${IMG_PREFIX}tk-opshub-${slug}.jpg')">
+    <img src="${IMG_PREFIX}tk-opshub-${slug}.jpg" alt="${esc(t)}" loading="lazy">
+    <div class="gcap"><b>${esc(t)}</b><span>${esc(d)}</span></div>
+  </div>`).join('');
+}
+window.openLb = src => { $('lbImg').src = src; $('lb').classList.add('open'); };
+$('lb').onclick = () => $('lb').classList.remove('open');
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('lb').classList.remove('open'); });
+
+renderNav(); renderHome(); renderInbox(); renderPhoto(); renderScoring(); renderContent(); renderAuto(); renderGallery();
+</script>
+</body>
+</html>
