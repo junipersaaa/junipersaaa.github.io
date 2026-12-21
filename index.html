@@ -6,6 +6,7 @@
   <title>JUNIPER · Personal Lookbook</title>
   <meta name="description" content="JUNIPER (Zhu Yiping) — Bangkok-based SEA E-commerce, Project Delivery & AI Workflow Builder." />
   <link rel="icon" type="image/png" href="ip-office-clean.png" />
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="5ac9230d-fb85-42cb-b9cd-f0d81779696d"></script>
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (window.location.hash) {
@@ -2360,6 +2361,21 @@
       planeLaunched: false
     };
 
+    const trackedFlags = {
+      scroll50: false,
+      readComplete: false,
+      models: {}
+    };
+
+    function trackEvent(name, data) {
+      try {
+        if (window.umami && typeof window.umami.track === 'function') {
+          if (data) window.umami.track(name, data);
+          else window.umami.track(name);
+        }
+      } catch (e) {}
+    }
+
     /* =====================================================================
        RENDER ALL CONTENT FROM content.js
        ===================================================================== */
@@ -2465,7 +2481,7 @@
           `;
         }
         const secondaryAction = w.demoUrl
-          ? `<a href="${w.demoUrl}" target="_blank" rel="noopener" class="btn-glass">${dict.btnOpenDemo}</a>`
+          ? `<a href="${w.demoUrl}" target="_blank" rel="noopener" class="btn-glass" data-demo-track="${w.id}">${dict.btnOpenDemo}</a>`
           : `<span class="zoom-hint-pill">${dict.btnZoomHint || ''}</span>`;
         return `
           <article class="work-card reveal ${idx % 2 === 1 ? 'reversed' : ''} ${hasProofs ? 'has-proofs' : ''}">
@@ -2488,6 +2504,9 @@
       }).join('');
       list.querySelectorAll('[data-open-case]').forEach(el => {
         el.addEventListener('click', () => openCaseModal(el.dataset.openCase));
+      });
+      list.querySelectorAll('[data-demo-track]').forEach(el => {
+        el.addEventListener('click', () => trackEvent('project_demo_open', { project: el.dataset.demoTrack }));
       });
       list.querySelectorAll('[data-zoom-src]').forEach(el => {
         el.addEventListener('click', (e) => {
@@ -2605,6 +2624,7 @@
       const tilts = [-6, 4, -3, 6, -5];
       stampBtn.addEventListener('click', () => {
         appState.stampCount += 1;
+        trackEvent('easter_egg_stamp', { count: appState.stampCount });
         stampBtn.classList.add('pressed');
         setTimeout(() => {
           stampBtn.classList.remove('pressed');
@@ -2626,6 +2646,7 @@
       golfBtn.addEventListener('click', () => {
         if (golfAnimating) return;
         golfAnimating = true;
+        trackEvent('easter_egg_golf');
         const len = golfPath.getTotalLength();
         const t0 = performance.now();
         const dur = 820;
@@ -2675,6 +2696,7 @@
       planeBtn.addEventListener('click', () => {
         if (planeAnimating) return;
         planeAnimating = true;
+        trackEvent('easter_egg_plane');
         appState.planeLaunched = true;
         renderTravelStops(1);
         const len = planePath.getTotalLength();
@@ -2714,6 +2736,14 @@
         });
       }
       const viewers = Array.from(document.querySelectorAll('model-viewer.lookbook-glb'));
+      viewers.forEach(mv => {
+        mv.addEventListener('pointerdown', () => {
+          if (!trackedFlags.models[mv.id]) {
+            trackedFlags.models[mv.id] = true;
+            trackEvent('model_3d_interact', { model: mv.id });
+          }
+        }, { passive: true });
+      });
       if ('IntersectionObserver' in window) {
         // Lazy-load below-the-fold 3D models 420px before entering viewport
         const lazyObs = new IntersectionObserver((entries) => {
@@ -2802,7 +2832,16 @@
       function onScroll() {
         const y = window.scrollY || document.documentElement.scrollTop;
         const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        if (bar) bar.style.width = `${Math.min(100, (y / maxS) * 100)}%`;
+        const pct = Math.min(100, (y / maxS) * 100);
+        if (bar) bar.style.width = `${pct}%`;
+        if (pct >= 50 && !trackedFlags.scroll50) {
+          trackedFlags.scroll50 = true;
+          trackEvent('scroll_50_pct');
+        }
+        if (pct >= 90 && !trackedFlags.readComplete) {
+          trackedFlags.readComplete = true;
+          trackEvent('read_complete_90_pct');
+        }
 
         // Gentle organic sunlight drift in Hero
         if (y < 900) {
@@ -2851,12 +2890,18 @@
       });
       document.getElementById('modal-summary').textContent = w.summary;
       document.getElementById('modal-points').innerHTML = w.points.map(pt => `<li>${pt}</li>`).join('');
-      document.getElementById('modal-actions').innerHTML = w.demoUrl ? `<a href="${w.demoUrl}" target="_blank" rel="noopener" class="btn-primary">${dict.btnOpenDemo}</a>` : '';
+      document.getElementById('modal-actions').innerHTML = w.demoUrl ? `<a href="${w.demoUrl}" target="_blank" rel="noopener" class="btn-primary" data-modal-demo="${w.id}">${dict.btnOpenDemo}</a>` : '';
+      const modalDemoLink = document.getElementById('modal-actions').querySelector('[data-modal-demo]');
+      if (modalDemoLink) {
+        modalDemoLink.addEventListener('click', () => trackEvent('project_demo_open', { project: w.id }));
+      }
+      trackEvent('project_modal_open', { project: workId });
       document.getElementById('case-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
 
     function openLightbox(src, badge, caption) {
+      trackEvent('image_zoom', { label: (badge || caption || src).slice(0, 60) });
       document.getElementById('lightbox-img').src = src;
       document.getElementById('lightbox-img').alt = caption || badge || '';
       document.getElementById('lightbox-badge').textContent = badge || '';
@@ -2872,7 +2917,8 @@
       }
     }
 
-    function openResumeGate() {
+    function openResumeGate(source) {
+      trackEvent('resume_modal_open', { source: typeof source === 'string' ? source : 'page' });
       document.getElementById('gate-error').style.display = 'none';
       if (!document.getElementById('gate-unlocked').classList.contains('show')) {
         document.getElementById('resume-gate-form').style.display = 'block';
@@ -2916,7 +2962,12 @@
 
       document.getElementById('resume-gate-form').style.display = 'none';
       document.getElementById('gate-unlocked').classList.add('show');
+      trackEvent('resume_form_submit', { purpose: appState.gatePurpose, org: org.slice(0, 50) });
     });
+
+    document.getElementById('dl-resume-cn').addEventListener('click', () => trackEvent('resume_download_cn'));
+    document.getElementById('dl-resume-en').addEventListener('click', () => trackEvent('resume_download_en'));
+    document.getElementById('send-prefilled-mail').addEventListener('click', () => trackEvent('resume_send_gmail'));
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -2931,6 +2982,7 @@
         const nextLang = btn.dataset.setLang;
         if (!I18N[nextLang] || nextLang === appState.lang) return;
         appState.lang = nextLang;
+        trackEvent('lang_switch', { lang: nextLang });
         renderTexts();
         if (appState.modalWorkId) openCaseModal(appState.modalWorkId);
       });
@@ -2940,13 +2992,15 @@
       appState.theme = appState.theme === 'light' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', appState.theme);
       document.getElementById('theme-toggle').textContent = appState.theme === 'light' ? '🌙' : '☀️';
+      trackEvent('theme_toggle', { theme: appState.theme });
     });
 
-    document.getElementById('nav-resume-btn').addEventListener('click', openResumeGate);
-    document.querySelectorAll('.open-resume-gate').forEach(btn => btn.addEventListener('click', openResumeGate));
+    document.getElementById('nav-resume-btn').addEventListener('click', () => openResumeGate('nav'));
+    document.querySelectorAll('.open-resume-gate').forEach((btn, idx) => btn.addEventListener('click', () => openResumeGate(idx === 0 ? 'hero' : 'footer')));
 
     document.getElementById('copy-email-btn').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(DATA.contact.email); } catch (e) {}
+      trackEvent('copy_email');
       showToast(I18N[appState.lang].toastCopied);
     });
 
