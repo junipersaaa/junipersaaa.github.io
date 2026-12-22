@@ -292,8 +292,8 @@ window.SITE_CONTENT = {
           desc: 'Trained in information and organizational management, with three years of campus event planning and cross-department coordination—serving as a core organizer for the University Science & Arts Festival (First Prize for three consecutive years).'
         }
       ],
-      fieldTitle: 'Cross-Border Payment BD & Bangkok Trade Expo (Jul – Sep 2026 · Part-Time)',
-      fieldSub: 'On-site Bangkok trade expo reception, bilingual solution pitching, B2B lead generation, and merchant onboarding follow-through.',
+      fieldTitle: 'Cross-Border Payment BD & Bangkok Trade Expo',
+      fieldSub: 'On-site Bangkok trade expo reception, bilingual solution pitching, B2B lead generation, and merchant onboarding follow-through (Jul – Sep 2026, part-time).',
       fieldSnapshots: [
         {
           img: 'proof-bd-expo.jpg',
@@ -627,8 +627,8 @@ window.SITE_CONTENT = {
           desc: '具备信息管理与组织管理专业背景，拥有三年校园活动策划、组织执行及跨部门协调经验，连续三年作为核心成员参与校科技文化艺术节并获一等奖。'
         }
       ],
-      fieldTitle: '跨境支付商务拓展与曼谷展会（2026.07 – 2026.09 · 兼职）',
-      fieldSub: '负责曼谷中泰贸易展会现场接待、中英双语方案沟通、B2B 商户线索开发与开户跟进。',
+      fieldTitle: '跨境支付商务拓展与曼谷展会',
+      fieldSub: '负责曼谷中泰贸易展会现场接待、中英双语方案沟通、B2B 商户线索开发与开户跟进（2026.07 – 2026.09，兼职支持）。',
       fieldSnapshots: [
         {
           img: 'proof-bd-expo.jpg',
@@ -959,8 +959,8 @@ window.SITE_CONTENT = {
           desc: 'มีพื้นฐานด้านการจัดการสารสนเทศและองค์กร พร้อมประสบการณ์ 3 ปีในการวางแผนและจัดกิจกรรมระดับมหาวิทยาลัย เป็นสมาชิกแกนหลักจัดงานเทศกาลวิทยาศาสตร์และศิลปะของมหาวิทยาลัยต่อเนื่อง 3 ปี และได้รับรางวัลชนะเลิศอันดับ 1 ทุกปี'
         }
       ],
-      fieldTitle: 'พัฒนาธุรกิจชำระเงินข้ามประเทศและงานนิทรรศการกรุงเทพฯ (ก.ค. – ก.ย. 2026 · พาร์ตไทม์)',
-      fieldSub: 'ดูแลบูธงานนิทรรศการการค้าไทย-จีนในกรุงเทพฯ นำเสนอโซลูชันสองภาษา เก็บข้อมูลลูกค้าองค์กร และติดตามขั้นตอนการเปิดใช้งาน',
+      fieldTitle: 'พัฒนาธุรกิจชำระเงินข้ามประเทศและงานนิทรรศการกรุงเทพฯ',
+      fieldSub: 'ดูแลบูธงานนิทรรศการการค้าไทย-จีนในกรุงเทพฯ นำเสนอโซลูชันสองภาษา เก็บข้อมูลลูกค้าองค์กร และติดตามขั้นตอนการเปิดใช้งาน (ก.ค. – ก.ย. 2026 · พาร์ตไทม์)',
       fieldSnapshots: [
         {
           img: 'proof-bd-expo.jpg',
