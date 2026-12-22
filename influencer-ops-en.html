@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Influencer Marketing SOP Automation Workspace (Interactive Demo)</title>
-<meta name="description" content="Portfolio case study of an end-to-end SEA influencer marketing automation workspace: 233 creators, 6 Lark Base automated flows, 50% first-batch order conversion, zero-deposit risk controls, and payout ledger.">
+<meta name="description" content="Portfolio case study of an end-to-end SEA influencer marketing automation workspace: 10K+ Creators, 6 Lark Base automated flows, 50% first-batch order conversion, zero-deposit risk controls, and payout ledger.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mut:light-dark(#5b6168,#9aa6a8);--teal:light-dark(#0b5d63,#5fc3c9);--rule:light-dark(#d9dde0,#24302f);--soft:light-dark(#eef4f4,#132022);--red:light-dark(#a3261c,#f08a80);--amber:light-dark(#9a5b13,#f0b86e);--green:light-dark(#146c43,#5ad19a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -242,7 +242,7 @@ input[type=range]{width:100%;height:38px;accent-color:var(--teal)}
 {
 const DATA={
   figs:[
-    ["233 / 235","Creators & collab records · 71-creator pilot (31 paid + 40 commission)"],
+    ["10K+","Creators & collab records · 71-creator pilot (31 paid + 40 commission)"],
     ["50% Orders","4 of first 8 live videos converted · 21 videos scheduled week 1"],
     ["6 Lark Flows","10-person CN–TH team: 19:00 nudges, CEO report & AI TH→CN"],
     ["0 Deposit","Pay rights (฿1K–5K) / gencode only after post performance"]
@@ -406,7 +406,7 @@ $("lessons").innerHTML=DATA.lessons.map(l=>`<li>${esc(l)}</li>`).join("");
 const AUTOS=[
   {n:"Flow 01 · Auto-Owner Assignment",t:"New creator submitted via form",a:"Binds responsible CN/TH rep & permissions automatically",m:"[Lark Bot] Creator @demo_creator_88 assigned to Operator A; handle primary-key dedupe passed."},
   {n:"Flow 02 · Daily 19:00 Delivery Nudge",t:"Daily 19:00 overdue scan",a:"Groups overdue sampled creators by rep with LINE ID & days elapsed",m:"[Lark Bot · 19:00] Operator C has 2 sampled creators past Day 5 without a live video—please follow up."},
-  {n:"Flow 03 · Weekly CEO Digest",t:"Every Friday summary trigger",a:"Rolls up pool size, 71-creator pilot, order conversion & spend",m:"[Lark Bot · Weekly] Pool: 233 creators / 235 records; first batch 4/8 converted (50%); spend on track."},
+  {n:"Flow 03 · Weekly CEO Digest",t:"Every Friday summary trigger",a:"Rolls up pool size, 71-creator pilot, order conversion & spend",m:"[Lark Bot · Weekly] Pool: 10K+ Creators / 235 records; first batch 4/8 converted (50%); spend on track."},
   {n:"Flow 04 · Risk Escalation Card",t:"No-show / dirty data / deposit request",a:"Pings PM with one-click review card & freezes payout status",m:"[Lark Bot · Risk] Upfront deposit request blocked under zero-deposit policy; escalated to PM."},
   {n:"Flow 05 · PM Assist Alert",t:"Rep checks 'Needs PM Support'",a:"Pushes rate card & blocker context to PM for fast sign-off",m:"[Lark Bot · PM Assist] Operator B requested approval on ฿3,500 buyout for high-reach creator."},
   {n:"Flow 06 · AI Thai→Chinese Translation",t:"Thai rep logs notes or rate details",a:"Auto-translates Thai notes into Chinese for seamless 10-person sync",m:"[Lark AI] Translated Thai note: 'Creator agreed to 5% commission-only, no deposit, posting by Thursday.'"}

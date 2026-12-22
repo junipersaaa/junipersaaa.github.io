@@ -48,7 +48,7 @@ window.SITE_CONTENT = {
   marqueeItems: [
     'PROJECT EXECUTION',
     'WORKFLOW & SOP MAPPING',
-    'LARK BASE · 233 CREATORS',
+    'LARK BASE · 10K+ CREATORS',
     'AI VIDEO PIPELINE',
     '400+ GALA & EXPOS',
     'CROSS-BORDER BD',
@@ -88,7 +88,7 @@ window.SITE_CONTENT = {
       stampLines: [
         'Bangkok · Open to Full-Time & Remote',
         'Chinese & English working fluency · Learning Thai 1-on-1',
-        '233-creator Lark Base · AI video pipeline · 4M-view account proofs',
+        '10K+ creator Lark Base · AI video pipeline · 4M-view account proofs',
         'Available for e-commerce, PM, brand & BD roles'
       ],
 
@@ -149,19 +149,19 @@ window.SITE_CONTENT = {
           year: '2026.10 – 2026.12',
           tag: 'CREATOR OPS · LARK BASE AUTOMATION',
           title: 'Creator Marketing Automation Workspace (Lark Base)',
-          desc: 'Built a centralized Lark Base system for a 10-person China–Thailand team managing 233 creators and 235 collaboration records. Launched a 71-creator pilot (31 paid + 40 commission-only) with 6 automated Lark workflows—achieving a 50% order conversion rate on the first live batch while eliminating upfront deposit risk.',
-          metrics: ['233 Creators · 235 Records', '50% First-Batch Conversion', '6 Automated Workflows', '71-Creator Pilot · 10-Person Team'],
+          desc: 'Built a centralized Lark Base system for a 10-person China–Thailand team managing a 10K+ creator pool. Launched a 71-creator pilot (31 paid + 40 commission-only) with 6 automated Lark workflows—achieving a 50% order conversion rate on the first live batch while eliminating upfront deposit risk.',
+          metrics: ['10K+ Creator Pool', '50% First-Batch Conversion', '6 Automated Workflows', '71-Creator Pilot · 10-Person Team'],
           demoUrl: 'influencer-ops-en.html',
-          artBadge: 'LARK BASE · 6 WORKFLOWS · 10-PERSON TEAM',
+          artBadge: 'LARK BASE · 10K+ CREATORS · 6 WORKFLOWS',
           artStats: [
-            { num: '233 / 235', lbl: 'Creators & collab records' },
+            { num: '10K+', lbl: 'Creator pool in Lark Base' },
             { num: '50% Orders', lbl: '4 of first 8 live videos converted' },
             { num: '6 Flows', lbl: '19:00 nudges, CEO report & AI TH→CN' },
             { num: '0 Deposit', lbl: 'Pay rights/gencode after post performs' }
           ],
           summary: 'Replaced scattered LINE chats and duplicate outreach with one Lark Base operating system linking creator CRM, factory sample dispatch, automated nudges, rights procurement, and executive reporting.',
           points: [
-            'Database scale & pilot framework: 233 creators in pool (235 collaboration records) and a 71-creator pilot split into 31 paid (฿60,000 budget + 1% commission) and 40 commission-only (5% commission), with 57 confirmed creator profiles.',
+            'Database scale & pilot framework: 10K+ creators indexed in Lark Base, with a 71-creator pilot split into 31 paid (฿60,000 budget + 1% commission) and 40 commission-only (5% commission), with 57 confirmed creator profiles.',
             'Early conversion proof: 4 of the first 8 live videos generated orders immediately (50% video conversion rate), with 21 cumulative videos scheduled in launch week.',
             '6 live Lark automations across a 10-person CN/TH team: auto-owner assignment, daily 19:00 content reminders, weekly CEO progress digest, one-click risk escalation, PM assist alerts, and AI Thai-to-Chinese translation.',
             'Strict risk & cost controls: TikTok Handle unique-key dedup & dirty-data checks, one-click factory shipping export, zero upfront deposits—only buying video usage rights (฿1,000–฿5,000) or Spark Ads gencodes (฿0–฿1,500) after real performance.'
@@ -232,11 +232,11 @@ window.SITE_CONTENT = {
           plate: 'PLATE 06',
           year: '2025.05',
           tag: 'OVERSEAS EXHIBITION · ADMIN & LOGISTICS',
-          title: 'The smarter E Europe 2025 — Overseas Exhibition Coordination (GEO)',
-          desc: 'Supported end-to-end administrative preparation and cross-department coordination for Green Energy Origin’s booth (No. C3.320) at The smarter E Europe in Munich—covering delegation visas & travel itineraries, promotional collateral & sample shipping lists, exhibitor badges, and SAP/OA budget approvals.',
+          title: 'The smarter E Europe 2025 — Overseas Exhibition Coordination',
+          desc: 'Supported end-to-end administrative preparation and cross-department coordination for the company’s overseas exhibition booth (No. C3.320) at The smarter E Europe in Munich—covering delegation visas & travel itineraries, promotional collateral & sample shipping lists, exhibitor badges, and SAP/OA budget approvals.',
           metrics: ['Munich · Booth C3.320', 'Delegation Visas & Travel', 'Collateral & Logistics Prep', 'SAP / OA Budget Ops'],
           images: ['proof-geo-europe-expo.jpg'],
-          summary: 'End-to-end administrative and logistics support for an international renewable energy exhibition in Europe during my internship at Green Energy Origin Technology (Jiangsu) Co., Ltd.',
+          summary: 'End-to-end administrative and logistics support for an international renewable energy exhibition in Europe during my renewable energy technology internship.',
           points: [
             'Delegation travel & visa coordination: Organized Schengen visa documentation, international flight bookings, Munich hotel arrangements, and daily delegation itineraries.',
             'Materials & exhibit logistics: Tracked brochure printing, booth giveaways, product sample packing lists, customs paperwork, and China-to-Europe shipment milestones.',
@@ -249,11 +249,11 @@ window.SITE_CONTENT = {
           plate: 'PLATE 07',
           year: '2024.12',
           tag: 'LARGE-SCALE EVENTS · 400+ ATTENDEES',
-          title: '400+ Attendee Annual Gala & Company Culture Events (GEO)',
-          desc: 'Coordinated planning and on-site execution for the 2024 SSAM & GEO Joint Annual Gala (400+ attendees) alongside seasonal holiday celebrations and team-building events—owning run-of-show timelines, vendor sourcing, stage & AV coordination, guest check-in, and post-event settlement.',
+          title: '400+ Attendee Annual Gala & Company Culture Events',
+          desc: 'Coordinated planning and on-site execution for a 400+ attendee joint annual gala alongside seasonal holiday celebrations and team-building events—owning run-of-show timelines, vendor sourcing, stage & AV coordination, guest check-in, and post-event settlement.',
           metrics: ['400+ Attendees', 'Multi-Vendor Coordination', 'Stage & On-Site Ops', 'Holiday & Team Events'],
           images: ['proof-geo-gala-crowd.jpg', 'proof-geo-gala-stage.jpg'],
-          summary: 'Full-cycle event administration from countdown schedules and supplier bidding to live stage operations and post-event reconciliation at Green Energy Origin.',
+          summary: 'Full-cycle event administration from countdown schedules and supplier bidding to live stage operations and post-event reconciliation.',
           points: [
             'Countdown planning & vendor sourcing: Managed event timelines and coordinated staging, lighting/AV, photography, catering, and gift suppliers to hit budget and quality targets.',
             'Program & on-site flow control: Supported host cue sheets, guest check-in, lucky-draw prize verification, stage transitions, and live contingency handling for 400+ attendees.',
@@ -269,20 +269,20 @@ window.SITE_CONTENT = {
       timeline: [
         {
           period: 'Oct 2026 – Dec 2026',
-          role: 'Project Execution Lead (0-to-1 Launch)',
+          role: 'Project Execution Lead',
           org: 'Thailand Cross-Border E-commerce & MCN Agency',
-          desc: 'Independently led the 0-to-1 setup and milestone delivery of a Thailand TikTok Shop project, owning schedules, cost modeling, and 10-person China–Thailand team coordination. Mapped the 6-step creator workflow into a 233-creator Lark Base hub (6 automated flows, 50% first-batch conversion, 0 deposit), built an AI video pipeline (9× faster), and delivered bilingual SOPs for team handover.'
+          desc: 'Independently led the 0-to-1 setup and milestone delivery of a Thailand TikTok Shop project, owning schedules, cost modeling, and 10-person China–Thailand team coordination. Mapped the 6-step creator workflow into a 10K+ creator Lark Base hub (6 automated flows, 50% first-batch conversion, 0 deposit), built an AI video pipeline (9× faster), and delivered bilingual SOPs for team handover.'
         },
         {
           period: 'Oct 2025 – Oct 2026',
           role: 'Brand Operations & Project Execution',
           org: 'SEA Brand Expansion Agency',
-          desc: 'Coordinated brand owners, local Thai teams, and external partners across multi-brand SEA rollouts—delivering $300K+ cumulative GMV, 120%+ target achievement, and 3.5+ ROI. Standardized daily workflows into bilingual SOP playbooks and drove a 104.5K-view breakout on a 1K-follower brand account.'
+          desc: 'Coordinated brand owners, local Thai teams, and external partners across multi-brand SEA rollouts—owning campaign execution, fulfillment coordination, and cross-team alignment. Standardized daily workflows into bilingual SOP playbooks and drove a 104.5K-view breakout on a 1K-follower brand account.'
         },
         {
           period: 'Oct 2024 – Jun 2025',
           role: 'HR, Administration & Event Execution (Intern)',
-          org: 'Green Energy Origin Technology (Jiangsu) Co., Ltd.',
+          org: 'Renewable Energy Technology Company',
           desc: 'Planned and executed a 400+ attendee annual gala, company holiday/team-building events, and administrative coordination for The smarter E Europe (May 2025, Munich)—covering delegation visas, travel logistics, promotional materials, and vendor alignment. Managed recruitment tracking and cross-department approval flows via SAP & OA.'
         },
         {
@@ -425,7 +425,7 @@ window.SITE_CONTENT = {
       stampLines: [
         '曼谷常驻 · 开放全职与长期远程机会',
         '中英双语工作 · 持续一对一学习泰语中',
-        '233 位达人自动化台账 · AI 剪辑流水线 · 4M 爆款起号实证',
+        '10K+ 达人自动化台账 · AI 剪辑流水线 · 4M 爆款起号实证',
         '关注运营、项目管理、品牌及 BD 岗位'
       ],
 
@@ -485,19 +485,19 @@ window.SITE_CONTENT = {
           year: '2026.10 – 2026.12',
           tag: '达人自动化 · LARK BASE',
           title: '达人营销自动化工作台（Lark Base）',
-          desc: '面向 10 人中泰团队搭建的 Lark Base 达人协作系统，已沉淀 233 位在库达人与 235 条合作记录。推进 71 位首轮试点（31 付费 + 40 纯佣）并配置 6 套自动化工作流，首批上线视频出单率达 50%，同时用“不付定金 + 先看效果再买版权/gencode”把控投放风控。',
-          metrics: ['233 位达人 · 235 条记录', '首批出单率 50%', '6 套自动化流 · 10 人团队', '71 位试点 · 不付定金风控'],
+          desc: '面向 10 人中泰团队搭建的 Lark Base 达人协作系统，沉淀 10K+ 达人自动化数据库。推进 71 位首轮试点（31 付费 + 40 纯佣）并配置 6 套自动化工作流，首批上线视频出单率达 50%，同时用“不付定金 + 先看效果再买版权/gencode”把控投放风控。',
+          metrics: ['10K+ 达人自动化库', '首批出单率 50%', '6 套自动化流 · 10 人团队', '71 位试点 · 不付定金风控'],
           demoUrl: 'influencer-ops-cn.html',
           artBadge: 'LARK BASE · 6 套自动化 · 10 人中泰团队',
           artStats: [
-            { num: '233 / 235', lbl: '在库达人与合作记录' },
+            { num: '10K+', lbl: '在库达人自动化台账' },
             { num: '50% 出单率', lbl: '首批上线 8 条即出单 4 条' },
             { num: '6 套自动化', lbl: '19:00 催交 / CEO 周报 / AI 泰译中' },
             { num: '0 定金风控', lbl: '发片看效果再买版权与 gencode' }
           ],
           summary: '把原本散在 LINE 聊天和零碎表格里的达人建联、工厂寄样、催交排期与版权采买收口到同一套 Lark Base 中台，让中泰 10 人团队进度透明、风控前置。',
           points: [
-            '真实规模与试点分层：沉淀 233 位达人与 235 条合作记录；71 位首轮试点拆分为 31 付费（预算 ฿60,000 + 1% 佣金）与 40 纯佣（5% 佣金），确认合作完整建档 57 条。',
+            '真实规模与试点分层：沉淀 10K+ 达人自动化台账；71 位首轮试点拆分为 31 付费（预算 ฿60,000 + 1% 佣金）与 40 纯佣（5% 佣金），确认合作完整建档 57 条。',
             '早期转化验证：首批上线 8 条达人视频即跑出 4 条出单（出单率 50%），上线首周预计累计交付 21 条内容。',
             '6 套 Lark 自动化工作流（覆盖 10 人团队）：自动关联跟进员工、每日 19:00 自动催交、CEO 周报自动汇总、风险升级一键确认、PM 协助即时响应、以及 AI 泰译中自动翻译。',
             '防踩坑风控机制：TikTok Handle 主键查重与脏数据拦截、工厂寄件表一键导出；全程不付定金，等发片验证自然流量和出单后再采买版权（฿1,000–฿5,000）或 Spark Ads gencode（฿0–฿1,500）。'
@@ -568,8 +568,8 @@ window.SITE_CONTENT = {
           plate: 'PLATE 06',
           year: '2025.05',
           tag: '海外展会筹办 · 行政与跨境统筹',
-          title: '2025 欧洲智慧能源博览会海外展会协同筹办（GEO）',
-          desc: '在绿能起源科技（GEO）实习期间，协同统筹 2025 年 5 月德国慕尼黑欧洲智慧能源博览会（The smarter E Europe，展位号 C3.320）行政筹备工作，覆盖参展团签证与机酒行程安排、海外宣传物料与展品装箱物流跟进、展商证件核对及 SAP / OA 预算审批归档。',
+          title: '2025 欧洲智慧能源博览会海外展会协同筹办',
+          desc: '在新能源科技企业实习期间，协同统筹 2025 年 5 月德国慕尼黑欧洲智慧能源博览会（The smarter E Europe，展位号 C3.320）行政筹备工作，覆盖参展团签证与机酒行程安排、海外宣传物料与展品装箱物流跟进、展商证件核对及 SAP / OA 预算审批归档。',
           metrics: ['德国慕尼黑 · C3.320 展位', '参展团签证与机酒行程', '物料装箱与跨境物流跟进', 'SAP / OA 预算审批'],
           images: ['proof-geo-europe-expo.jpg'],
           summary: '围绕国际新能源大型展会开展全流程行政协同支持，确保参展团队出境行程顺畅、展位物料按期抵欧及费用流程合规闭环。',
@@ -585,8 +585,8 @@ window.SITE_CONTENT = {
           plate: 'PLATE 07',
           year: '2024.12',
           tag: '大型活动统筹 · 400+ 人规模',
-          title: '400+ 人大型企业年会与企业文化活动落地（GEO）',
-          desc: '在绿能起源科技（GEO）实习期间，核心参与统筹 2024 年 SSAM & GEO 联合年终盛典（400+ 人规模）及多场国内大小节日与员工团建活动，负责活动倒排期、舞美/餐饮/摄影等多方供应商对接、现场动线与签到调度及行后费用结算。',
+          title: '400+ 人大型企业年会与企业文化活动落地',
+          desc: '在新能源科技企业实习期间，核心参与统筹 400+ 人规模企业联合年终盛典及多场国内大小节日与员工团建活动，负责活动倒排期、舞美/餐饮/摄影等多方供应商对接、现场动线与签到调度及行后费用结算。',
           metrics: ['400+ 人联合盛典', '多方供应商比价协调', '舞台动线与现场调度', '节日与团建全覆盖'],
           images: ['proof-geo-gala-crowd.jpg', 'proof-geo-gala-stage.jpg'],
           summary: '覆盖从前期方案倒排期、供应商招标比价、物料制作到活动当天 400+ 人现场执行与行后复盘归档的完整行政活动闭环。',
@@ -604,20 +604,20 @@ window.SITE_CONTENT = {
       timeline: [
         {
           period: '2026.10 – 2026.12',
-          role: '项目落地负责人（0→1 筹建交付）',
+          role: '项目落地负责人',
           org: '泰国跨境电商及 MCN 机构',
-          desc: '独立推进泰国项目从零筹建与阶段交付，负责进度排期、成本测算及 10 人中泰团队日常分工协调。梳理达人建联至核销 6 步全链路，搭建 233 位达人 Lark Base 自动化中台（6 套自动化流、0 定金风控、首批出单率 50%）与 AI 短视频流水线（排片提速 9×），沉淀双语 SOP 平稳交接团队。'
+          desc: '独立推进泰国项目从零筹建与阶段交付，负责进度排期、成本测算及 10 人中泰团队日常分工协调。梳理达人建联至核销 6 步全链路，搭建 10K+ 达人 Lark Base 自动化中台（6 套自动化流、0 定金风控、首批出单率 50%）与 AI 短视频流水线（排片提速 9×），沉淀双语 SOP 平稳交接团队。'
         },
         {
           period: '2025.10 – 2026.10',
           role: '品牌运营与项目执行',
           org: '东南亚品牌出海营销公司',
-          desc: '协同品牌方、泰国本地团队与外部合作方推进多品牌东南亚落地执行，累计 GMV 超 30 万美元、目标达成率 120%+、ROI 3.5+。梳理上架、活动、履约与售后日常链路并沉淀运营白皮书与双语 SOP，在品牌小号阶段跑出单条 104.5K 播放爆款。'
+          desc: '协同品牌方、泰国本地团队与外部合作方推进多品牌东南亚落地执行，统筹活动排期、跨团队衔接与日常履约闭环。梳理上架、活动、履约与售后日常链路并沉淀运营白皮书与双语 SOP，在品牌小号阶段跑出单条 104.5K 播放爆款。'
         },
         {
           period: '2024.10 – 2025.06',
           role: '人力资源、行政与大型活动执行（实习）',
-          org: '绿能起源科技（江苏）有限公司',
+          org: '新能源科技企业',
           desc: '核心统筹 400+ 人大型企业年会、多场节日团建活动，并协同筹办 2025 年 5 月欧洲智慧能源博览会（德国慕尼黑，展位 C3.320）行政事务（签证机酒行程、物料物流、供应商对接及 SAP/OA 预算审批）。同时负责全流程招聘跟进、员工档案管理与行政 SOP 标准化。'
         },
         {
@@ -757,7 +757,7 @@ window.SITE_CONTENT = {
       stampLines: [
         'พำนักในกรุงเทพฯ · เปิดรับงานประจำและรีโมท',
         'ทำงานด้วยภาษาจีนและภาษาอังกฤษ พร้อมเรียนภาษาไทยต่อเนื่อง',
-        'ระบบครีเอเตอร์ 233 ราย · ระบบตัดต่อ AI · ผลงานปั้นคลิปสูงสุด 4M วิว',
+        'ระบบครีเอเตอร์ 10K+ ราย · ระบบตัดต่อ AI · ผลงานปั้นคลิปสูงสุด 4M วิว',
         'เปิดรับตำแหน่งด้าน E-commerce, PM, Brand และ BD'
       ],
 
@@ -817,19 +817,19 @@ window.SITE_CONTENT = {
           year: '2026.10 – 2026.12',
           tag: 'บริหารครีเอเตอร์ · LARK BASE อัตโนมัติ',
           title: 'ระบบจัดการงานอินฟลูเอนเซอร์อัตโนมัติ (Lark Base)',
-          desc: 'ออกแบบระบบ Lark Base กลางสำหรับทีมไทย-จีน 10 คน รวบรวมฐานครีเอเตอร์ 233 รายและประวัติร่วมงาน 235 รายการ ขับเคลื่อนเฟสทดลอง 71 ราย (แบบมีค่าจ้าง 31 + คอมมิชชันล้วน 40) พร้อมเวิร์กโฟลว์อัตโนมัติ 6 ชุด ทำให้วิดีโอล็อตแรกปิดยอดขายได้ 50% โดยไม่ต้องจ่ายมัดจำล่วงหน้า',
-          metrics: ['ครีเอเตอร์ 233 ราย · 235 รายการ', 'ล็อตแรกปิดการขาย 50%', 'ระบบอัตโนมัติ 6 ชุด · ทีม 10 คน', 'คุมความเสี่ยงไม่จ่ายมัดจำ'],
+          desc: 'ออกแบบระบบ Lark Base กลางสำหรับทีมไทย-จีน 10 คน รวบรวมฐานครีเอเตอร์ 10K+ ราย ขับเคลื่อนเฟสทดลอง 71 ราย (แบบมีค่าจ้าง 31 + คอมมิชชันล้วน 40) พร้อมเวิร์กโฟลว์อัตโนมัติ 6 ชุด ทำให้วิดีโอล็อตแรกปิดยอดขายได้ 50% โดยไม่ต้องจ่ายมัดจำล่วงหน้า',
+          metrics: ['ฐานครีเอเตอร์ 10K+ ราย', 'ล็อตแรกปิดการขาย 50%', 'ระบบอัตโนมัติ 6 ชุด · ทีม 10 คน', 'คุมความเสี่ยงไม่จ่ายมัดจำ'],
           demoUrl: 'influencer-ops-en.html',
           artBadge: 'LARK BASE · ระบบอัตโนมัติ 6 ชุด · ทีม 10 คน',
           artStats: [
-            { num: '233 / 235', lbl: 'ฐานครีเอเตอร์และรายการร่วมงาน' },
+            { num: '10K+', lbl: 'ฐานครีเอเตอร์ในระบบ Lark Base' },
             { num: '50% ปิดยอด', lbl: '8 คลิปแรกที่ลงสร้างออเดอร์ทันที 4 คลิป' },
             { num: '6 เวิร์กโฟลว์', lbl: 'เตือน 19:00 / สรุปผู้บริหาร / แปลไทย-จีน AI' },
             { num: 'ไม่มัดจำ', lbl: 'ดูผลลัพธ์คลิปจริงก่อนซื้อสิทธิ์และ gencode' }
           ],
           summary: 'ย้ายงานประสานงานที่กระจัดกระจายในแชต LINE และตารางหลายไฟล์มาไว้บนระบบ Lark Base เดียว ครอบคลุมตั้งแต่ฐานข้อมูลครีเอเตอร์ การส่งสินค้าตัวอย่าง ระบบแจ้งเตือน ไปจนถึงการซื้อสิทธิ์โฆษณา',
           points: [
-            'ขนาดฐานข้อมูลและแผนนำร่อง: มีครีเอเตอร์ในระบบ 233 ราย (235 รายการร่วมงาน) แบ่งเฟสทดลอง 71 รายเป็นแบบมีค่าจ้าง 31 ราย (งบ 60,000 บาท + ค่าคอม 1%) และแบบค่าคอมมิชชันล้วน 40 ราย (ค่าคอม 5%) พร้อมข้อมูลยืนยันครบถ้วน 57 รายการ',
+            'ขนาดฐานข้อมูลและแผนนำร่อง: รวบรวมฐานครีเอเตอร์ 10K+ รายใน Lark Base แบ่งเฟสทดลอง 71 รายเป็นแบบมีค่าจ้าง 31 ราย (งบ 60,000 บาท + ค่าคอม 1%) และแบบค่าคอมมิชชันล้วน 40 ราย (ค่าคอม 5%) พร้อมข้อมูลยืนยันครบถ้วน 57 รายการ',
             'ผลลัพธ์เบื้องต้น: คลิปชุดแรกที่เผยแพร่ 8 คลิปสามารถสร้างยอดสั่งซื้อได้ทันที 4 คลิป (อัตราการเกิดยอดขาย 50%) และมีแผนส่งมอบสะสม 21 คลิปในสัปดาห์เปิดตัว',
             'เวิร์กโฟลว์อัตโนมัติ 6 ชุดสำหรับทีม 10 คน: ผูกชื่อผู้รับผิดชอบอัตโนมัติ เตือนส่งงานเวลา 19:00 น. สรุปรายงานประจำสัปดาห์ถึงผู้บริหาร ระบบยกระดับปัญหาเร่งด่วน แจ้งเตือน PM ช่วยเหลือ และแปลภาษาไทยเป็นจีนด้วย AI',
             'มาตรการควบคุมความเสี่ยง: ตรวจซ้ำด้วย TikTok Handle ส่งออกตารางจัดส่งให้โรงงานในคลิกเดียว และไม่จ่ายมัดจำล่วงหน้า โดยจะซื้อลิขสิทธิ์วิดีโอ (1,000–5,000 บาท) หรือรหัส Spark Ads gencode (0–1,500 บาท) หลังเห็นยอดวิวและยอดขายจริง'
@@ -900,11 +900,11 @@ window.SITE_CONTENT = {
           plate: 'PLATE 06',
           year: '2025.05',
           tag: 'นิทรรศการต่างประเทศ · งานธุรการและประสานงาน',
-          title: 'ประสานงานเตรียมงาน The smarter E Europe 2025 (GEO)',
-          desc: 'ร่วมประสานงานด้านธุรการและการเตรียมความพร้อมสำหรับบูธ Green Energy Origin (บูธ C3.320) ในงาน The smarter E Europe ณ เมืองมิวนิก ประเทศเยอรมนี ครอบคลุมเอกสารวีซ่าและตารางเดินทางของทีมผู้บริหาร การจัดเตรียมสื่อประชาสัมพันธ์และรายการขนส่งสินค้าตัวอย่าง รวมถึงการอนุมัติงบประมาณผ่าน SAP และ OA',
+          title: 'ประสานงานเตรียมงาน The smarter E Europe 2025',
+          desc: 'ร่วมประสานงานด้านธุรการและการเตรียมความพร้อมสำหรับบูธแสดงสินค้าในต่างประเทศ (บูธ C3.320) ในงาน The smarter E Europe ณ เมืองมิวนิก ประเทศเยอรมนี ครอบคลุมเอกสารวีซ่าและตารางเดินทางของทีมผู้บริหาร การจัดเตรียมสื่อประชาสัมพันธ์และรายการขนส่งสินค้าตัวอย่าง รวมถึงการอนุมัติงบประมาณผ่าน SAP และ OA',
           metrics: ['มิวนิก · บูธ C3.320', 'จัดการวีซ่าและตารางเดินทาง', 'สื่อสิ่งพิมพ์และโลจิสติกส์', 'อนุมัติงบผ่าน SAP / OA'],
           images: ['proof-geo-europe-expo.jpg'],
-          summary: 'สนับสนุนงานธุรการและประสานงานข้ามแผนกสำหรับงานนิทรรศการพลังงานสะอาดระดับนานาชาติในยุโรป ระหว่างฝึกงานที่ Green Energy Origin Technology (Jiangsu) Co., Ltd.',
+          summary: 'สนับสนุนงานธุรการและประสานงานข้ามแผนกสำหรับงานนิทรรศการพลังงานสะอาดระดับนานาชาติในยุโรป ระหว่างฝึกงานในบริษัทเทคโนโลยีพลังงานหมุนเวียน',
           points: [
             'จัดการเดินทางและวีซ่าคณะผู้บริหาร: รวบรวมเอกสารขอวีซ่าเชงเก้น จองตั๋วเครื่องบิน โรงแรมในมิวนิก และจัดทำตารางเดินทางประจำวัน',
             'ติดตามสื่อประชาสัมพันธ์และสินค้าตัวอย่าง: ตรวจสอบโบรชัวร์ ของที่ระลึก รายการแพ็กสินค้า และสถานะการขนส่งจากจีนไปยุโรป',
@@ -917,8 +917,8 @@ window.SITE_CONTENT = {
           plate: 'PLATE 07',
           year: '2024.12',
           tag: 'จัดงานอีเวนต์ขนาดใหญ่ · ผู้เข้าร่วม 400+ คน',
-          title: 'จัดงานเลี้ยงประจำปีผู้เข้าร่วม 400+ คนและกิจกรรมองค์กร (GEO)',
-          desc: 'ร่วมวางแผนและดูแลการดำเนินงานจริงสำหรับงานเลี้ยงประจำปี 2024 SSAM & GEO Joint Annual Gala (ผู้เข้าร่วมกว่า 400 คน) รวมถึงกิจกรรมเทศกาลและ Team Building ตลอดช่วงฝึกงาน ครอบคลุมตารางงาน การประสานซัพพลายเออร์หลายฝ่าย ระบบเวที การลงทะเบียนหน้างาน และการสรุปงบหลังงาน',
+          title: 'จัดงานเลี้ยงประจำปีผู้เข้าร่วม 400+ คนและกิจกรรมองค์กร',
+          desc: 'ร่วมวางแผนและดูแลการดำเนินงานจริงสำหรับงานเลี้ยงประจำปีขนาดใหญ่ (ผู้เข้าร่วมกว่า 400 คน) รวมถึงกิจกรรมเทศกาลและ Team Building ตลอดช่วงฝึกงาน ครอบคลุมตารางงาน การประสานซัพพลายเออร์หลายฝ่าย ระบบเวที การลงทะเบียนหน้างาน และการสรุปงบหลังงาน',
           metrics: ['ผู้เข้าร่วม 400+ คน', 'ประสานซัพพลายเออร์หลายฝ่าย', 'คุมคิวเวทีและหน้างาน', 'กิจกรรมเทศกาลและทีม'],
           images: ['proof-geo-gala-crowd.jpg', 'proof-geo-gala-stage.jpg'],
           summary: 'บริหารจัดการงานอีเวนต์องค์กรครบวงจรตั้งแต่การวางตารางนับถอยหลัง คัดเลือกซัพพลายเออร์ คุมหน้างานจริง ไปจนถึงการสรุปงบประมาณ',
@@ -938,18 +938,18 @@ window.SITE_CONTENT = {
           period: 'ต.ค. 2026 – ธ.ค. 2026',
           role: 'หัวหน้าฝ่ายขับเคลื่อนและวางระบบโครงการ (0 ถึง 1)',
           org: 'บริษัทอีคอมเมิร์ซข้ามประเทศและ MCN ในประเทศไทย',
-          desc: 'รับผิดชอบผลักดันโปรเจกต์ตั้งแต่ศูนย์จนส่งมอบงาน ดูแลแผนงาน การคำนวณต้นทุน และประสานงานทีมไทย-จีน 10 คน วางระบบครีเอเตอร์ 233 รายพร้อมเวิร์กโฟลว์อัตโนมัติ 6 ชุดบน Lark Base (ปิดยอดล็อตแรก 50% ไม่จ่ายมัดจำ) พัฒนาระบบตัดต่อ AI และส่งมอบคู่มือ SOP สองภาษาให้ทีม'
+          desc: 'รับผิดชอบผลักดันโปรเจกต์ตั้งแต่ศูนย์จนส่งมอบงาน ดูแลแผนงาน การคำนวณต้นทุน และประสานงานทีมไทย-จีน 10 คน วางระบบครีเอเตอร์ 10K+ รายพร้อมเวิร์กโฟลว์อัตโนมัติ 6 ชุดบน Lark Base (ปิดยอดล็อตแรก 50% ไม่จ่ายมัดจำ) พัฒนาระบบตัดต่อ AI และส่งมอบคู่มือ SOP สองภาษาให้ทีม'
         },
         {
           period: 'ต.ค. 2025 – ต.ค. 2026',
           role: 'ปฏิบัติการแบรนด์และการดำเนินโครงการข้ามประเทศ',
           org: 'บริษัทการตลาดและขยายแบรนด์เอเชียตะวันออกเฉียงใต้',
-          desc: 'ประสานงานเจ้าของแบรนด์ ทีมไทย และพันธมิตรภายนอกเพื่อขับเคลื่อนแคมเปญหลายแบรนด์ในเอเชียตะวันออกเฉียงใต้ ทำยอดขายสะสม GMV กว่า 300,000 ดอลลาร์สหรัฐ บรรลุเป้าหมาย 120%+ และ ROI 3.5+ พร้อมจัดทำคู่มือ SOP สองภาษาและปั้นคลิปทดสอบแตะ 104.5K วิว'
+          desc: 'ประสานงานเจ้าของแบรนด์ ทีมไทย และพันธมิตรภายนอกเพื่อขับเคลื่อนแคมเปญหลายแบรนด์ในเอเชียตะวันออกเฉียงใต้ ดูแลแผนการดำเนินงานและมาตรฐานการทำงานประจำวัน พร้อมจัดทำคู่มือ SOP สองภาษาและปั้นคลิปทดสอบแตะ 104.5K วิว'
         },
         {
           period: 'ต.ค. 2024 – มิ.ย. 2025',
           role: 'ปฏิบัติการทรัพยากรบุคคล ธุรการ และจัดอีเวนต์ (ฝึกงาน)',
-          org: 'Green Energy Origin Technology (Jiangsu) Co., Ltd.',
+          org: 'บริษัทเทคโนโลยีพลังงานหมุนเวียน',
           desc: 'วางแผนและจัดงานเลี้ยงประจำปีผู้เข้าร่วมกว่า 400 คน กิจกรรมวัฒนธรรมองค์กร และร่วมประสานงานธุรการงานนิทรรศการ The smarter E Europe (พ.ค. 2025 มิวนิก บูธ C3.320) ครอบคลุมวีซ่า การเดินทาง สื่อประชาสัมพันธ์ และการประสานซัพพลายเออร์ พร้อมดูแลกระบวนการสรรหาและระบบอนุมัติผ่าน SAP และ OA'
         },
         {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>达人营销全链路 SOP 自动化工作台（交互式 Demo）</title>
-<meta name="description" content="东南亚电商达人营销 SOP 自动化工作台作品集案例（中文版）：233位达人库、6套Lark自动化工作流、0定金风控、一键建联查重、寄样与权益打款闭环。">
+<meta name="description" content="东南亚电商达人营销 SOP 自动化工作台作品集案例（中文版）：10K+ 达人库、6套Lark自动化工作流、0定金风控、一键建联查重、寄样与权益打款闭环。">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mut:light-dark(#5b6168,#9aa6a8);--teal:light-dark(#0b5d63,#5fc3c9);--rule:light-dark(#d9dde0,#24302f);--soft:light-dark(#eef4f4,#132022);--red:light-dark(#a3261c,#f08a80);--amber:light-dark(#9a5b13,#f0b86e);--green:light-dark(#146c43,#5ad19a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -244,7 +244,7 @@ input[type=range]{width:100%;height:38px;accent-color:var(--teal)}
 {
 const DATA={
   figs:[
-    ["233 / 235","在库达人与合作记录 · 71 位首轮试点（31 付费 + 40 纯佣）"],
+    ["10K+","在库达人与合作记录 · 71 位首轮试点（31 付费 + 40 纯佣）"],
     ["50% 出单率","首批上线 8 条视频即出单 4 条 · 首周预计累计 21 条"],
     ["6 套自动化","覆盖 10 人中泰团队：19:00 催交 / CEO 周报 / AI 泰译中"],
     ["0 定金风控","不付定金，发片看效果再购版权 (฿1K–5K) / gencode"]
@@ -408,7 +408,7 @@ $("lessons").innerHTML=DATA.lessons.map(l=>`<li>${esc(l)}</li>`).join("");
 const AUTOS=[
   {n:"流 01 · 自动关联跟进员工",t:"表单提交新达人记录",a:"按填写人自动绑定中泰负责人与部门权限，防止无主线索",m:"[Lark Bot] 新建档达人 @demo_creator_88 已自动关联负责人 Operator A，防撞单主键校验通过。"},
   {n:"流 02 · 每日 19:00 自动催交",t:"每日 19:00 扫描逾期未出片记录",a:"按负责人分组推送待催片清单（含签收天数与 LINE ID）",m:"[Lark Bot · 19:00 提醒] Operator C 名下有 2 位达人签收已满 5 天未交片，请今日跟进确认排期。"},
-  {n:"流 03 · CEO 周报自动汇总",t:"每周五自动统计台账数据",a:"汇总建联数、71 位试点进度、首批出单率与预算消耗发管理层",m:"[Lark Bot · 周报] 本周在库 233 位达人 / 235 条记录，首批上线 8 条出单 4 条（出单率 50%），预算消耗可控。"},
+  {n:"流 03 · CEO 周报自动汇总",t:"每周五自动统计台账数据",a:"汇总建联数、71 位试点进度、首批出单率与预算消耗发管理层",m:"[Lark Bot · 周报] 本周在库 10K+ 达人 / 235 条记录，首批上线 8 条出单 4 条（出单率 50%），预算消耗可控。"},
   {n:"流 04 · 风险升级一键确认",t:"达人爽约 / 脏数据 / 超预算标记",a:"自动 @PM 弹出风险确认卡片，锁定打款状态防止误付",m:"[Lark Bot · 风险预警] 检测到达人未发片申请预付，系统已按「0 定金规则」自动拦截并通知 PM 复核。"},
   {n:"流 05 · PM 协助即时响应",t:"一线运营勾选「需要 PM 协助」",a:"即时推送达人报价与卡点背景给项目负责人协调决策",m:"[Lark Bot · PM 协助] Operator B 请求确认高粉达人版权买断报价（฿3,500），请点击卡片审批。"},
   {n:"流 06 · AI 自动泰译中",t:"泰国同事录入泰语备注/报价说明",a:"调用 AI 字段自动翻译为中文并回写，打通中泰 10 人协作",m:"[Lark AI 字段] 已自动将泰语备注翻译为中文：「达人同意纯佣 5% 合作，无需定金，周四前发布」。"}
